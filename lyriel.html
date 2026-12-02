@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyriel Waltz — Yddrasil</title>
+  <meta name="description" content="Lyriel Waltz: 요정 리리엘과 함께 음을 맞추고, 박자를 지키고, 떠오른 노래를 받아 적는 연습·작곡 도우미 (v0.1.0 테스트 버전)">
+  <meta property="og:title" content="Lyriel Waltz — 달밤 숲의 요정">
+  <meta property="og:description" content="튜너, 메트로놈, 코드 듣기, 코드 악보, 작곡 노트. 소리 분석과 저장한 악보는 폰 밖으로 나가지 않아요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/lyriel.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#FFB3D1">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="wisp.html">Wisp</a>
+      <a href="flit.html">Flit</a>
+      <a href="irisa.html">Irisa</a>
+      <a href="mimir.html">Mimir</a>
+      <a href="lumina.html">Lumina</a>
+      <a href="lyriel.html" aria-current="page">Lyriel</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/lyriel.svg" alt="Lyriel Waltz 아이콘" width="180" height="180">
+      <div>
+        <p class="fairy-kind">달밤 숲의 요정 · 연습과 작곡 도우미</p>
+        <h1>Lyriel Waltz <span>리리엘 왈츠</span> <em class="badge" data-release="Morph-house/LyrielWaltz-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">달밤 숲속에서 춤추는 요정 리리엘이 음을 맞춰 주고, 박자를 짚어 주고, 떠오른 노래를 받아 적어요.
+          소리 분석과 저장한 악보·아이디어는 모두 폰 안에서만 처리돼요.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/LyrielWaltz-releases/releases/download/v0.1.0/LyrielWaltz-v0.1.0.apk" data-apk="Morph-house/LyrielWaltz-releases" rel="noopener">APK 내려받기</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/LyrielWaltz-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>리리엘과 함께 연습해요</h2>
+      <p class="section-lead">음이 낮으면 리리엘이 왼쪽으로, 높으면 오른쪽으로 기울어요. 강박에는 높이 뛰어오르고요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>튜너</h3><p>기타·베이스·우쿨렐레·모든 음. 표준·Drop D·반음 내림·Open G·DADGAD 같은 튜닝과 기준음(A4) 432~446Hz, 줄 고정, 기준음 듣기.</p></div>
+        <div class="feature"><h3>연습 도구</h3><p>음정 그래프로 음이 흔들리는지 보고, 인토네이션 체크로 12프렛 하모닉과 누른 음을 비교해요.</p></div>
+        <div class="feature"><h3>메트로놈</h3><p>박마다 강·약·무음, 8분·셋잇단·16분 분할, 소리·진동. 화면이 꺼져도 계속 울리고, 스피드 트레이너와 연습 기록도 있어요.</p></div>
+        <div class="feature"><h3>코드 듣기</h3><p>연주하면 지금 코드와 곡의 키를 알려 주고, 운지표를 보여 줘요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>노래에 새 옷을 입혀요</h2>
+      <p class="section-lead">코드 악보를 모으고, 바꿔 보고, 떠오른 멜로디를 받아 적어요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>코드 악보</h3><p>사진을 찍거나 텍스트를 붙여 넣으면 코드와 가사를 맞춰 악보로 만들어요. 조옮김·카포·재생·세트리스트로 정리해요.</p></div>
+        <div class="feature"><h3>새 옷 입히기</h3><p>담백하게 / CCM 감성 / 재즈풍으로 코드 진행을 바꿔 보고, 원곡과 번갈아 들어 봐요.</p></div>
+        <div class="feature"><h3>도구</h3><p>코드 사전, 지판·건반 스케일, 카포 계산기.</p></div>
+        <div class="feature"><h3>작곡 노트</h3><p>흥얼거린 멜로디, 기타 코드, 피아노·기타 연주를 녹음하면 악보로 받아 적어요. 코드 추천, 곡 구조와 가사, 반주·화음 듣기, MusicXML·MIDI 저장.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 테스트 버전 (<span data-release="Morph-house/LyrielWaltz-releases" data-prefix="v">v0.1.0</span>). 화면과 기능이 바뀔 수 있어요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>권한</dt><dd>튜너·코드 듣기·녹음에 마이크 권한이 필요해요. 메트로놈을 화면이 꺼진 채 울릴 때 알림을 띄워요.</dd>
+        <dt>받아 적기</dt><dd>연주 녹음을 악보로 받아 적는 데에는 녹음 길이에 따라 몇 초에서 수십 초가 걸려요.</dd>
+        <dt>언어</dt><dd>한국어, 영어 (설정에서 고를 수 있어요)</dd>
+        <dt>데이터</dt><dd>소리 분석, 악보, 아이디어와 녹음은 모두 기기 안에 있어요. <a href="privacy.html#lyriel">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" aria-label="다른 요정">
+      <a href="lumina.html"><img src="assets/lumina.svg" alt="" width="48" height="48"><span>← Lumina Archive</span></a>
+      <a href="wisp.html"><span>Wisp →</span><img src="assets/wisp.svg" alt="" width="48" height="48"></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
