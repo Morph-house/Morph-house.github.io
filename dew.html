@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dew Cradle — Yddrasil</title>
+  <meta name="description" content="Dew Cradle: 미미르의 연못에서 이슬로 깨어난 아기 요정을 요람지기가 되어 키우는 요정 육성 게임">
+  <meta property="og:title" content="Dew Cradle — 이슬 요정들">
+  <meta property="og:description" content="돌봐 주고, 일정을 짜서 이웃 요정들에게 배우게 하고, 약 35일 뒤 다 자란 요정을 세계수로 보내 줘요. 60여 가지 엔딩.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/dew.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#A8E6F0">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="wisp.html">Wisp</a>
+      <a href="flit.html">Flit</a>
+      <a href="irisa.html">Irisa</a>
+      <a href="mimir.html">Mimir</a>
+      <a href="lumina.html">Lumina</a>
+      <a href="lyriel.html">Lyriel</a>
+      <a href="dew.html" aria-current="page">Dew</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/dew.svg" alt="Dew Cradle 아이콘" width="180" height="180">
+      <div>
+        <p class="fairy-kind">이슬 요정들 · 요정 육성 게임</p>
+        <h1>Dew Cradle <span>듀 크래들</span> <em class="badge" data-release="Morph-house/DewCradle-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">새벽마다 세계수 잎 끝에 맺힌 이슬 한 방울이 미미르의 연못에 떨어지면, 물결 가운데서 아기 요정이 깨어나요.
+          요람지기가 되어 돌봐 주고 이웃 요정들에게 배우게 해서, 세계수의 빈 가지 하나를 맡을 요정으로 키워 주세요.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/DewCradle-releases" data-apk="Morph-house/DewCradle-releases" target="_blank" rel="noopener">APK 내려받기</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/DewCradle-releases/releases" target="_blank" rel="noopener">릴리즈 노트</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>연잎 요람에서 세계수까지</h2>
+      <p class="section-lead">게임 시간은 실제 시간과 함께 흘러요. 약 35일 동안 아기에서 어린이, 다 자란 요정으로 자라요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>돌봐 주기</h3><p>먹이고, 씻기고, 재우고, 쓰다듬고, 요람을 흔들어 줘요. 요람지기도 잠드는 시간이 있고, 요정이 아침에 깨워 주기도 해요.</p></div>
+        <div class="feature"><h3>하루 세 칸 일정</h3><p>배우기·심부름·쉬기·놀러 가기로 하루를 짜요. 배우려면 이슬 구슬이 들고, 심부름으로 벌어요.</p></div>
+        <div class="feature"><h3>이웃 요정 선생님</h3><p>미미르에게 지혜, 루미나에게 학식, 리리엘에게 노래, 플릿에게 날갯짓, 위스프에게 빛, 아이리사에게 손재주, 스타리엘에게 길찾기를 배워요.</p></div>
+        <div class="feature"><h3>놀아 주기</h3><p>물방울 받기, 물수제비, 반딧불 찾기 미니게임으로 함께 놀며 스트레스를 풀어 줘요.</p></div>
+        <div class="feature"><h3>보름달 축제</h3><p>다 자란 요정은 축제 대회에 나가요. 그 밖에도 작은 이벤트와 첫눈이 연못을 찾아와요.</p></div>
+        <div class="feature"><h3>꾸미기</h3><p>처음에 요정의 외형을 고르고, 아이리사의 공방에서 요람·머리 장식·연못 장식을, 떠돌이 요정 트로바에게서 옷을 사요.</p></div>
+        <div class="feature"><h3>60여 가지 엔딩</h3><p>무엇을 배우고 누구와 친해졌는지에 따라 맡을 일이 정해져요. 아쉬운 엔딩도 있지만, 어떤 요정이든 자기 자리를 찾아요.</p></div>
+        <div class="feature"><h3>세계수 도감</h3><p>세계수로 떠난 요정은 도감에 남고, 연못에는 새 이슬이 떨어져요. 남은 이슬 구슬의 절반은 다음 요정에게 이어져요.</p></div>
+      </div>
+      <p class="note">방치해도 요정은 죽지 않아요. 지치면 이슬로 돌아가 잠들었다가, 다시 돌보면 깨어나요.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 공개를 준비하고 있어요. 릴리스가 올라오면 위의 버튼으로 바로 받을 수 있어요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>알림</dt><dd>요정이 걱정될 때 알림으로 알려 줘요. 요정 알람과 함께 설정에서 끌 수 있어요.</dd>
+        <dt>세이브</dt><dd>폰을 바꿀 때는 암호화된 세이브 파일로 옮겨요. Google Drive나 Irisa Bridge로 바로 보낼 수 있고, 옮기는 동안은 시간이 멈춰요.</dd>
+        <dt>언어</dt><dd>한국어, 영어 (설정에서 고를 수 있어요)</dd>
+        <dt>데이터</dt><dd>요정과 도감, 육성 기록은 모두 기기 안에 있어요. 계정 로그인도 필요 없어요. <a href="privacy.html#dew">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" aria-label="다른 요정">
+      <a href="lyriel.html"><img src="assets/lyriel.svg" alt="" width="48" height="48"><span>← Lyriel Waltz</span></a>
+      <a href="wisp.html"><span>Wisp →</span><img src="assets/wisp.svg" alt="" width="48" height="48"></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
