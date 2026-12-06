@@ -95,10 +95,6 @@
 .app-switch a:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .app-switch img { border-radius: 12px; }
 
-/* 홈 카드의 자세히 보기 링크 */
-.more { display: inline-block; margin-top: 18px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: .92rem; }
-.more:hover { text-decoration: underline; }
-.fairy .btn.small + .more { margin-left: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   .app-hero-icon, .mote { animation: none; }

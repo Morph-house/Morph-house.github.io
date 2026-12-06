@@ -1,0 +1,95 @@
+// 요정(앱) 목록: 새 요정은 여기 한 줄 넣고 상세 페이지(<id>.html)와 아이콘(assets/<id>.svg)만 만들면 된다.
+// 이 목록으로 위쪽 "요정들" 메뉴, 홈의 요정 격자, 상세 페이지 아래 이전·다음 링크를 그린다.
+// version 은 GitHub에서 최신 버전을 못 읽어 올 때 보이는 기본 값이다 (version.js가 덮어씀).
+// script.js·version.js 보다 먼저 불러와야 한다 (등장 효과와 버전 표시가 여기서 만든 요소에도 걸리도록).
+const YDDRASIL_APPS = [
+  { id: "wisp", name: "Wisp", ko: "위스프", accent: "#4FD1C5",
+    kind: "도깨비불 요정 · 메신저 자동 응답",
+    blurb: "메신저 알림에 JavaScript 봇으로 자동 답장해요.",
+    repo: "Morph-house/Wisp-releases", version: "1.1.1", prefix: "v" },
+  { id: "flit", name: "Flit", ko: "플릿", accent: "#7FA8FF",
+    kind: "날갯짓 요정 · 할 일과 일정",
+    blurb: "\"내일 3시 치과\"처럼 적으면 알아서 챙겨 줘요.",
+    repo: "Morph-house/Flit-releases", version: "1.1.0", prefix: "" },
+  { id: "irisa", name: "Irisa Bridge", ko: "아이리사 브릿지", accent: "#B9A7FF",
+    kind: "다리 위의 요정 · 구글 드라이브 동기화",
+    blurb: "폰 폴더와 구글 드라이브 폴더 사이에 다리를 놓아요.",
+    repo: "Morph-house/IrisaBridge-releases", version: "1.1.0", prefix: "v" },
+  { id: "mimir", name: "Mimir", ko: "미미르", accent: "#F5B88A",
+    kind: "샘물 곁의 요정 · 온디바이스 AI 대화",
+    blurb: "폰 안의 작은 AI로 직접 깨운 리플들과 대화해요.",
+    repo: "Morph-house/Mimir-releases", version: "0.4.0", prefix: "v" },
+  { id: "lumina", name: "Lumina Archive", ko: "루미나 아카이브", accent: "#C9D6FF",
+    kind: "달의 요정 · 파일 관리자",
+    blurb: "달빛 서고에서 파일을 정리하고 바로 펼쳐 읽어요.",
+    repo: "Morph-house/LuminaArchive-releases", version: "1.0.1", prefix: "v" },
+  { id: "lyriel", name: "Lyriel Waltz", ko: "리리엘 왈츠", accent: "#FFB3D1",
+    kind: "달밤 숲의 요정 · 연습과 작곡 도우미",
+    blurb: "음을 맞추고 박자를 짚고, 떠오른 노래를 받아 적어요.",
+    repo: "Morph-house/LyrielWaltz-releases", version: "0.1.1", prefix: "v" },
+  { id: "dew", name: "Dew Cradle", ko: "듀 크래들", accent: "#A8E6F0",
+    kind: "이슬 요정들 · 요정 육성 게임",
+    blurb: "이슬에서 깨어난 아기 요정을 세계수까지 키워요.",
+    repo: "Morph-house/DewCradle-releases", version: "0.1.0", prefix: "v" },
+];
+
+(function () {
+  const apps = YDDRASIL_APPS;
+  const here = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const icon = (a, size) => `<img src="assets/${a.id}.svg" alt="" width="${size}" height="${size}">`;
+  const badge = (a) =>
+    `<em class="badge" data-release="${esc(a.repo)}"${a.prefix ? ` data-prefix="${esc(a.prefix)}"` : ""}>${esc(a.prefix + a.version)}</em>`;
+
+  // 위쪽 "요정들" 메뉴. data-fairy-menu="anchor" 이면 같은 페이지의 #id 로 이동한다 (개인정보처리방침).
+  document.querySelectorAll("[data-fairy-menu]").forEach((menu, n) => {
+    const toAnchor = menu.dataset.fairyMenu === "anchor";
+    const listId = `fairy-menu-${n}`;
+    const items = apps.map((a) =>
+      `<a href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
+      `${icon(a, 36)}<span>${esc(a.name)}<small>${esc(a.kind.split(" · ").pop())}</small></span></a>`).join("");
+    const all = toAnchor ? "" : `<a class="fairy-menu-all" href="./#fairies">모든 요정 한눈에 보기 →</a>`;
+    menu.innerHTML =
+      `<button type="button" aria-expanded="false" aria-controls="${listId}">요정들 <span aria-hidden="true">▾</span></button>` +
+      `<div class="fairy-menu-list" id="${listId}" hidden>${items}${all}</div>`;
+
+    const button = menu.querySelector("button");
+    const list = menu.querySelector(".fairy-menu-list");
+    const setOpen = (open) => { list.hidden = !open; button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => setOpen(list.hidden));
+    list.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !list.hidden) { setOpen(false); button.focus(); }
+    });
+  });
+
+  // 홈의 요정 격자
+  document.querySelectorAll("[data-fairy-grid]").forEach((grid) => {
+    grid.innerHTML = apps.map((a) =>
+      `<a class="fairy-card reveal" id="${a.id}" href="${a.id}.html" style="--accent:${a.accent}">` +
+      `${icon(a, 96)}<p class="fairy-kind">${esc(a.kind)}</p>` +
+      `<h3>${esc(a.name)}</h3><p class="fairy-ko">${esc(a.ko)}</p>` +
+      `<p class="fairy-blurb">${esc(a.blurb)}</p>${badge(a)}</a>`).join("") +
+      `<div class="fairy-card seed reveal"><div class="seed-icon" aria-hidden="true"><span></span></div>` +
+      `<p class="fairy-kind">새싹</p><h3>다음 요정</h3>` +
+      `<p class="fairy-blurb">세계수에는 아직 빈 가지가 많아요. 다음 요정이 맡을 일은 곧 알려 드릴게요.</p></div>`;
+  });
+
+  // "일곱 요정이 …" 처럼 요정 수를 글로 적는 자리
+  const words = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯"];
+  document.querySelectorAll("[data-fairy-count]").forEach((el) => {
+    el.textContent = words[apps.length] || String(apps.length);
+  });
+
+  // 상세 페이지 아래 이전·다음 요정 (처음과 끝은 이어짐)
+  document.querySelectorAll("[data-app-switch]").forEach((nav) => {
+    const i = apps.findIndex((a) => a.id === here);
+    if (i < 0) return;
+    const prev = apps[(i - 1 + apps.length) % apps.length];
+    const next = apps[(i + 1) % apps.length];
+    nav.innerHTML =
+      `<a href="${prev.id}.html">${icon(prev, 48)}<span>← ${esc(prev.name)}</span></a>` +
+      `<a href="${next.id}.html"><span>${esc(next.name)} →</span>${icon(next, 48)}</a>`;
+  });
+})();

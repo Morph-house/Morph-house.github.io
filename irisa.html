@@ -22,13 +22,7 @@
   <header class="nav">
     <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
     <nav>
-      <a href="wisp.html">Wisp</a>
-      <a href="flit.html">Flit</a>
-      <a href="irisa.html" aria-current="page">Irisa</a>
-      <a href="mimir.html">Mimir</a>
-      <a href="lumina.html">Lumina</a>
-      <a href="lyriel.html">Lyriel</a>
-      <a href="dew.html">Dew</a>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
     </nav>
   </header>
 
@@ -130,9 +124,8 @@
       </dl>
     </section>
 
-    <nav class="app-switch reveal" aria-label="다른 요정">
-      <a href="flit.html"><img src="assets/flit.svg" alt="" width="48" height="48"><span>← Flit</span></a>
-      <a href="mimir.html"><span>Mimir →</span><img src="assets/mimir.svg" alt="" width="48" height="48"></a>
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
     </nav>
   </main>
 
@@ -142,6 +135,7 @@
     <span class="sep">·</span>
     <a href="privacy.html">개인정보처리방침</a>
   </footer>
+  <script src="apps.js"></script>
   <script src="script.js"></script>
   <script src="version.js"></script>
 </body>

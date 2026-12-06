@@ -27,7 +27,7 @@
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
     <nav>
       <a href="#about">소개</a>
-      <a href="#fairies">요정들</a>
+      <span class="fairy-menu" data-fairy-menu><a href="#fairies">요정들</a></span>
       <a href="#promise">약속</a>
       <a href="#contact">연락</a>
     </nav>
@@ -68,180 +68,19 @@
     <!-- 요정(앱) 소개 -->
     <section id="fairies" class="fairies">
       <h2 class="reveal">가지마다 사는 요정들</h2>
-      <p class="section-lead reveal">일곱 요정이 지금 일하고 있습니다. 새 가지는 계속 자라는 중이에요.</p>
+      <p class="section-lead reveal"><span data-fairy-count>일곱</span> 요정이 지금 일하고 있습니다. 새 가지는 계속 자라는 중이에요.</p>
 
-      <article id="wisp" class="fairy reveal" style="--accent:#4FD1C5">
-        <img class="fairy-icon" src="assets/wisp.svg" alt="Wisp 아이콘: 청록색 도깨비불 요정" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">도깨비불 요정 · 메신저 자동 응답</p>
-          <h3>Wisp <span>위스프</span> <em class="badge" data-release="Morph-house/Wisp-releases" data-prefix="v">v1.0.1</em></h3>
-          <p>메신저 알림을 받아 자동으로 답장하는 봇 앱입니다. JavaScript로 스크립트를 써서
-            명령어 응답, 공지 전달, 시간 재기 같은 동작을 직접 만들 수 있어요.
-            밤길의 도깨비불처럼, 대화방 한쪽에서 조용히 불을 밝힙니다.</p>
-          <ul class="chips">
-            <li>JavaScript 스크립트 (레거시 · API2)</li>
-            <li>알림 기반 자동 답장</li>
-            <li>재부팅 뒤 자동 컴파일</li>
-            <li>태블릿 세 칸 편집기</li>
-            <li>PC용 Wisp Desktop 편집기</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/Wisp-releases/releases/download/v1.0.1/app-release.apk" data-apk="Morph-house/Wisp-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/Wisp-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/WispDesktop-Release" target="_blank" rel="noopener">Wisp Desktop (PC)</a>
-          </div>
-          <a class="more" href="wisp.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="flit" class="fairy reveal" style="--accent:#7FA8FF">
-        <img class="fairy-icon" src="assets/flit.svg" alt="Flit 아이콘: 투명한 날개를 단 작은 요정" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">날갯짓 요정 · 할 일과 일정</p>
-          <h3>Flit <span>플릿</span> <em class="badge" data-release="Morph-house/Flit-releases">1.0.2</em></h3>
-          <p>할 일과 일정을 가볍게 적고 잊지 않게 챙겨 주는 앱입니다. "내일 3시 회의"처럼
-            평소 말투로 적으면 날짜와 시간을 알아듣고, 정해진 시간이나 장소에서 살짝 알려 줍니다.
-            날갯짓하듯 톡, 필요한 순간에 날아듭니다.</p>
-          <ul class="chips">
-            <li>자연어로 빠른 입력</li>
-            <li>반복 일정 · 하위 할 일</li>
-            <li>시간 · 장소 알림</li>
-            <li>오늘 할 일 · 월간 위젯</li>
-            <li>기기 캘린더 연동</li>
-            <li>공유 메뉴 · 빠른 설정 타일</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/Flit-releases/releases/download/v1.0.2/Flit-v1.0.2.apk" data-apk="Morph-house/Flit-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/Flit-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="flit.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="irisa" class="fairy reveal" style="--accent:#B9A7FF">
-        <img class="fairy-icon" src="assets/irisa.svg" alt="Irisa Bridge 아이콘: 빛무리 속에서 다리 조각 위에 떠 있는 요정 아이리사" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">다리 위의 요정 · 구글 드라이브 동기화</p>
-          <h3>Irisa Bridge <span>아이리사 브릿지</span> <em class="badge" data-release="Morph-house/IrisaBridge-releases" data-prefix="v">v1.0.0</em></h3>
-          <p>구글 드라이브 폴더와 휴대폰 폴더를 이어 주는 동기화 앱입니다. 요정 아이리사가
-            두 기슭 사이에 다리를 놓고 사진, 문서, 영상을 실어 나릅니다. 일이 끝나면
-            다리 위에 내려앉아 쉬어요.</p>
-          <ul class="chips">
-            <li>양방향 · 한 방향 동기화</li>
-            <li>충돌본 보존</li>
-            <li>최근 3번 되돌리기</li>
-            <li>끊긴 업로드 이어 올리기</li>
-            <li>15분 ~ 1시간 백그라운드 동기화</li>
-            <li>스킨 5종 · 다크·라이트</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/IrisaBridge-releases/releases/download/v1.0.0/IrisaBridge-v1.0.0.apk" data-apk="Morph-house/IrisaBridge-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/IrisaBridge-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="irisa.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="mimir" class="fairy reveal" style="--accent:#F5B88A">
-        <img class="fairy-icon" src="assets/mimir.svg" alt="Mimir 아이콘: 샘물 위의 물방울과 퍼지는 물결" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">샘물 곁의 요정 · 온디바이스 AI 대화</p>
-          <h3>Mimir <span>미미르</span> <em class="badge" data-release="Morph-house/Mimir-releases" data-prefix="v">v0.4.0</em></h3>
-          <p>폰 안에서 작은 AI 모델을 돌려 리플(봇)과 대화하는 앱입니다. 대화는 폰 밖으로 나가지 않아요.
-            샘물 곁에서 리플을 깨우고, 다른 앱의 부름에도 대답해요.</p>
-          <ul class="chips">
-            <li>리플 만들기</li>
-            <li>온디바이스 AI 모델</li>
-            <li>글자 단위 대답</li>
-            <li>기억의 책</li>
-            <li>다른 앱에서 리플 부르기</li>
-            <li>샘 깨워 두기</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/Mimir-releases/releases/download/v0.4.0/Mimir-v0.4.0.apk" data-apk="Morph-house/Mimir-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/Mimir-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="mimir.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="lumina" class="fairy reveal" style="--accent:#C9D6FF">
-        <img class="fairy-icon" src="assets/lumina.svg" alt="Lumina Archive 아이콘: 초승달에 걸터앉은 요정 루미나와 곁에 기대어 둔 책" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">달의 요정 · 파일 관리자</p>
-          <h3>Lumina Archive <span>루미나 아카이브</span> <em class="badge" data-release="Morph-house/LuminaArchive-releases" data-prefix="v">v0.1.0</em></h3>
-          <p>폰 저장소를 달빛이 비추는 서고로 바꿔 주는 파일 관리자입니다. 요정 루미나가 서가를
-            정리하고, 텍스트·코드·PDF는 앱 안에서 바로 펼쳐 읽어요. 파일은 기기 밖으로 나가지 않아요.</p>
-          <ul class="chips">
-            <li>복사 · 이동 · 압축</li>
-            <li>휴지통 되살리기</li>
-            <li>파일 이름 검색</li>
-            <li>텍스트 · 코드 · PDF 열람실</li>
-            <li>지문으로 여는 비밀 서고</li>
-            <li>저장 공간 달의 지도</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/LuminaArchive-releases/releases/download/v0.1.0/LuminaArchive-v0.1.0.apk" data-apk="Morph-house/LuminaArchive-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/LuminaArchive-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="lumina.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="lyriel" class="fairy reveal" style="--accent:#FFB3D1">
-        <img class="fairy-icon" src="assets/lyriel.svg" alt="Lyriel Waltz 아이콘: 오선 위에서 한쪽 발끝으로 선 흰 드레스의 요정 리리엘" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">달밤 숲의 요정 · 연습과 작곡 도우미</p>
-          <h3>Lyriel Waltz <span>리리엘 왈츠</span> <em class="badge" data-release="Morph-house/LyrielWaltz-releases" data-prefix="v">v0.1.1</em></h3>
-          <p>음을 맞추고, 박자에 맞춰 춤추고, 떠오른 노래를 받아 적는 악기 연습·작곡 앱입니다.
-            요정 리리엘이 튜너와 메트로놈 위에서 춤추고, 흥얼거린 멜로디를 악보로 옮겨 줘요. 소리 분석은 모두 폰 안에서 해요.</p>
-          <ul class="chips">
-            <li>기타 · 베이스 · 우쿨렐레 튜너</li>
-            <li>메트로놈</li>
-            <li>코드 듣기</li>
-            <li>코드 악보 사진 인식</li>
-            <li>코드에 새 옷 입히기</li>
-            <li>흥얼거림 → 악보</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/LyrielWaltz-releases/releases/download/v0.1.1/LyrielWaltz-v0.1.1.apk" data-apk="Morph-house/LyrielWaltz-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/LyrielWaltz-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="lyriel.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article id="dew" class="fairy reveal" style="--accent:#A8E6F0">
-        <img class="fairy-icon" src="assets/dew.svg" alt="Dew Cradle 아이콘: 밤하늘 아래 둥근 세계수와 그 둘레에서 빛나는 요정 다섯, 발밑의 작은 연못" width="128" height="128">
-        <div class="fairy-body">
-          <p class="fairy-kind">이슬 요정들 · 요정 육성 게임</p>
-          <h3>Dew Cradle <span>듀 크래들</span> <em class="badge" data-release="Morph-house/DewCradle-releases" data-prefix="v">v0.1.0</em></h3>
-          <p>미미르의 연못에서 이슬로 깨어난 아기 요정을 요람지기가 되어 키워요. 돌봐 주고, 일정을 짜서
-            이웃 요정들에게 배우게 하고, 약 35일 뒤 다 자란 요정을 세계수의 빈 가지로 보내 줘요.</p>
-          <ul class="chips">
-            <li>실시간 돌봄</li>
-            <li>하루 세 칸 일정</li>
-            <li>이웃 요정 선생님 7</li>
-            <li>미니게임 · 보름달 축제</li>
-            <li>60여 가지 엔딩</li>
-            <li>세계수 도감</li>
-          </ul>
-          <div class="downloads">
-            <a class="btn primary small" href="https://github.com/Morph-house/DewCradle-releases/releases/download/v0.1.0/DewCradle-v0.1.0.apk" data-apk="Morph-house/DewCradle-releases" rel="noopener">APK 내려받기</a>
-            <a class="btn ghost small" href="https://github.com/Morph-house/DewCradle-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
-          </div>
-          <a class="more" href="dew.html">자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article class="fairy seed reveal">
-        <div class="seed-icon" aria-hidden="true"><span></span></div>
-        <div class="fairy-body">
-          <p class="fairy-kind">새싹</p>
-          <h3>다음 요정</h3>
-          <p>세계수에는 아직 빈 가지가 많습니다. 다음 요정이 어떤 일을 맡을지는 곧 알려 드릴게요.</p>
-        </div>
-      </article>
+      <div class="fairy-grid" data-fairy-grid>
+        <ul class="fairy-fallback">
+          <li><a href="wisp.html">Wisp</a></li>
+          <li><a href="flit.html">Flit</a></li>
+          <li><a href="irisa.html">Irisa Bridge</a></li>
+          <li><a href="mimir.html">Mimir</a></li>
+          <li><a href="lumina.html">Lumina Archive</a></li>
+          <li><a href="lyriel.html">Lyriel Waltz</a></li>
+          <li><a href="dew.html">Dew Cradle</a></li>
+        </ul>
+      </div>
     </section>
 
     <!-- 만드는 방식 -->
@@ -277,6 +116,7 @@
     <a href="privacy.html">개인정보처리방침</a>
   </footer>
 
+  <script src="apps.js"></script>
   <script src="script.js"></script>
   <script src="version.js"></script>
 </body>
