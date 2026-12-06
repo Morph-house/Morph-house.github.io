@@ -82,10 +82,6 @@
 .direction-list div { padding: 16px; border-radius: 16px; border: 1px solid var(--line); text-align: center; background: rgba(17, 26, 58, .5); }
 .direction-list b { display: block; color: var(--accent); margin-bottom: 4px; }
 .direction-list span { color: var(--muted); font-size: .9rem; }
-.skins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-.skin { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: rgba(17, 26, 58, .55); text-align: center; padding-bottom: 14px; }
-.skin span { display: block; height: 110px; margin-bottom: 12px; background: radial-gradient(circle at 50% 45%, var(--c) 0 6px, color-mix(in srgb, var(--c) 35%, transparent) 7px 20px, transparent 34px), linear-gradient(var(--a), var(--b)); }
-.skin small { display: block; color: var(--muted); font-size: .8rem; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin: 28px auto 0; }
 .plan { padding: 24px; border-radius: 22px; border: 1px solid var(--line); background: rgba(17, 26, 58, .55); }
 .plan.pro { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 20%, transparent); }
@@ -109,7 +105,6 @@
 }
 @media (max-width: 860px) {
   .showcase { grid-template-columns: 1fr; }
-  .skins { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .app-hero { grid-template-columns: 1fr; text-align: center; gap: 20px; padding-top: 48px !important; }
