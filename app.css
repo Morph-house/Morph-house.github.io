@@ -7,6 +7,7 @@
 .app-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
 .app-hero h1 span { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--muted); margin-left: 10px; }
 .app-hero .lead { margin: 18px 0 28px; }
+.install-hint { margin: 14px 0 0; font-size: .9rem; color: var(--muted); }
 .app-page .fairy-kind { color: var(--accent); }
 .app-page .btn.primary { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, white)); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent); }
 

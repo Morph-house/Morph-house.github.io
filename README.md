@@ -9,6 +9,7 @@ Wisp, Flit, Irisa Bridge 등 요정 컨셉 앱을 만드는 Yddrasil 소개용 �
 index.html        홈 (Yddrasil 소개, 요정 격자, 약속, 연락)
 <id>.html         요정별 상세 페이지 (wisp.html, flit.html …)
 privacy.html      개인정보처리방침
+install.html      APK 설치 안내 (앱 페이지 버튼 아래와 바닥글에서 링크)
 apps.js           요정 목록. 위쪽 "요정들" 메뉴, 홈 요정 격자, 상세 페이지 아래 이전·다음 링크를 여기서 그림
 version.js        GitHub 최신 릴리스에서 버전 배지와 APK 링크를 받아 와 채움
 script.js         별·빛가루 배경, 스크롤 등장 효과
