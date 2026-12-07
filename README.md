@@ -40,7 +40,10 @@ tools/og-card.html  요정별 공유 이미지를 찍는 틀
 3. 기존 상세 페이지 하나(예: `dew.html`)를 복사해 `<id>.html`로 만들고 내용을 바꿉니다.
 4. 홈 `index.html`의 `fairy-fallback` 목록에 링크 한 줄을 더합니다
    (스크립트가 꺼진 환경에서만 보이는 목록이라, 빠뜨려도 화면에는 영향이 없습니다).
-. 아래 "공유 이미지"대로 `assets/og/<id>.jpg`를 만들고, 상세 페이지의 `og:image`를 그 주소로 바꿉니다.
+5. `privacy.html`에 그 앱의 개인정보처리방침 항목(`id="<id>"`)을 더합니다.
+6. 아래 "공유 이미지"대로 `assets/og/<id>.jpg`를 만들고, 상세 페이지의 `og:image`를 그 주소로 바꿉니다.
+7. `world.html`에 그 요정의 이야기 카드(`id="lore-<id>"`)를 더하고, 그 파일 아래쪽 스크립트의 `PLACE`에 사는 곳을 적습니다.
+   뿌리에 사는 요정이면 `ROOTS`에도 넣습니다. 세계관은 각 앱 기획서의 "컨셉"과 Dew Cradle 기획서 1장을 따릅니다.
 
 스크린샷은 `assets/shots/<id>-*.jpg`에 넣고, 상세 페이지의 `.shots` 갤러리에 `<figure class="shot">`로 붙입니다.
 
