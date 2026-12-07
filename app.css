@@ -96,6 +96,68 @@
 .app-switch a:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .app-switch img { border-radius: 12px; }
 
+/* 세계수 이야기 (world.html) */
+.world-hero { text-align: center; padding-top: 96px !important; padding-bottom: 24px !important; }
+.world-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.world-hero .lead { margin: 20px auto 0; max-width: 40em; }
+.world-hero .lead strong { display: block; margin: 12px 0; font-family: var(--serif); font-size: 1.2rem; color: var(--text); }
+
+.world-tree { position: relative; max-width: 760px; margin: 0 auto; }
+.world-tree::before { content: ""; position: absolute; left: 50%; top: 92px; bottom: 176px; width: 4px; transform: translateX(-50%); border-radius: 4px;
+  background: linear-gradient(to top, rgba(165, 243, 252, .55), rgba(165, 243, 252, .1)); box-shadow: 0 0 18px rgba(165, 243, 252, .25); }
+.tree-crown { position: relative; text-align: center; padding-bottom: 28px; }
+.tree-crown p { margin: 10px 0 0; font-family: var(--serif); font-weight: 700; color: var(--gold); }
+.tree-crown small { display: block; font-family: var(--sans); font-weight: 400; font-size: .82rem; color: var(--muted); }
+.tree-seed { display: inline-block; width: 12px; height: 12px; margin: 0 10px; border-radius: 50%; border: 1px dashed var(--gold); box-shadow: 0 0 12px rgba(253, 230, 138, .35); }
+.tree-branch { position: relative; width: 50%; padding: 10px 34px; box-sizing: border-box; display: flex; }
+.tree-branch.left { justify-content: flex-end; }
+.tree-branch.right { margin-left: 50%; }
+.tree-branch::after { content: ""; position: absolute; top: 50%; width: 34px; height: 2px; background: color-mix(in srgb, var(--line) 60%, rgba(165, 243, 252, .4)); }
+.tree-branch.left::after { right: 0; }
+.tree-branch.right::after { left: 0; }
+.tree-node { --accent: var(--wisp); display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 999px; text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: rgba(17, 26, 58, .75);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 16%, transparent); transition: transform .3s, border-color .3s; }
+.app-page main a.tree-node { color: var(--text); }
+.tree-node:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.tree-branch.left .tree-node { flex-direction: row-reverse; padding: 8px 8px 8px 18px; text-align: right; }
+.tree-node img { border-radius: 14px; flex: none; }
+.tree-node b { display: block; font-family: var(--serif); font-size: 1.05rem; color: color-mix(in srgb, var(--accent) 55%, white); }
+.tree-node small { display: block; color: var(--muted); font-size: .82rem; }
+.tree-ground { position: relative; margin: 28px 0 22px; text-align: center; border-top: 1px dashed rgba(165, 243, 252, .25); }
+.tree-ground span { position: relative; top: -.8em; padding: 0 14px; background: #0B1026; color: var(--muted); font-size: .85rem; letter-spacing: .2em; }
+.tree-roots { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.tree-cycle { margin: 22px auto 0; max-width: 32em; text-align: center; color: var(--muted); font-size: .9rem; }
+
+.lore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.lore { --accent: var(--wisp); display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: 22px; scroll-margin-top: 90px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, transparent), rgba(17, 26, 58, .55)); }
+.lore > img { flex: none; border-radius: 16px; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 40%, transparent)); }
+.lore-place { margin: 0 0 4px; color: var(--accent); font-size: .82rem; font-weight: 600; }
+.lore h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.lore h3 span { font-family: var(--sans); font-size: .85rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.lore p:not(.lore-place) { margin: 0 0 12px; color: #C9D2F2; font-size: .94rem; line-height: 1.75; }
+.lore a { font-size: .9rem; text-decoration: none; }
+
+.bond-title { text-align: center; font-size: 1.3rem; margin: 48px 0 4px; }
+.teachers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; max-width: 900px; margin: 20px auto 0; }
+.teachers a { --accent: var(--wisp); display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; text-decoration: none;
+  border: 1px solid var(--line); background: rgba(17, 26, 58, .55); transition: border-color .3s; }
+.app-page main .teachers a { color: var(--muted); }
+.teachers a:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.teachers img { border-radius: 10px; flex: none; }
+.teachers span { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.teachers b { display: block; color: color-mix(in srgb, var(--accent) 60%, white); font-size: .98rem; }
+.bond-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 48px; }
+.bond { --accent: var(--wisp); padding: 24px; border-radius: 22px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: rgba(17, 26, 58, .55); }
+.bond-icons { display: flex; gap: 8px; margin-bottom: 14px; min-height: 44px; align-items: center; }
+.bond-icons img { border-radius: 12px; }
+.bond-mark { width: 18px; height: 18px; margin: 0 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+.bond h3 { font-size: 1.12rem; margin-bottom: 8px; color: color-mix(in srgb, var(--accent) 55%, white); }
+.bond p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+.world-end { text-align: center; }
+.world-end .cta { justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .app-hero-icon, .mote { animation: none; }
@@ -117,4 +179,10 @@
   .app-switch a span { font-size: .85rem; }
   .shot { flex-basis: 64vw; }
   .shots.small .shot { flex-basis: 42vw; }
+  .world-tree::before { left: 22px; }
+  .tree-branch, .tree-branch.left, .tree-branch.right { width: auto; margin-left: 22px; padding: 8px 0 8px 26px; justify-content: flex-start; }
+  .tree-branch.left::after, .tree-branch.right::after { left: 0; right: auto; width: 26px; }
+  .tree-branch.left .tree-node { flex-direction: row; padding: 8px 18px 8px 8px; text-align: left; }
+  .tree-crown { text-align: left; padding-left: 4px; }
+  .lore { flex-direction: column; gap: 12px; padding: 20px; }
 }

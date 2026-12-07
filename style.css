@@ -81,6 +81,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
 /* 소개 */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; color: var(--muted); font-size: 1.05rem; }
 .about-grid p { margin: 0; }
+.about-more { text-align: center; margin: 36px 0 0; }
 
 /* 요정 카드 (홈 격자, apps.js가 그림) */
 .section-lead { text-align: center; color: var(--muted); margin: 0 0 48px; }
@@ -137,6 +138,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
 .fairy-menu-list img { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; }
 .fairy-menu-list small { display: block; color: var(--muted); font-size: .75rem; }
 .nav .fairy-menu-list .fairy-menu-all { grid-column: 1 / -1; justify-content: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; margin-top: 4px; }
+.nav .fairy-menu-list .fairy-menu-all + .fairy-menu-all { border-top: 0; margin-top: 0; }
 
 /* 약속 */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }

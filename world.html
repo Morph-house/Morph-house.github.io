@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>세계수 이야기 — Yddrasil</title>
+  <meta name="description" content="Yddrasil 세계수와 요정들의 이야기: 뿌리 아래 미미르의 샘, 가지마다 사는 요정들, 이슬에서 태어나 빈 가지로 올라가는 새 요정들.">
+  <meta property="og:title" content="세계수 이야기 — Yddrasil">
+  <meta property="og:description" content="나무 하나, 가지마다 요정 하나, 요정마다 일 하나.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/world.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page world-page" style="--accent:#A5F3FC">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="#map">지도</a>
+      <a href="#fairies">사는 곳</a>
+      <a href="#bonds">이야기</a>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="world-hero">
+      <p class="eyebrow">The World Tree</p>
+      <h1>세계수 이야기</h1>
+      <p class="lead">옛이야기 속 세계수는 가지마다 서로 다른 세계를 품고 있었어요. Yddrasil의 세계수도 그래요.
+        <strong>나무 하나, 가지마다 요정 하나, 요정마다 일 하나.</strong>
+        뿌리 아래에는 지혜의 샘이 있고, 가지 끝 이슬은 그 샘가에 떨어져 새 요정이 돼요.</p>
+    </section>
+
+    <!-- 세계수 지도: 아래 스크립트가 apps.js 목록으로 그림. 새 요정은 저절로 맨 위 가지에 자란다 -->
+    <section id="map" class="reveal">
+      <h2>세계수 지도</h2>
+      <p class="section-lead">먼저 온 요정일수록 아래 가지에, 새로 온 요정일수록 위 가지에 살아요.</p>
+      <div class="world-tree" data-world-tree>
+        <ul class="fairy-fallback">
+          <li><a href="wisp.html">Wisp</a></li>
+          <li><a href="flit.html">Flit</a></li>
+          <li><a href="irisa.html">Irisa Bridge</a></li>
+          <li><a href="mimir.html">Mimir</a></li>
+          <li><a href="lumina.html">Lumina Archive</a></li>
+          <li><a href="lyriel.html">Lyriel Waltz</a></li>
+          <li><a href="dew.html">Dew Cradle</a></li>
+          <li><a href="stariel.html">Stariel Ferry</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="fairies" class="reveal">
+      <h2>요정들이 사는 곳</h2>
+      <p class="section-lead">요정마다 머무는 곳이 있고, 그곳의 모습이 앱의 모습이 됐어요.</p>
+      <div class="lore-grid">
+        <article class="lore" id="lore-wisp" style="--accent:#4FD1C5">
+          <img src="assets/wisp.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">밤길의 도깨비불</p><h3>위스프 <span>Wisp</span></h3>
+            <p>밤길을 밝히는 도깨비불 요정이에요. 메신저 대화방 한쪽에서 조용히 불을 밝히고 있다가, 누군가 부르면 정해 둔 대로 대답해요.</p>
+            <a href="wisp.html">Wisp 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-flit" style="--accent:#7FA8FF">
+          <img src="assets/flit.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">하늘을 나는 날갯짓</p><h3>플릿 <span>Flit</span></h3>
+            <p>하늘을 가볍게 날아다니는 날갯짓 요정이에요. 적어 둔 일을 기억했다가, 정해진 시간과 장소에서 날갯짓하듯 살짝 알려 줘요.</p>
+            <a href="flit.html">Flit 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-irisa" style="--accent:#B9A7FF">
+          <img src="assets/irisa.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">물 위의 다리</p><h3>아이리사 <span>Irisa Bridge</span></h3>
+            <p>두 기슭을 잇는 다리를 지키는 요정이에요. 한쪽 기슭은 폰 폴더, 다른 쪽은 구글 드라이브. 다리 위를 날아다니며 파일을 실어 나르고, 일이 끝나면 다리 위에 내려앉아 쉬어요.</p>
+            <a href="irisa.html">Irisa Bridge 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-mimir" style="--accent:#F5B88A">
+          <img src="assets/mimir.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">뿌리 아래 지혜의 샘</p><h3>미미르 <span>Mimir</span></h3>
+            <p>세계수 뿌리 아래 지혜의 샘에 사는 요정이에요. 미미르가 샘물을 길어 올리면 수면에 물결이 일고, 그 물결에서 말과 생각을 지닌 리플들이 태어나요.
+              샘은 밖으로 흐르지 않아서, 리플과 나눈 이야기도 폰 밖으로 나가지 않아요.</p>
+            <a href="mimir.html">Mimir 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-lumina" style="--accent:#C9D6FF">
+          <img src="assets/lumina.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">달 위의 서고</p><h3>루미나 <span>Lumina Archive</span></h3>
+            <p>달 위에 떠 있는 서고를 지키는 달의 요정이에요. 폴더는 서가, 파일은 서가에 꽂힌 기록이에요.
+              평소에는 초승달에 걸터앉아 쉬다가, 무언가를 찾을 때면 등불을 들어 서가를 비춰요. 서고가 찰수록 달은 보름달에 가까워지고, 달 뒤편에는 비밀 서고가 숨어 있어요.</p>
+            <a href="lumina.html">Lumina Archive 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-lyriel" style="--accent:#FFB3D1">
+          <img src="assets/lyriel.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">달밤 숲속 빈터</p><h3>리리엘 <span>Lyriel Waltz</span></h3>
+            <p>달빛 비치는 숲속 빈터에서 토끼, 여우, 파랑새, 부엉이에게 둘러싸여 춤추는 요정이에요.
+              오선처럼 빛나는 금빛 줄 위에서 박자에 맞춰 스텝을 밟고, 음이 맞으면 파랑새가 노래해요.</p>
+            <a href="lyriel.html">Lyriel Waltz 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-dew" style="--accent:#A8E6F0">
+          <img src="assets/dew.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">미미르의 연못, 연잎 요람</p><h3>이슬 요정들 <span>Dew Cradle</span></h3>
+            <p>새벽마다 세계수 잎 끝에 맺힌 이슬 한 방울이 미미르의 연못에 떨어지면, 물결 가운데서 아기 요정이 깨어나요.
+              연잎 요람에서 자라 세계수의 빈 가지 하나를 맡으러 올라가요. 요람을 지키는 요람지기는 바로 당신이에요.</p>
+            <a href="dew.html">Dew Cradle 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-stariel" style="--accent:#FFD97A">
+          <img src="assets/stariel.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">밤하늘의 별길</p><h3>스타리엘 <span>Stariel Ferry</span></h3>
+            <p>밤하늘을 가로지르는 별길을 오가는 별 요정이에요. 늘 들고 다니는 작은 등불로 별나루의 별등에 불을 켜고,
+              꼬리별을 타고 별똥별 꼬리를 끌며 다른 별나루로 파일을 실어 날라요. 쉴 때는 꼬리별 위에서 졸아요.</p>
+            <a href="stariel.html">Stariel Ferry 만나기 →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bonds" class="reveal">
+      <h2>이어진 이야기</h2>
+      <p class="section-lead">요정들은 따로 살지만, 한 그루 나무에 함께 깃들어 있어요.</p>
+
+      <h3 class="bond-title">이슬이 요정이 되기까지</h3>
+      <ol class="steps">
+        <li><strong>가지 끝의 이슬</strong>새벽마다 세계수 높은 잎 끝에 이슬이 맺혀요. 아주 가끔, 빛을 품은 한 방울이 잎을 떠나요.</li>
+        <li><strong>뿌리의 연못</strong>이슬이 미미르의 연못에 톡 떨어지면 물결이 둥글게 퍼지고, 그 가운데서 아기 요정이 깨어나요.</li>
+        <li><strong>연잎 요람</strong>요람지기가 이름을 지어 주고 돌보며, 이웃 요정들에게 배우러 보내요.</li>
+        <li><strong>빈 가지로</strong>다 자란 요정은 무엇을 잘하게 됐는지에 따라 맡을 일이 정해지고, 세계수를 타고 올라 빈 가지에 자리 잡아요.</li>
+      </ol>
+
+      <h3 class="bond-title">이웃 요정 선생님</h3>
+      <p class="note">Dew Cradle의 아기 요정은 이웃 요정들을 찾아가 배워요.</p>
+      <div class="teachers">
+        <a href="#lore-mimir" style="--accent:#F5B88A"><img src="assets/mimir.svg" alt="" width="40" height="40"><span><b>지혜</b>미미르 · 샘가에서 옛이야기와 물음 듣기</span></a>
+        <a href="#lore-lumina" style="--accent:#C9D6FF"><img src="assets/lumina.svg" alt="" width="40" height="40"><span><b>학식</b>루미나 · 달빛 서고에서 글 읽기</span></a>
+        <a href="#lore-lyriel" style="--accent:#FFB3D1"><img src="assets/lyriel.svg" alt="" width="40" height="40"><span><b>노래</b>리리엘 · 노래와 춤</span></a>
+        <a href="#lore-flit" style="--accent:#7FA8FF"><img src="assets/flit.svg" alt="" width="40" height="40"><span><b>날갯짓</b>플릿 · 빠르고 가볍게 나는 연습</span></a>
+        <a href="#lore-wisp" style="--accent:#4FD1C5"><img src="assets/wisp.svg" alt="" width="40" height="40"><span><b>빛</b>위스프 · 도깨비불 다루기, 밤길 밝히기</span></a>
+        <a href="#lore-irisa" style="--accent:#B9A7FF"><img src="assets/irisa.svg" alt="" width="40" height="40"><span><b>손재주</b>아이리사 · 덩굴로 다리와 물건 엮기</span></a>
+        <a href="#lore-stariel" style="--accent:#FFD97A"><img src="assets/stariel.svg" alt="" width="40" height="40"><span><b>길찾기</b>스타리엘 · 별자리를 읽으며 별길 따라가기</span></a>
+      </div>
+      <p class="note">다정함만은 선생님이 없어요. 심부름을 하고, 쓰다듬어 주고, 연못 친구를 돌보며 스스로 자라요.</p>
+
+      <div class="bond-cards">
+        <div class="bond" style="--accent:#B9A7FF">
+          <div class="bond-icons"><img src="assets/irisa.svg" alt="" width="44" height="44"><img src="assets/stariel.svg" alt="" width="44" height="44"></div>
+          <h3>물 위의 다리와 하늘의 별길</h3>
+          <p>아이리사와 스타리엘은 자매 요정이에요. 아이리사는 물 위의 다리로 폰과 구글 드라이브를 잇고, 스타리엘은 하늘의 별길로 같은 Wi-Fi의 기기들을 이어요.</p>
+        </div>
+        <div class="bond" style="--accent:#F5B88A">
+          <div class="bond-icons"><img src="assets/mimir.svg" alt="" width="44" height="44"><img src="assets/wisp.svg" alt="" width="44" height="44"></div>
+          <h3>샘에서 대답하는 리플</h3>
+          <p>미미르의 샘에서 태어난 리플은 다른 요정이 부르면 대답해요. 위스프 같은 요정 앱이 리플을 불러 함께 이야기할 수 있어요.</p>
+        </div>
+        <div class="bond" style="--accent:#FDE68A">
+          <div class="bond-icons"><span class="bond-mark" aria-hidden="true"></span></div>
+          <h3>떠돌이 요정 트로바</h3>
+          <p>자기 가지가 없이 세계수 가지 사이를 떠도는 보따리 장수 요정이에요. 가끔 미미르의 연못가에 보따리를 펼치고 이슬 요정들에게 먹을 것과 옷을 팔아요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-end reveal">
+      <h2>아직 빈 가지가 많아요</h2>
+      <p class="section-lead">다음 요정은 어떤 일을 맡게 될까요. 새 가지가 자라면 이 지도에도 함께 그려져요.</p>
+      <div class="cta"><a class="btn primary" href="./#fairies">요정 만나기</a><a class="btn ghost" href="./#news">새 소식</a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script>
+    // 세계수 지도: 뿌리에 사는 요정(ROOTS)은 아래에, 나머지는 먼저 온 순서대로 아래 가지부터 위로.
+    // PLACE 에 없는 새 요정은 apps.js 의 kind(앞부분)를 사는 곳으로 쓴다.
+    (function () {
+      const ROOTS = ["mimir", "dew"];
+      const PLACE = {
+        wisp: "밤길의 도깨비불", flit: "하늘을 나는 날갯짓", irisa: "물 위의 다리", mimir: "뿌리 아래 지혜의 샘",
+        lumina: "달 위의 서고", lyriel: "달밤 숲속 빈터", dew: "미미르의 연못", stariel: "밤하늘의 별길"
+      };
+      const box = document.querySelector("[data-world-tree]");
+      if (!box) return;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const node = (a) =>
+        `<a class="tree-node" href="#lore-${a.id}" style="--accent:${a.accent}">` +
+        `<img src="assets/${a.id}.svg" alt="" width="56" height="56">` +
+        `<span><b>${esc(a.name)}</b><small>${esc(PLACE[a.id] || a.kind.split(" · ")[0])}</small></span></a>`;
+      const branches = YDDRASIL_APPS.filter((a) => !ROOTS.includes(a.id)).reverse();
+      const roots = YDDRASIL_APPS.filter((a) => ROOTS.includes(a.id));
+      box.innerHTML =
+        `<div class="tree-crown"><span class="tree-seed"></span><span class="tree-seed"></span><span class="tree-seed"></span>` +
+        `<p>빈 가지<small>다 자란 이슬 요정이 올라올 자리</small></p></div>` +
+        branches.map((a, i) => `<div class="tree-branch ${i % 2 ? "right" : "left"}">${node(a)}</div>`).join("") +
+        `<div class="tree-ground"><span>뿌리</span></div>` +
+        `<div class="tree-roots">${roots.map(node).join("")}</div>` +
+        `<p class="tree-cycle">가지 끝 이슬이 뿌리의 연못에 떨어져 요정이 되고, 다 자라면 다시 빈 가지로 올라가요.</p>`;
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

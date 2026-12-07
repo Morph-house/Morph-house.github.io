@@ -53,7 +53,9 @@ const YDDRASIL_APPS = [
     const items = apps.map((a) =>
       `<a href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
       `${icon(a, 36)}<span>${esc(a.name)}<small>${esc(a.kind.split(" · ").pop())}</small></span></a>`).join("");
-    const all = toAnchor ? "" : `<a class="fairy-menu-all" href="./#fairies">모든 요정 한눈에 보기 →</a>`;
+    const all = toAnchor ? "" :
+      `<a class="fairy-menu-all" href="./#fairies">모든 요정 한눈에 보기 →</a>` +
+      `<a class="fairy-menu-all" href="world.html">세계수 이야기 →</a>`;
     menu.innerHTML =
       `<button type="button" aria-expanded="false" aria-controls="${listId}">요정들 <span aria-hidden="true">▾</span></button>` +
       `<div class="fairy-menu-list" id="${listId}" hidden>${items}${all}</div>`;
