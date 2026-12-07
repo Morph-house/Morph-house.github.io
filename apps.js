@@ -1,6 +1,7 @@
 // 요정(앱) 목록: 새 요정은 여기 한 줄 넣고 상세 페이지(<id>.html)와 아이콘(assets/<id>.svg)만 만들면 된다.
 // 이 목록으로 위쪽 "요정들" 메뉴, 홈의 요정 격자, 상세 페이지 아래 이전·다음 링크를 그린다.
 // version 은 GitHub에서 최신 버전을 못 읽어 올 때 보이는 기본 값이다 (version.js가 덮어씀).
+// 아직 릴리스가 없으면 version 을 ""로 두면 "준비 중"으로 보이고, 릴리스가 올라오면 저절로 버전이 나온다.
 // script.js·version.js 보다 먼저 불러와야 한다 (등장 효과와 버전 표시가 여기서 만든 요소에도 걸리도록).
 const YDDRASIL_APPS = [
   { id: "wisp", name: "Wisp", ko: "위스프", accent: "#4FD1C5",
@@ -31,6 +32,10 @@ const YDDRASIL_APPS = [
     kind: "이슬 요정들 · 요정 육성 게임",
     blurb: "이슬에서 깨어난 아기 요정을 세계수까지 키워요.",
     repo: "Morph-house/DewCradle-releases", version: "0.1.0", prefix: "v" },
+  { id: "stariel", name: "Stariel Ferry", ko: "스타리엘 페리", accent: "#FFD97A",
+    kind: "별 요정 · Wi-Fi 파일 전송",
+    blurb: "같은 Wi-Fi의 PC·폰과 파일을 주고받아요.",
+    repo: "Morph-house/StarielFerry-releases", version: "", prefix: "v" },
 ];
 
 (function () {
@@ -39,7 +44,7 @@ const YDDRASIL_APPS = [
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const icon = (a, size) => `<img src="assets/${a.id}.svg" alt="" width="${size}" height="${size}">`;
   const badge = (a) =>
-    `<em class="badge" data-release="${esc(a.repo)}"${a.prefix ? ` data-prefix="${esc(a.prefix)}"` : ""}>${esc(a.prefix + a.version)}</em>`;
+    `<em class="badge" data-release="${esc(a.repo)}"${a.prefix ? ` data-prefix="${esc(a.prefix)}"` : ""}>${a.version ? esc(a.prefix + a.version) : "준비 중"}</em>`;
 
   // 위쪽 "요정들" 메뉴. data-fairy-menu="anchor" 이면 같은 페이지의 #id 로 이동한다 (개인정보처리방침).
   document.querySelectorAll("[data-fairy-menu]").forEach((menu, n) => {

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stariel Ferry — Yddrasil</title>
+  <meta name="description" content="Stariel Ferry: 같은 Wi-Fi의 PC·폰과 파일을 주고받는 FTP 서버 + 클라이언트. 별 요정 스타리엘이 실어 날라요.">
+  <meta property="og:title" content="Stariel Ferry — 별길을 나는 요정">
+  <meta property="og:description" content="케이블도, 클라우드도, 회원 가입도 없이 같은 Wi-Fi 안에서 파일을 주고받아요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/stariel.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#FFD97A">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/stariel.svg" alt="Stariel Ferry 아이콘: 별을 타고 등불을 든 채 별길을 날아가는 요정 스타리엘" width="180" height="180">
+      <div>
+        <p class="fairy-kind">별 요정 · Wi-Fi 파일 전송</p>
+        <h1>Stariel Ferry <span>스타리엘 페리</span> <em class="badge" data-release="Morph-house/StarielFerry-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">별 요정 스타리엘이 같은 Wi-Fi 안의 기기 사이로 파일을 실어 나르는 FTP 서버 겸 클라이언트예요.
+          케이블도, 클라우드도, 회원 가입도 필요 없어요. 파일은 이 폰과 내가 연결한 기기 사이에서만 오가요.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/StarielFerry-releases/releases" data-apk="Morph-house/StarielFerry-releases" rel="noopener">APK 내려받기</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/StarielFerry-releases/releases" target="_blank" rel="noopener">릴리즈 노트</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>별나루 열기</h2>
+      <p class="section-lead">내 폰을 FTP 서버로 열어요. 공유할 폴더 하나만 골라 주세요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>버튼 하나로</h3><p>별나루를 열면 폰이 FTP 서버가 돼요. 앱은 내가 고른 폴더에만 접근해요.</p></div>
+        <div class="feature"><h3>PC에서 바로</h3><p>PC 탐색기 주소창에 <code>ftp://주소</code>를 넣으면 바로 열려요. 다른 폰은 QR 코드로 주소를 받아요.</p></div>
+        <div class="feature"><h3>계정과 손님</h3><p>계정과 비밀번호는 처음부터 만들어져 있고, 읽기 전용이나 익명 접속도 고를 수 있어요. 지금 누가 와서 무엇을 옮기는지 화면과 알림에서 보여 줘요.</p></div>
+        <div class="feature"><h3>스스로 닫히기</h3><p>손님이 없으면 정해 둔 시간(10분~1시간) 뒤에 별나루가 스스로 닫혀요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>별길 떠나기</h2>
+      <p class="section-lead">PC, NAS, 다른 폰의 FTP 서버로 접속해요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>별자리 지도</h3><p>자주 가는 서버를 별자리 지도에 저장해 두고 한 번에 떠나요.</p></div>
+        <div class="feature"><h3>둘러보고 옮기기</h3><p>폴더를 둘러보고, 여러 파일을 골라 한꺼번에 내려받거나 올려요.</p></div>
+        <div class="feature"><h3>파일 정리</h3><p>새 폴더 만들기, 이름 바꾸기, 지우기, 정렬을 할 수 있어요.</p></div>
+        <div class="feature"><h3>한글 파일 이름</h3><p>UTF-8 파일 이름을 그대로 지키고, 옛 서버는 CP949로 자동 전환해요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>운반과 밤하늘</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>백그라운드 운반</h3><p>앱을 나가도 계속 옮겨요. 끊기면 이어서 받고 올리며, Wi-Fi가 돌아오면 다시 시작해요.</p></div>
+        <div class="feature"><h3>같은 이름이 있으면</h3><p>이름 바꿔 저장, 덮어쓰기, 건너뛰기 가운데 골라요. 옮긴 내역은 운반 기록에 남아요.</p></div>
+        <div class="feature"><h3>스타리엘</h3><p>별나루가 닫혀 있으면 꼬리별 위에서 졸고, 파일을 옮길 때는 별자리를 이으며 날아요.</p></div>
+        <div class="feature"><h3>조용한 밤</h3><p>다크·라이트 테마와, 애니메이션과 소리를 끄는 조용한 밤 모드가 있어요.</p></div>
+        <div class="feature"><h3>누구나 편하게</h3><p>한국어·English, 글자 크기 200%, TalkBack을 지원해요.</p></div>
+      </div>
+      <p class="note">구글 드라이브와 폴더를 맞추고 싶다면 자매 요정 <a href="irisa.html">Irisa Bridge</a>를 만나 보세요.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 버전을 곧 공개해요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>연결</dt><dd>파일을 주고받을 기기가 같은 Wi-Fi에 있어야 해요.</dd>
+        <dt>보안</dt><dd>FTP는 비밀번호와 파일을 암호화하지 않고 보내요. 집이나 회사처럼 믿을 수 있는 Wi-Fi에서 써 주세요.</dd>
+        <dt>광고</dt><dd>홈과 별자리 지도에 광고가 하나씩 있어요. 파일을 고르거나 옮기는 화면과 별나루 화면에는 없어요. 광고 제거는 Play 스토어 판에서 한 번 구매로 할 수 있고, GitHub 배포판에는 광고 제거가 없어요.</dd>
+        <dt>언어</dt><dd>한국어, English</dd>
+        <dt>데이터</dt><dd>파일·주소·비밀번호는 개발자에게도 광고에도 보내지 않아요. <a href="privacy.html#stariel">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
