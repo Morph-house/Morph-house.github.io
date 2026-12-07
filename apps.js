@@ -35,7 +35,7 @@ const YDDRASIL_APPS = [
   { id: "stariel", name: "Stariel Ferry", ko: "스타리엘 페리", accent: "#FFD97A",
     kind: "별 요정 · Wi-Fi 파일 전송",
     blurb: "같은 Wi-Fi의 PC·폰과 파일을 주고받아요.",
-    repo: "Morph-house/StarielFerry-releases", version: "", prefix: "v" },
+    repo: "Morph-house/StarielFerry-releases", version: "1.0.0", prefix: "v" },
 ];
 
 (function () {

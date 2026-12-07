@@ -1,35 +1,96 @@
-// 요정 버전 표시와 내려받기 링크: GitHub 최신 릴리스 정보를 한 번만 읽어서 쓴다.
-// 가져오기에 실패하면 HTML에 적힌 기본 값(버전, 링크)을 그대로 둔다.
+// 요정 버전 표시, 내려받기 링크, 홈의 "새 소식": GitHub 릴리스 목록을 저장소마다 한 번만 읽어서 함께 쓴다.
+// 읽은 목록은 10분 동안 sessionStorage에 두어 페이지를 옮겨 다녀도 다시 묻지 않는다 (GitHub API는 시간당 60번 제한).
+// 가져오기에 실패하면 HTML에 적힌 기본 값(버전, 링크, 소식 자리의 안내 문구)을 그대로 둔다.
 (function () {
+  const TTL = 10 * 60 * 1000;
   const cache = new Map();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function latestRelease(repo) {
-    if (!cache.has(repo)) {
-      cache.set(repo, fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+  async function load(repo) {
+    const key = 'yd-releases:' + repo;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (saved && Date.now() - saved.t < TTL) return saved.list;
+    } catch (e) { /* 저장된 값이 없거나 깨짐 */ }
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=5`, {
         headers: { Accept: 'application/vnd.github+json' }
-      })
-        .then((res) => {
-          if (!res.ok) throw new Error(String(res.status));
-          return res.json();
-        })
-        .catch(() => null));
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const list = (await res.json()).filter((r) => !r.draft).map((r) => ({
+        tag: r.tag_name || '',
+        url: r.html_url,
+        date: r.published_at || r.created_at,
+        pre: r.prerelease,
+        body: (r.body || '').slice(0, 800),
+        apk: ((r.assets || []).find((a) => a.name.endsWith('.apk')) || {}).browser_download_url || null
+      }));
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), list })); } catch (e) { /* 저장 공간 없음 */ }
+      return list;
+    } catch (e) {
+      return null;
     }
+  }
+
+  // 최근 릴리스 목록 (새것부터). 실패하면 null
+  function releases(repo) {
+    if (!cache.has(repo)) cache.set(repo, load(repo));
     return cache.get(repo);
   }
+  // 정식 최신 릴리스 (미리보기 릴리스는 건너뜀)
+  const latest = (repo) => releases(repo).then((list) => (list && list.find((r) => !r.pre)) || null);
 
   // 버전 표시: data-release="owner/repo", 선택 속성 data-prefix="v"
   document.querySelectorAll('[data-release]').forEach((el) => {
-    latestRelease(el.dataset.release).then((data) => {
-      const version = data && (data.tag_name || '').replace(/^v/, '');
+    latest(el.dataset.release).then((r) => {
+      const version = r && r.tag.replace(/^v/, '');
       if (version) el.textContent = (el.dataset.prefix || '') + version;
     });
   });
 
   // 내려받기 링크: data-apk="owner/repo" 이면 최신 릴리스의 APK 파일 주소로 바꾼다
   document.querySelectorAll('[data-apk]').forEach((el) => {
-    latestRelease(el.dataset.apk).then((data) => {
-      const apk = data && (data.assets || []).find((a) => a.name.endsWith('.apk'));
-      if (apk) el.href = apk.browser_download_url;
+    latest(el.dataset.apk).then((r) => {
+      if (r && r.apk) el.href = r.apk;
     });
   });
+
+  // 홈의 "새 소식": 모든 요정의 최근 릴리스를 날짜순으로 (요정마다 최대 2개, 모두 6개)
+  const news = document.querySelector('[data-news]');
+  if (news && typeof YDDRASIL_APPS !== 'undefined') {
+    Promise.all(YDDRASIL_APPS.map((app) => releases(app.repo).then((list) =>
+      (list || []).slice(0, 2).map((r, i) => ({ app, r, first: i === list.length - 1 && list.length < 5 })))))
+      .then((groups) => {
+        const items = groups.flat().sort((a, b) => new Date(b.r.date) - new Date(a.r.date)).slice(0, 6);
+        if (!items.length) return;
+        news.innerHTML = items.map(({ app, r, first }) =>
+          `<a class="news-item" href="${esc(r.url)}" target="_blank" rel="noopener" style="--accent:${app.accent}">` +
+          `<img src="assets/${app.id}.svg" alt="" width="48" height="48">` +
+          `<span class="news-body"><span class="news-meta"><time datetime="${esc(r.date)}">${dateText(r.date)}</time>` +
+          `${first ? '<em>첫 공개</em>' : ''}${r.pre ? '<em>미리보기</em>' : ''}</span>` +
+          `<strong>${esc(app.name)} ${esc(app.prefix + r.tag.replace(/^v/, ''))}</strong>` +
+          `<span class="news-summary">${esc(summary(r.body))}</span></span></a>`).join('');
+      });
+  }
+
+  function dateText(iso) {
+    const d = new Date(iso);
+    const md = `${d.getMonth() + 1}월 ${d.getDate()}일`;
+    return d.getFullYear() === new Date().getFullYear() ? md : `${d.getFullYear()}년 ${md}`;
+  }
+
+  // 릴리스 노트(마크다운)에서 제목이 아닌 첫 줄을 한 줄 요약으로 쓴다
+  function summary(body) {
+    for (const raw of body.split('\n')) {
+      let s = raw.trim();
+      if (!s || /^(#|\||```|>|<!--|---)/.test(s)) continue;
+      s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/^([-*+]|\d+\.)\s+/, '')
+        .replace(/\*\*|__|`/g, '')
+        .trim();
+      if (s) return s.length > 80 ? s.slice(0, 78) + '…' : s;
+    }
+    return '';
+  }
 })();

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>공유 이미지 틀</title>
+  <meta name="robots" content="noindex">
+  <!-- 요정별 공유(og) 이미지를 만드는 틀. og-card.html?id=stariel 을 1200x630 창으로 열어 찍는다.
+       찍는 방법은 README의 "공유 이미지" 참고. 내용은 ../apps.js 목록에서 가져온다. -->
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    html, body { margin: 0; }
+    body { width: 1200px; height: 630px; overflow: hidden; position: relative; color: #E8ECFF;
+      font-family: "Pretendard", "Malgun Gothic", sans-serif; --accent: #4FD1C5;
+      background:
+        radial-gradient(circle at 23% 50%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 42%),
+        radial-gradient(ellipse at 80% -10%, #1E3A6E, transparent 60%),
+        #0B1026; }
+    #stars { position: absolute; inset: 0; }
+    .icon { position: absolute; left: 110px; top: 165px; width: 300px; height: 300px; border-radius: 68px;
+      filter: drop-shadow(0 0 48px color-mix(in srgb, var(--accent) 60%, transparent)); }
+    .text { position: absolute; left: 490px; right: 80px; top: 50%; transform: translateY(-54%); }
+    .kind { margin: 0 0 14px; color: var(--accent); font-size: 26px; font-weight: 600; letter-spacing: .02em; }
+    h1 { margin: 0; font-family: "Gowun Batang", serif; font-weight: 700; font-size: 82px; line-height: 1.15; }
+    .ko { margin: 8px 0 0; color: #9AA6CF; font-size: 28px; }
+    .blurb { margin: 30px 0 0; color: #C9D2F2; font-size: 31px; line-height: 1.5; }
+    .brand { position: absolute; right: 64px; bottom: 44px; display: flex; align-items: center; gap: 12px;
+      font-family: "Gowun Batang", serif; font-weight: 700; font-size: 28px; color: #C9D2F2; }
+  </style>
+</head>
+<body>
+  <canvas id="stars" width="1200" height="630"></canvas>
+  <img class="icon" alt="">
+  <div class="text">
+    <p class="kind"></p>
+    <h1></h1>
+    <p class="ko"></p>
+    <p class="blurb"></p>
+  </div>
+  <div class="brand"><img src="../assets/logo.svg" alt="" width="40" height="40">Yddrasil</div>
+  <script src="../apps.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || YDDRASIL_APPS[0].id;
+    const app = YDDRASIL_APPS.find((a) => a.id === id);
+    document.body.style.setProperty("--accent", app.accent);
+    document.querySelector(".icon").src = `../assets/${app.id}.svg`;
+    document.querySelector(".kind").textContent = app.kind;
+    document.querySelector("h1").textContent = app.name;
+    document.querySelector(".ko").textContent = app.ko;
+    document.querySelector(".blurb").textContent = app.blurb;
+
+    // 별: 요정마다 같은 자리에 찍히도록 id로 씨앗을 정한다
+    let seed = [...app.id].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) >>> 0;
+    const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const g = document.getElementById("stars").getContext("2d");
+    for (let i = 0; i < 140; i++) {
+      const x = rand() * 1200, y = rand() * 630, r = rand() * 1.6 + .3;
+      g.globalAlpha = rand() * .6 + .2;
+      g.fillStyle = rand() < .15 ? app.accent : "#DDE6FF";
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+  </script>
+</body>
+</html>

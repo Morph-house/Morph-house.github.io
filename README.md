@@ -6,16 +6,17 @@ Wisp, Flit, Irisa Bridge 등 요정 컨셉 앱을 만드는 Yddrasil 소개용 �
 ## 구조
 
 ```
-index.html        홈 (Yddrasil 소개, 요정 격자, 약속, 연락)
+index.html        홈 (Yddrasil 소개, 요정 격자, 새 소식, 약속, 연락)
 <id>.html         요정별 상세 페이지 (wisp.html, flit.html …)
 privacy.html      개인정보처리방침
 install.html      APK 설치 안내 (앱 페이지 버튼 아래와 바닥글에서 링크)
 apps.js           요정 목록. 위쪽 "요정들" 메뉴, 홈 요정 격자, 상세 페이지 아래 이전·다음 링크를 여기서 그림
-version.js        GitHub 최신 릴리스에서 버전 배지와 APK 링크를 받아 와 채움
+version.js        GitHub 릴리스에서 버전 배지, APK 링크, 홈의 "새 소식"을 받아 와 채움 (10분 캐시)
 script.js         별·빛가루 배경, 스크롤 등장 효과
 style.css         공통 스타일
 app.css           상세 페이지 스타일 (스크린샷 갤러리 .shots 포함)
-assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/)
+assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/), 공유 이미지(og/<id>.jpg)
+tools/og-card.html  요정별 공유 이미지를 찍는 틀
 ```
 
 
@@ -38,6 +39,22 @@ assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/)
 3. 기존 상세 페이지 하나(예: `dew.html`)를 복사해 `<id>.html`로 만들고 내용을 바꿉니다.
 4. 홈 `index.html`의 `fairy-fallback` 목록에 링크 한 줄을 더합니다
    (스크립트가 꺼진 환경에서만 보이는 목록이라, 빠뜨려도 화면에는 영향이 없습니다).
-5. `privacy.html`에 그 앱의 개인정보처리방침 항목(`id="<id>"`)을 더합니다.
+. 아래 "공유 이미지"대로 `assets/og/<id>.jpg`를 만들고, 상세 페이지의 `og:image`를 그 주소로 바꿉니다.
 
 스크린샷은 `assets/shots/<id>-*.jpg`에 넣고, 상세 페이지의 `.shots` 갤러리에 `<figure class="shot">`로 붙입니다.
+
+## 새 소식
+
+홈의 "새 소식"은 `apps.js`에 있는 요정들의 GitHub 릴리스를 날짜순으로 보여 줍니다 (요정마다 최대 2개, 모두 6개).
+릴리스 노트에서 제목이 아닌 첫 줄을 요약으로 쓰니, 노트 맨 위에 한 문장 소개를 두면 깔끔하게 나옵니다.
+릴리스만 올리면 따로 고칠 것은 없습니다.
+
+## 공유 이미지
+
+카톡·SNS에 링크를 붙일 때 보이는 이미지(1200×630)입니다. `tools/og-card.html`이 `apps.js`의 이름·소개·색으로 그립니다.
+Edge(또는 Chrome)로 찍어서 JPEG로 바꿔 `assets/og/<id>.jpg`에 둡니다.
+
+```
+msedge --headless --hide-scrollbars --virtual-time-budget=6000 --window-size=1200,630 ^
+  --screenshot=C:/temp/<id>.png "file:///.../tools/og-card.html?id=<id>"
+```
