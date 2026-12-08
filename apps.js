@@ -39,11 +39,11 @@ const YDDRASIL_APPS = [
   { id: "lampad", name: "Lampad", ko: "람파드", accent: "#E8A33D",
     kind: "등불 요정 · TXT·EPUB 소설 뷰어",
     blurb: "밤에도 눈 편하게 TXT·EPUB 소설을 읽어요.",
-    repo: "Morph-house/Lampad-releases", version: "0.1.0", prefix: "v" },
+    repo: "Morph-house/Lampad-releases", version: "0.1.1", prefix: "v" },
   { id: "prismel", name: "Prismel", ko: "프리즈멜", accent: "#9D8CFF",
     kind: "프리즘 요정 · 사진 편집",
     blurb: "일상 사진에 은은한 빛결과 필름 색감을 입혀요.",
-    repo: "Morph-house/Prismel-releases", version: "", prefix: "v" },
+    repo: "Morph-house/Prismel-releases", version: "0.1.1", prefix: "v" },
 ];
 
 (function () {
@@ -63,7 +63,8 @@ const YDDRASIL_APPS = [
       `${icon(a, 36)}<span>${esc(a.name)}<small>${esc(a.kind.split(" · ").pop())}</small></span></a>`).join("");
     const all = toAnchor ? "" :
       `<a class="fairy-menu-all" href="./#fairies">모든 요정 한눈에 보기 →</a>` +
-      `<a class="fairy-menu-all" href="world.html">세계수 이야기 →</a>`;
+      `<a class="fairy-menu-all" href="world.html">세계수 이야기 →</a>` +
+      `<a class="fairy-menu-all" href="theater.html">요정 극장 (4컷 만화) →</a>`;
     menu.innerHTML =
       `<button type="button" aria-expanded="false" aria-controls="${listId}">요정들 <span aria-hidden="true">▾</span></button>` +
       `<div class="fairy-menu-list" id="${listId}" hidden>${items}${all}</div>`;

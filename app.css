@@ -186,3 +186,43 @@
   .tree-crown { text-align: left; padding-left: 4px; }
   .lore { flex-direction: column; gap: 12px; padding: 20px; }
 }
+
+/* 요정 극장 (theater.html) */
+.theater-hero { text-align: center; padding-top: 96px !important; padding-bottom: 24px !important; }
+.theater-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.theater-hero .lead { margin: 20px auto 32px; max-width: 34em; }
+.theater-poster { display: block; width: 100%; max-width: 1040px; height: auto; margin: 0 auto; border-radius: 24px;
+  border: 1px solid var(--line); box-shadow: 0 24px 80px rgba(0, 0, 0, .45), 0 0 60px color-mix(in srgb, var(--accent) 14%, transparent); }
+.ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.ep-card { display: flex; flex-direction: column; gap: 4px; padding: 0 0 16px; border-radius: 18px; overflow: hidden; text-decoration: none;
+  color: var(--text); background: rgba(255, 255, 255, .03); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+.ep-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.ep-card img { width: 100%; height: auto; aspect-ratio: 640 / 202; object-fit: cover; margin-bottom: 10px; }
+.ep-card > span, .ep-card > strong { padding: 0 16px; }
+.ep-card strong { font-family: var(--serif); font-size: 1.1rem; }
+.ep-no { color: var(--accent); font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+.ep-cast { color: var(--muted); font-size: .85rem; }
+.episode { max-width: 760px; margin: 0 auto; padding: 72px 20px 0; scroll-margin-top: 0; }
+.episode header { text-align: center; margin-bottom: 22px; }
+.episode header .ep-no { margin: 0 0 6px; }
+.episode h2 { margin-bottom: 10px; }
+.ep-hook { color: var(--muted); margin: 0 0 14px; }
+.ep-fairies { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 0; }
+.ep-fairies a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 99px; font-size: .88rem;
+  text-decoration: none; color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ep-fairies img { border-radius: 8px; }
+.ep-strip { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; box-shadow: 0 18px 60px rgba(0, 0, 0, .4); }
+.ep-script { margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
+.ep-script summary { cursor: pointer; width: fit-content; }
+.ep-script ol { margin: 10px 0 0; padding-left: 1.4em; line-height: 1.8; }
+.ep-nav { display: flex; justify-content: space-between; margin: 18px 0 0; font-size: .92rem; }
+.ep-nav a { text-decoration: none; }
+.theater-end { text-align: center; }
+.theater-end .cta { justify-content: center; }
+@media (max-width: 640px) {
+  .ep-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ep-card strong { font-size: .98rem; }
+  .ep-card > span, .ep-card > strong { padding: 0 12px; }
+  .ep-strip { border-radius: 10px; }
+}

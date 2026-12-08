@@ -239,3 +239,15 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
   .doc { padding: 48px 16px 32px; }
   .app-policy { padding: 20px 16px !important; }
 }
+
+/* 홈: 요정 극장 소개 */
+.theater-teaser { text-align: center; }
+.theater-teaser-poster { display: block; max-width: 880px; margin: 0 auto; border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--line); box-shadow: 0 20px 70px rgba(0, 0, 0, .45); transition: transform .25s; }
+.theater-teaser-poster:hover { transform: translateY(-3px); }
+.theater-teaser-poster img { display: block; width: 100%; height: auto; }
+.theater-teaser-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 22px 0 0; }
+.theater-teaser-list a { display: inline-block; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line);
+  color: var(--text); text-decoration: none; font-size: .92rem; }
+.theater-teaser-list a:hover { border-color: rgba(165, 243, 252, .4); }
+.theater-teaser-list span { color: var(--muted); margin-right: 4px; }
