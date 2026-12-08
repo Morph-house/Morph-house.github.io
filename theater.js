@@ -37,6 +37,12 @@
 
   function current() { const m = location.hash.match(/^#ep(\d+)$/); return m ? toons[+m[1] - 1] || null : null; }
 
+  // 목록 카드의 출연 요정: 넷이 넘으면 셋만 적고 "외 N"
+  function castText(ids) {
+    const names = ids.map((id) => esc(fairy(id).ko));
+    return names.length > 4 ? names.slice(0, 3).join(' · ') + ` 외 ${names.length - 3}` : names.join(' · ');
+  }
+
   function renderList() {
     const cur = current();
     let items = toons.filter((t) => who === 'all' || t.cast.includes(who));
@@ -47,7 +53,7 @@
       `<a class="ep-card${cur === t ? ' is-current' : ''}" href="#ep${t.no}"${cur === t ? ' aria-current="page"' : ''}>` +
       `<img src="${t.img}-thumb.jpg" alt="" width="640" height="202" loading="lazy">` +
       `<span class="ep-no">제${t.no}화</span><strong>${esc(t.title)}</strong>` +
-      `<span class="ep-cast">${t.cast.map((id) => esc(fairy(id).ko)).join(' · ')}</span></a>`).join('');
+      `<span class="ep-cast">${castText(t.cast)}</span></a>`).join('');
     more.hidden = items.length <= shown;
     more.textContent = `더 보기 (${items.length - shown}편 남음)`;
   }
