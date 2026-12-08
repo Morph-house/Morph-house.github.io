@@ -65,6 +65,8 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
 }
 .btn.primary { background: linear-gradient(90deg, var(--wisp), var(--irisa)); color: #0B1026; box-shadow: 0 0 24px rgba(79, 209, 197, .35); }
 .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(185, 167, 255, .5); }
+.btn[hidden] { display: none; }
+.btn[aria-disabled="true"] { opacity: .5; box-shadow: none; pointer-events: none; cursor: default; }
 .btn.ghost { border: 1px solid var(--line); color: var(--text); }
 .btn.ghost:hover { background: rgba(165, 243, 252, .08); }
 

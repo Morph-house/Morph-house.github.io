@@ -51,7 +51,20 @@
   // 내려받기 링크: data-apk="owner/repo" 이면 최신 릴리스의 APK 파일 주소로 바꾼다
   document.querySelectorAll('[data-apk]').forEach((el) => {
     latest(el.dataset.apk).then((r) => {
-      if (r && r.apk) el.href = r.apk;
+      if (!r || !r.apk) return;
+      el.href = r.apk;
+      // 아직 릴리스가 없던 요정: "곧 공개해요" 버튼을 내려받기 버튼으로 켠다
+      if (el.dataset.readyText) el.textContent = el.dataset.readyText;
+      el.removeAttribute('aria-disabled');
+    });
+  });
+
+  // 릴리즈 노트 링크: data-release-page="owner/repo" 이면 최신 릴리스 페이지로 이어 주고 보이게 한다
+  document.querySelectorAll('[data-release-page]').forEach((el) => {
+    latest(el.dataset.releasePage).then((r) => {
+      if (!r) return;
+      el.href = r.url;
+      el.hidden = false;
     });
   });
 

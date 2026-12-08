@@ -36,6 +36,10 @@ const YDDRASIL_APPS = [
     kind: "별 요정 · Wi-Fi 파일 전송",
     blurb: "같은 Wi-Fi의 PC·폰과 파일을 주고받아요.",
     repo: "Morph-house/StarielFerry-releases", version: "1.0.0", prefix: "v" },
+  { id: "lampad", name: "Lampad", ko: "람파드", accent: "#E8A33D",
+    kind: "등불 요정 · TXT·EPUB 소설 뷰어",
+    blurb: "밤에도 눈 편하게 TXT·EPUB 소설을 읽어요.",
+    repo: "Morph-house/Lampad-releases", version: "", prefix: "v" },
 ];
 
 (function () {
