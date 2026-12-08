@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prismel — Yddrasil</title>
+  <meta name="description" content="Prismel: 프리즘 요정 프리즈멜이 일상 사진에 은은한 빛결과 필름 색감을 입혀 주는 사진 편집 앱.">
+  <meta property="og:title" content="Prismel — 프리즘 요정">
+  <meta property="og:description" content="평범한 순간에 투명한 빛결을. 필터, 자르기, 프레임과 날짜 스탬프, 감성 가리기까지 폰 안에서.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/prismel.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/prismel.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/prismel.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#9D8CFF">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/prismel.svg" alt="Prismel 아이콘: 무지갯빛 나비 날개 네 장을 단 꼬마 요정 프리즈멜이 별 지팡이를 들고 작은 프리즘들 사이에 떠 있다" width="180" height="180">
+      <div>
+        <p class="fairy-kind">프리즘 요정 · 사진 편집</p>
+        <h1>Prismel <span>프리즈멜</span> <em class="badge" data-release="Morph-house/Prismel-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">투명한 프리즘 결정을 지닌 빛과 색채의 요정 프리즈멜이 평범한 일상 사진에 은은한 빛결과 필름 색감을 입혀 주는 사진 편집 앱이에요.
+          필터, 자르기, 프레임과 날짜 스탬프, 감성 가리기까지 모두 폰 안에서 하고, 사진은 폰 밖으로 나가지 않아요.</p>
+        <div class="cta">
+          <!-- 릴리스가 올라오면 version.js 가 APK 주소를 넣고 버튼을 켠다 -->
+          <a class="btn primary" data-apk="Morph-house/Prismel-releases" data-ready-text="APK 내려받기" aria-disabled="true" rel="noopener">곧 공개해요</a>
+          <a class="btn ghost" data-release-page="Morph-house/Prismel-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>빛결 필터와 색감</h2>
+      <p class="section-lead">한 번 누르면 색감이 바뀌고, 세부 값은 슬라이더로 다듬어요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>여덟 가지 빛결</h3><p>햇살 필름, 새벽 결정, 노을 프리즘, 별밤 항해, 찻잔 온기, 바랜 편지, 숲의 숨결, 은빛 날개. 강도도 0~100%로 맞춰요.</p></div>
+        <div class="feature"><h3>세부 조정</h3><p>노출, 대비, 하이라이트, 그림자, 색온도, 선명도를 슬라이더로 조절해요.</p></div>
+        <div class="feature"><h3>원본 비교</h3><p>사진을 길게 누르는 동안 원본을 보여 줘요. 손을 떼면 편집한 사진으로 돌아와요.</p></div>
+        <div class="feature"><h3>마음껏 되돌리기</h3><p>실행 취소와 다시 실행으로 몇 번이든 앞뒤로 오가요. 원본 사진은 그대로 남아요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>자르고, 두르고, 새기기</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>자르기·회전</h3><p>원본, 자유, 1:1, 4:5, 3:4, 9:16 비율로 자르고, 수평 맞추기(±15°), 90° 회전, 좌우 반전을 해요.</p></div>
+        <div class="feature"><h3>여백 프레임</h3><p>아래가 두툼한 즉석 사진, 구멍이 뚫린 필름 띠, 네 변이 고른 여백 중에서 골라 사진에 둘러요.</p></div>
+        <div class="feature"><h3>날짜 스탬프</h3><p>사진 오른쪽 아래에 주황빛 날짜를 새겨요. 찍은 날짜를 사진 정보에서 찾아 써요.</p></div>
+        <div class="feature"><h3>화면 테마 다섯 가지</h3><p>먹빛 차콜, 깊은 바다 청록, 진주빛 라이트, 새벽 로즈, 요정 밤하늘 중에서 골라요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>감성 가리기</h2>
+      <p class="section-lead">행인 얼굴이나 번호판을 투박한 네모 대신 예쁘게 가려요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>붓 네 가지</h3><p>수채 번짐, 레트로 도트, 꽃잎, 반짝이. 붓 크기는 세 단계로 골라 손가락으로 문질러요.</p></div>
+        <div class="feature"><h3>확실하게 가려요</h3><p>가린 자리는 아주 작게 줄인 사진으로 다시 그려서, 원래 얼굴이나 글자가 남지 않아요.</p></div>
+        <div class="feature"><h3>원본 화질로 저장</h3><p>미리보기와 같은 방식으로 원본 해상도에 다시 그려 <code>Pictures/Prismel</code>에 저장하고, 바로 공유할 수 있어요.</p></div>
+        <div class="feature"><h3>위치는 빼고</h3><p>저장한 사진에는 찍은 날짜와 기종만 옮기고, GPS 같은 위치 정보는 남기지 않아요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 버전을 곧 공개해요. 원터치 자동 보정이나 자동 가리기 같은 기능은 다음 단계에서 준비하고 있어요.</dd>
+        <dt>지원 기기</dt><dd>Android 13 (API 33) 이상</dd>
+        <dt>사진 접근</dt><dd>최근 사진을 바로 고르려고 사진 접근 권한을 물어요. 허용하지 않아도 시스템 사진 선택기로 한 장씩 고를 수 있고, Android 14 이상에서는 일부 사진만 허용할 수도 있어요.</dd>
+        <dt>광고</dt><dd>사진 고르기 화면에 광고가 하나 있어요. 편집 화면과 저장 중 화면에는 광고가 없어요. GitHub 배포판에는 광고 제거가 없어요.</dd>
+        <dt>언어</dt><dd>한국어, 영어</dd>
+        <dt>데이터</dt><dd>사진과 편집 내용은 기기 안에만 두고, 개발자에게도 광고에도 보내지 않아요. 인터넷은 광고에만 써요. <a href="privacy.html#prismel">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>

@@ -55,6 +55,7 @@
           <li><a href="dew.html">Dew Cradle</a></li>
           <li><a href="stariel.html">Stariel Ferry</a></li>
           <li><a href="lampad.html">Lampad</a></li>
+          <li><a href="prismel.html">Prismel</a></li>
         </ul>
       </div>
     </section>
@@ -122,6 +123,13 @@
             <p>등불빛에 이끌리는 나방 요정이에요. 두건 달린 망토를 두르고 끝이 굽은 지팡이에 등불을 매달아,
               미미르의 샘과 루미나의 서고에 쌓인 글을 꺼내 밤에도 눈 편하게 비춰 줘요. 밤이 깊으면 불빛을 촛불처럼 낮춰요.</p>
             <a href="lampad.html">Lampad 만나기 →</a></div>
+        </article>
+        <article class="lore" id="lore-prismel" style="--accent:#9D8CFF">
+          <img src="assets/prismel.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">햇빛이 먼저 닿는 가지 끝</p><h3>프리즈멜 <span>Prismel</span></h3>
+            <p>세계수 가지 끝, 햇빛이 가장 먼저 닿는 곳에 사는 빛과 색채의 요정이에요. 무지갯빛 나비 날개 네 장과 라벤더 단발,
+              꽃잎 치마를 하고, 주위에 떠 있는 작은 프리즘들로 무지개 빛줄기를 내요. 별 지팡이를 흔들어 평범한 하루의 사진에 은은한 빛결과 필름 색감을 수놓아요.</p>
+            <a href="prismel.html">Prismel 만나기 →</a></div>
         </article>
       </div>
     </section>
@@ -194,7 +202,7 @@
       const PLACE = {
         wisp: "밤길의 도깨비불", flit: "하늘을 나는 날갯짓", irisa: "물 위의 다리", mimir: "뿌리 아래 지혜의 샘",
         lumina: "달 위의 서고", lyriel: "달밤 숲속 빈터", dew: "미미르의 연못", stariel: "밤하늘의 별길",
-        lampad: "서고를 비추는 등불"
+        lampad: "서고를 비추는 등불", prismel: "햇빛이 먼저 닿는 가지 끝"
       };
       const box = document.querySelector("[data-world-tree]");
       if (!box) return;
