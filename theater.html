@@ -31,7 +31,7 @@
   </header>
 
   <main>
-    <section class="theater-hero">
+    <section class="theater-hero" data-theater-hero>
       <p class="eyebrow">Fairy Theater</p>
       <h1>요정 극장</h1>
       <p class="lead">일은 똑 부러지게 하는데, 어딘가 하나씩 모자란 요정들.
@@ -39,159 +39,21 @@
       <img class="theater-poster" src="assets/theater/title.jpg" alt="요정 극장 포스터: 달밤 숲속에 람파드, 미미르, 프리즈멜, 리리엘, 루미나, 플릿, 위스프, 아이리사, 스타리엘, 듀 크래들의 아기 요정들이 모두 모여 있다" width="1600" height="900">
     </section>
 
-    <section id="episodes" class="reveal">
-      <h2>에피소드</h2>
-      <p class="section-lead">보고 싶은 화를 누르면 바로 그 자리로 가요.</p>
-      <div class="ep-grid">
-        <a class="ep-card" href="#ep1">
-          <img src="assets/theater/ep1-lampad-mimir-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제1화</span>
-          <strong>대파 한 단의 아리아</strong>
-          <span class="ep-cast">람파드 · 미미르</span>
-        </a>
-        <a class="ep-card" href="#ep2">
-          <img src="assets/theater/ep2-prismel-lyriel-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제2화</span>
-          <strong>필터 500%</strong>
-          <span class="ep-cast">프리즈멜 · 리리엘</span>
-        </a>
-        <a class="ep-card" href="#ep3">
-          <img src="assets/theater/ep3-flit-lumina-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제3화</span>
-          <strong>지팡이는 폴더 10단계 아래에</strong>
-          <span class="ep-cast">플릿 · 루미나</span>
-        </a>
-        <a class="ep-card" href="#ep4">
-          <img src="assets/theater/ep4-wisp-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제4화</span>
-          <strong>극비 작전과 우렁찬 알림</strong>
-          <span class="ep-cast">위스프 · 람파드 · 루미나 · 미미르</span>
-        </a>
-        <a class="ep-card" href="#ep5">
-          <img src="assets/theater/ep5-lumina-irisa-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제5화</span>
-          <strong>흑역사 실시간 동기화</strong>
-          <span class="ep-cast">루미나 · 아이리사</span>
-        </a>
-        <a class="ep-card" href="#ep6">
-          <img src="assets/theater/ep6-mimir-dew-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제6화</span>
-          <strong>샘가 육아 일기, 난이도 극악</strong>
-          <span class="ep-cast">미미르 · 듀 크래들</span>
-        </a>
-        <a class="ep-card" href="#ep7">
-          <img src="assets/theater/ep7-lumina-stariel-thumb.jpg" alt="" width="640" height="202" loading="lazy">
-          <span class="ep-no">제7화</span>
-          <strong>항로가 살짝 휘었나?</strong>
-          <span class="ep-cast">루미나 · 스타리엘</span>
-        </a>
+    <!-- 한 화 뷰어: theater.js 가 주소의 #ep<번호>를 보고 채운다 -->
+    <article class="toon-view" data-toon-view hidden aria-live="polite"></article>
+
+    <section id="episodes" class="toon-list">
+      <div class="toon-list-head">
+        <h2 data-toon-list-title>에피소드</h2>
+        <span class="toon-count" data-toon-count></span>
+        <button type="button" class="toon-sort" data-toon-sort>최신 화부터</button>
       </div>
+      <div class="toon-filters" data-toon-filters role="group" aria-label="요정별로 보기"></div>
+      <div class="ep-grid" data-toon-grid>
+        <noscript><p>에피소드 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+      <p class="toon-more-wrap"><button type="button" class="btn ghost" data-toon-more hidden>더 보기</button></p>
     </section>
-
-    <article class="episode reveal" id="ep1">
-      <header>
-        <p class="ep-no">제1화</p>
-        <h2>대파 한 단의 아리아</h2>
-        <p class="ep-hook">비장하게 읽어 달랬더니 영혼 0%. 그런데 장보기 메모는…</p>
-        <ul class="ep-fairies"><li><a href="lampad.html" style="--accent:#E8A33D"><img src="assets/lampad.svg" alt="" width="28" height="28">람파드</a></li><li><a href="mimir.html" style="--accent:#B9A7FF"><img src="assets/mimir.svg" alt="" width="28" height="28">미미르</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep1-lampad-mimir.jpg" alt="4컷 만화 「대파 한 단의 아리아」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>람파드: 미미르! 이 예언서 좀 비장하게 낭독해 줘!</li><li>미미르: 어둠이… 다가온다… 세상의 종말… (웅얼웅얼, 영혼 0%)</li><li>람파드: 하아… 그럼 이건 장보기 메모야.</li><li>미미르: 대파 한 단, 두부 한 모~~~!!! (오페라의 유령인 줄)</li></ol>
-      </details>
-      <p class="ep-nav"><span></span><a href="#episodes">목록</a><a href="#ep2">제2화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep2">
-      <header>
-        <p class="ep-no">제2화</p>
-        <h2>필터 500%</h2>
-        <p class="ep-hook">평범한 돌멩이도 감성 있게. 감성 보정의 신에게 맡겼더니…</p>
-        <ul class="ep-fairies"><li><a href="prismel.html" style="--accent:#9D8CFF"><img src="assets/prismel.svg" alt="" width="28" height="28">프리즈멜</a></li><li><a href="lyriel.html" style="--accent:#FFB3D1"><img src="assets/lyriel.svg" alt="" width="28" height="28">리리엘</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep2-prismel-lyriel.jpg" alt="4컷 만화 「필터 500%」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>리리엘: 프리즈멜! 이 평범한 돌멩이도 감성 있게 예쁘게 찍어 줄 수 있어?</li><li>프리즈멜: 당연하지! 감성 보정의 신에게 맡겨!</li><li>프리즈멜: 음… 감성 한 스푼… 빛샘 효과 두 스푼…</li><li>프리즈멜: 빛이 모자라! 더 부어!! 반짝이 더!! 필터 500%!!! (파아앗, 반짝!)</li><li>리리엘: 아니… 돌멩이가 아예 안 보이는데?!</li><li>프리즈멜: 짜잔… 완성… (눈부신 하얀 빛덩어리, 돌멩이가 있었던 곳. 보정의 최후)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep1">← 제1화</a><a href="#episodes">목록</a><a href="#ep3">제3화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep3">
-      <header>
-        <p class="ep-no">제3화</p>
-        <h2>지팡이는 폴더 10단계 아래에</h2>
-        <p class="ep-hook">바람 쐬고 온 사이, 루미나가 방을 칼각으로 정리해 버렸다.</p>
-        <ul class="ep-fairies"><li><a href="flit.html" style="--accent:#7FA8FF"><img src="assets/flit.svg" alt="" width="28" height="28">플릿</a></li><li><a href="lumina.html" style="--accent:#C9D6FF"><img src="assets/lumina.svg" alt="" width="28" height="28">루미나</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep3-flit-lumina.jpg" alt="4컷 만화 「지팡이는 폴더 10단계 아래에」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>플릿: 잠깐 바람 쐬고 올게~! (지팡이 두고 나감)</li><li>루미나: 이 끔찍한 무질서… 가만둘 수 없군요. (칼각 정리 중, 가나다순·크기순·색상순, 진공 압축!)</li><li>플릿: 어… 내 지팡이는 어디 갔어?! (책상에 두고 갔는데!)</li><li>루미나: 정리 끝. 이름순·크기순·색상순으로 분류해 압축 보관했습니다.</li><li>(서랍 › 소품 › 도구 › 마법류 › 지팡이류 › 목재 › 10cm 이상 › 푸른색 › 미분류)</li><li>플릿: 지팡이 찾는데 폴더를 10단계나 뒤져야 하냐고~~!!</li><li>루미나: 정확한 분류는 규칙입니다. (결벽증 정리 요정의 위엄)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep2">← 제2화</a><a href="#episodes">목록</a><a href="#ep4">제4화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep4">
-      <header>
-        <p class="ep-no">제4화</p>
-        <h2>극비 작전과 우렁찬 알림</h2>
-        <p class="ep-hook">세계수 핵심 보안 회의. 아무도 모르게… 할 수 있었을까?</p>
-        <ul class="ep-fairies"><li><a href="wisp.html" style="--accent:#4FD1C5"><img src="assets/wisp.svg" alt="" width="28" height="28">위스프</a></li><li><a href="lampad.html" style="--accent:#E8A33D"><img src="assets/lampad.svg" alt="" width="28" height="28">람파드</a></li><li><a href="lumina.html" style="--accent:#C9D6FF"><img src="assets/lumina.svg" alt="" width="28" height="28">루미나</a></li><li><a href="mimir.html" style="--accent:#B9A7FF"><img src="assets/mimir.svg" alt="" width="28" height="28">미미르</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep4-wisp.jpg" alt="4컷 만화 「극비 작전과 우렁찬 알림」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>람파드: 쉿… 이번 작전은 철저한 비밀이다. 아무도 모르게…</li><li>루미나: 세계수의 핵심 보안을 사수해야 합니다…</li><li>미미르: 완벽한 은밀 작전으로…</li><li>위스프: 주인님! 주인님! 알림이 왔습니다~!!</li><li>모두: 악! 목소리 낮춰!! 조용히 해, 위스프!! 들키겠어!!</li><li>위스프: 스팸 광고 도착! [대박특가] 지금 바로 대출 상담!! 최저 금리 보장~!!! (우렁차게 낭독 중)</li><li>람파드: 비밀 작전… 다 망했네…</li><li>위스프: 답장도 보낼까요? ㅎㅎ (비밀 유지 실패, 눈치 0%)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep3">← 제3화</a><a href="#episodes">목록</a><a href="#ep5">제5화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep5">
-      <header>
-        <p class="ep-no">제5화</p>
-        <h2>흑역사 실시간 동기화</h2>
-        <p class="ep-hook">오차 없는 초고속 동기화 다리. 너무 빨라서 문제였다.</p>
-        <ul class="ep-fairies"><li><a href="lumina.html" style="--accent:#C9D6FF"><img src="assets/lumina.svg" alt="" width="28" height="28">루미나</a></li><li><a href="irisa.html" style="--accent:#F5B88A"><img src="assets/irisa.svg" alt="" width="28" height="28">아이리사</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep5-lumina-irisa.jpg" alt="4컷 만화 「흑역사 실시간 동기화」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>루미나: 아이리사, 폰 폴더랑 구글 드라이브 폴더 사이에 실시간 동기화 다리 좀 놓아 줘.</li><li>아이리사: 실시간 동기화? 나만 믿어! 다리를 튼튼하게 놓아 줄게!</li><li>아이리사: 초고속 실시간 동기화 다리, 연결 완료-!! 한 치의 오차도 없어!</li><li>루미나: 오, 정말 순식간이군요.</li><li>루미나: 앗, 잠깐, 방금 엉뚱한…!</li><li>아이리사: 오차 제로! 방금 한 행동, 낙서, 흑역사까지 실시간 동시 복사 완료-!!</li><li>루미나: 내가… 삭제해 달라고 한 것만… 동기화해야지… (동공지진)</li><li>아이리사: 실시간이라… 끊을 수가 없었어… 데헷☆ (동기화가 너무 빨라도 문제)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep4">← 제4화</a><a href="#episodes">목록</a><a href="#ep6">제6화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep6">
-      <header>
-        <p class="ep-no">제6화</p>
-        <h2>샘가 육아 일기, 난이도 극악</h2>
-        <p class="ep-hook">샘의 이슬에서 아기 요정들이 태어났다. 지혜의 샘, 첫 육아 시작.</p>
-        <ul class="ep-fairies"><li><a href="mimir.html" style="--accent:#B9A7FF"><img src="assets/mimir.svg" alt="" width="28" height="28">미미르</a></li><li><a href="dew.html" style="--accent:#A8E6F0"><img src="assets/dew.svg" alt="" width="28" height="28">듀 크래들</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep6-mimir-dew.jpg" alt="4컷 만화 「샘가 육아 일기, 난이도 극악」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>미미르: 샘의 이슬에서 태어난 작은 생명들이여… 지혜와 평온을 품고 자라렴…</li><li>아기 요정들: 와아아! 놀이기구다!! 이거 먹는 거야? 앙!! 첨벙첨벙!!</li><li>미미르: 앗, 얘들아… 내 머리는 놀이기구가 아냐…! 그 물방울은 먹는 게…</li><li>아기 요정들: 우에에!! 밥 줘!! 놀아 줘!! 왱알왱알!!</li><li>미미르: 제, 제발 한 입만… 얌전히… 자장자장…</li><li>미미르: 지혜의 샘… 육성 난이도가 왜 이러지… 퇴근하고 싶다…</li><li>아기 요정들: 또 놀자!! 꺄하하!! (초보 양육 요정의 눈물, 난이도: 극악)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep5">← 제5화</a><a href="#episodes">목록</a><a href="#ep7">제7화 →</a></p>
-    </article>
-
-    <article class="episode reveal" id="ep7">
-      <header>
-        <p class="ep-no">제7화</p>
-        <h2>항로가 살짝 휘었나?</h2>
-        <p class="ep-hook">같은 Wi-Fi로 중요한 파일 딱 하나만. 별빛 바람 타고 출발~!</p>
-        <ul class="ep-fairies"><li><a href="lumina.html" style="--accent:#C9D6FF"><img src="assets/lumina.svg" alt="" width="28" height="28">루미나</a></li><li><a href="stariel.html" style="--accent:#FFD97A"><img src="assets/stariel.svg" alt="" width="28" height="28">스타리엘</a></li></ul>
-      </header>
-      <img class="ep-strip" src="assets/theater/ep7-lumina-stariel.jpg" alt="4컷 만화 「항로가 살짝 휘었나?」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440" loading="lazy">
-      <details class="ep-script">
-        <summary>대사 보기</summary>
-        <ol><li>루미나: 스타리엘, 같은 Wi-Fi로 이 중요 파일 딱 하나만 바로 보내 줘.</li><li>스타리엘: 별빛 바람 타고 출발~! 전송 중!</li><li>스타리엘: 어라? 항로가 살짝 휘었나? 뭐, 같은 Wi-Fi니까 어딘가엔 닿겠지!</li><li>루미나: …그게 왜 거기로 가는데.</li><li>스타리엘: 헤헤… 미안… (같은 Wi-Fi 대참사)</li></ol>
-      </details>
-      <p class="ep-nav"><a href="#ep6">← 제6화</a><a href="#episodes">목록</a><span></span></p>
-    </article>
 
     <section class="theater-end reveal">
       <h2>오늘 공연은 여기까지</h2>
@@ -212,6 +74,8 @@
     <a href="privacy.html">개인정보처리방침</a>
   </footer>
   <script src="apps.js"></script>
+  <script src="toons.js"></script>
+  <script src="theater.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,88 @@
+// 요정 극장: toons.js 목록으로 에피소드 목록과 한 화 뷰어를 그린다.
+// 주소 #ep3 이면 3화를 보여 주고, 해시가 없으면 포스터와 목록만 보인다. 뒤로 가기로 목록에 돌아온다.
+(function () {
+  const toons = typeof YDDRASIL_TOONS !== 'undefined' ? YDDRASIL_TOONS : [];
+  const apps = typeof YDDRASIL_APPS !== 'undefined' ? YDDRASIL_APPS : [];
+  const fairy = (id) => apps.find((a) => a.id === id) || { id, name: id, ko: id, accent: '#A5F3FC' };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const STEP = 12;
+
+  const hero = document.querySelector('[data-theater-hero]');
+  const view = document.querySelector('[data-toon-view]');
+  const listTitle = document.querySelector('[data-toon-list-title]');
+  const grid = document.querySelector('[data-toon-grid]');
+  const filters = document.querySelector('[data-toon-filters]');
+  const sortBtn = document.querySelector('[data-toon-sort]');
+  const more = document.querySelector('[data-toon-more]');
+  const count = document.querySelector('[data-toon-count]');
+  if (!grid || !toons.length) return;
+
+  let who = 'all', newest = true, shown = STEP;
+  const baseTitle = document.title;
+
+  // 요정별 골라 보기: 만화에 나온 요정만, 많이 나온 순서로
+  const tally = {};
+  toons.forEach((t) => t.cast.forEach((id) => { tally[id] = (tally[id] || 0) + 1; }));
+  const cast = Object.keys(tally).sort((a, b) => tally[b] - tally[a] || apps.findIndex((x) => x.id === a) - apps.findIndex((x) => x.id === b));
+  filters.innerHTML = '<button type="button" data-who="all" aria-pressed="true">전체</button>' +
+    cast.map((id) => { const f = fairy(id); return `<button type="button" data-who="${id}" aria-pressed="false" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="22" height="22">${esc(f.ko)}</button>`; }).join('');
+  filters.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    who = b.dataset.who; shown = STEP;
+    filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  });
+  sortBtn.addEventListener('click', () => { newest = !newest; shown = STEP; renderList(); });
+  more.addEventListener('click', () => { shown += STEP; renderList(); });
+
+  function current() { const m = location.hash.match(/^#ep(\d+)$/); return m ? toons[+m[1] - 1] || null : null; }
+
+  function renderList() {
+    const cur = current();
+    let items = toons.filter((t) => who === 'all' || t.cast.includes(who));
+    if (newest) items = items.slice().reverse();
+    count.textContent = `${items.length}편`;
+    sortBtn.textContent = newest ? '최신 화부터' : '1화부터';
+    grid.innerHTML = items.slice(0, shown).map((t) =>
+      `<a class="ep-card${cur === t ? ' is-current' : ''}" href="#ep${t.no}"${cur === t ? ' aria-current="page"' : ''}>` +
+      `<img src="${t.img}-thumb.jpg" alt="" width="640" height="202" loading="lazy">` +
+      `<span class="ep-no">제${t.no}화</span><strong>${esc(t.title)}</strong>` +
+      `<span class="ep-cast">${t.cast.map((id) => esc(fairy(id).ko)).join(' · ')}</span></a>`).join('');
+    more.hidden = items.length <= shown;
+    more.textContent = `더 보기 (${items.length - shown}편 남음)`;
+  }
+
+  function renderView() {
+    const t = current();
+    hero.hidden = !!t;
+    view.hidden = !t;
+    listTitle.textContent = t ? '다른 화 보기' : '에피소드';
+    document.title = t ? `제${t.no}화 ${t.title} — 요정 극장` : baseTitle;
+    if (!t) return;
+    const prev = toons[t.no - 2], next = toons[t.no];
+    const nav = (where) => `<nav class="ep-nav ep-nav-${where}" aria-label="화 넘기기">` +
+      (prev ? `<a href="#ep${prev.no}">← 제${prev.no}화</a>` : '<span></span>') +
+      '<a href="theater.html">목록</a>' +
+      (next ? `<a href="#ep${next.no}">제${next.no}화 →</a>` : '<span class="ep-last">마지막 화예요</span>') + '</nav>';
+    view.innerHTML =
+      `<header><p class="ep-no">제${t.no}화</p><h1>${esc(t.title)}</h1><p class="ep-hook">${esc(t.hook)}</p>` +
+      '<ul class="ep-fairies">' + t.cast.map((id) => { const f = fairy(id); return `<li><a href="${id}.html" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="28" height="28">${esc(f.ko)}</a></li>`; }).join('') + '</ul></header>' +
+      nav('top') +
+      `<img class="ep-strip" src="${t.img}.jpg" alt="4컷 만화 「${esc(t.title)}」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440">` +
+      `<details class="ep-script"><summary>대사 보기</summary><ol>${t.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>` +
+      nav('bottom');
+  }
+
+  function route(scroll) {
+    renderView(); renderList();
+    if (scroll) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', () => route(true));
+  // 키보드 ← → 로 화 넘기기 (뷰어가 열려 있을 때)
+  document.addEventListener('keydown', (e) => {
+    const t = current(); if (!t || e.altKey || e.ctrlKey || e.metaKey || /input|textarea/i.test(e.target.tagName)) return;
+    const to = e.key === 'ArrowLeft' ? t.no - 1 : e.key === 'ArrowRight' ? t.no + 1 : 0;
+    if (to >= 1 && to <= toons.length) location.hash = 'ep' + to;
+  });
+  route(false);
+})();

@@ -11,7 +11,9 @@ index.html        홈 (Yddrasil 소개, 요정 격자, 새 소식, 약속, 연�
 privacy.html      개인정보처리방침
 install.html      APK 설치 안내 (앱 페이지 버튼 아래와 바닥글에서 링크)
 world.html        세계수 이야기 (세계수 지도는 apps.js로 그림, 요정 이야기 카드는 직접 씀)
-theater.html      요정 극장: 4컷 만화 (그림은 assets/theater/, 원본 PNG를 1080px JPEG로 줄인 것과 목록용 첫 칸 썸네일)
+theater.html      요정 극장: 4컷 만화 목록과 한 화 뷰어 (theater.js가 그림, 주소 #ep<번호>로 한 화를 엶)
+toons.js          요정 극장 만화 목록 (제목, 소개, 나오는 요정, 대사). 새 화는 맨 아래에 더함
+assets/theater/   만화 그림: ep<번호>-<이름>.jpg (원본 PNG를 1080px로), ep<번호>-<이름>-thumb.jpg (첫 칸, 640×202)
 apps.js           요정 목록. 위쪽 "요정들" 메뉴, 홈 요정 격자, 상세 페이지 아래 이전·다음 링크를 여기서 그림
 version.js        GitHub 릴리스에서 버전 배지, APK 링크, 홈의 "새 소식"을 받아 와 채움 (10분 캐시)
 script.js         별·빛가루 배경, 스크롤 등장 효과

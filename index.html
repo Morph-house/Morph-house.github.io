@@ -94,12 +94,11 @@
       <h2>요정 극장</h2>
       <p class="section-lead">일은 잘하는데 어딘가 하나씩 모자란 요정들의 좌충우돌 4컷 만화.</p>
       <a class="theater-teaser-poster" href="theater.html"><img src="assets/theater/title.jpg" alt="요정 극장 포스터: 요정들이 달밤 숲속에 모두 모여 있다" width="1600" height="900" loading="lazy"></a>
-      <ul class="theater-teaser-list">
+      <!-- 최신 화 셋: 아래 스크립트가 toons.js 로 채운다 -->
+      <ul class="theater-teaser-list" data-toon-latest>
         <li><a href="theater.html#ep1"><span>제1화</span> 대파 한 단의 아리아</a></li>
-        <li><a href="theater.html#ep2"><span>제2화</span> 필터 500%</a></li>
-        <li><a href="theater.html#ep3"><span>제3화</span> 지팡이는 폴더 10단계 아래에</a></li>
       </ul>
-      <p class="about-more"><a class="btn ghost" href="theater.html">7편 모두 보기 →</a></p>
+      <p class="about-more"><a class="btn ghost" href="theater.html" data-toon-all>모두 보기 →</a></p>
     </section>
 
     <!-- 새 소식: version.js가 GitHub 릴리스로 채움 -->
@@ -149,5 +148,16 @@
   <script src="apps.js"></script>
   <script src="script.js"></script>
   <script src="version.js"></script>
+  <script src="toons.js"></script>
+  <script>
+    (function () {
+      const list = document.querySelector("[data-toon-latest]");
+      if (!list || typeof YDDRASIL_TOONS === "undefined") return;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      list.innerHTML = YDDRASIL_TOONS.slice(-3).reverse().map((t) =>
+        `<li><a href="theater.html#ep${t.no}"><span>제${t.no}화</span> ${esc(t.title)}</a></li>`).join("");
+      document.querySelector("[data-toon-all]").textContent = `${YDDRASIL_TOONS.length}편 모두 보기 →`;
+    })();
+  </script>
 </body>
 </html>
