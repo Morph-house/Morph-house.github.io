@@ -18,14 +18,17 @@
   if (!grid || !toons.length) return;
 
   let who = 'all', newest = true, shown = STEP;
+  // theater.html?who=<요정 id> 로 열면 그 요정이 나온 화만 골라 보여 준다 (앱 페이지의 링크)
+  const askWho = new URLSearchParams(location.search).get('who');
+  if (askWho && toons.some((t) => t.cast.includes(askWho))) who = askWho;
   const baseTitle = document.title;
 
   // 요정별 골라 보기: 만화에 나온 요정만, 많이 나온 순서로
   const tally = {};
   toons.forEach((t) => t.cast.forEach((id) => { tally[id] = (tally[id] || 0) + 1; }));
   const cast = Object.keys(tally).sort((a, b) => tally[b] - tally[a] || apps.findIndex((x) => x.id === a) - apps.findIndex((x) => x.id === b));
-  filters.innerHTML = '<button type="button" data-who="all" aria-pressed="true">전체</button>' +
-    cast.map((id) => { const f = fairy(id); return `<button type="button" data-who="${id}" aria-pressed="false" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="22" height="22">${esc(f.ko)}</button>`; }).join('');
+  filters.innerHTML = `<button type="button" data-who="all" aria-pressed="${who === 'all'}">전체</button>` +
+    cast.map((id) => { const f = fairy(id); return `<button type="button" data-who="${id}" aria-pressed="${who === id}" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="22" height="22">${esc(f.ko)}</button>`; }).join('');
   filters.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     who = b.dataset.who; shown = STEP;
