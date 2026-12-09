@@ -224,6 +224,7 @@ const YDDRASIL_TOONS = [
     cast: ["wisp", "lumina", "mimir", "lampad", "irisa", "stariel", "lyriel", "prismel", "flit"],
     lines: [
       "위스프: 비상! 비상! 세계수 연결 신호가 완전히 끊겼습니다!! (비상사태!)",
+      "루미나: 미미르 어디 갔어?!",
       "람파드: 뭐라구?! 시스템 긴급 셧다운?!",
       "아이리사: 구글 드라이브 동기화 불가!",
       "스타리엘: Wi-Fi 신호 전멸! 전송 실패!",
