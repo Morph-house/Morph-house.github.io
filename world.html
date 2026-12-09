@@ -170,10 +170,12 @@
           <h3>샘에서 대답하는 리플</h3>
           <p>미미르의 샘에서 태어난 리플은 다른 요정이 부르면 대답해요. 위스프 같은 요정 앱이 리플을 불러 함께 이야기할 수 있어요.</p>
         </div>
-        <div class="bond" style="--accent:#FDE68A">
-          <div class="bond-icons"><span class="bond-mark" aria-hidden="true"></span></div>
+        <div class="bond" id="trova" style="--accent:#AAD65C">
+          <div class="bond-icons"><img src="assets/trova.svg" alt="" width="44" height="44"><img src="assets/dew.svg" alt="" width="44" height="44"></div>
           <h3>떠돌이 요정 트로바</h3>
-          <p>자기 가지가 없이 세계수 가지 사이를 떠도는 보따리 장수 요정이에요. 가끔 미미르의 연못가에 보따리를 펼치고 이슬 요정들에게 먹을 것과 옷을 팔아요.</p>
+          <p>자기 가지가 없이 세계수 가지 사이를 떠도는 보따리 장수 요정이에요. 가끔 미미르의 연못가에 보따리를 펼치고 이슬 요정들에게 먹을 것과 옷을 팔아요.
+            세계수 밖 웹의 바다도 떠돌며, 방해 요소를 걷어 내고 읽을거리와 보물을 건져 올려요.</p>
+          <p><a href="trova.html">Trova Browser 만나기 →</a></p>
         </div>
       </div>
     </section>
@@ -211,8 +213,8 @@
         `<a class="tree-node" href="#lore-${a.id}" style="--accent:${a.accent}">` +
         `<img src="assets/${a.id}.svg" alt="" width="56" height="56">` +
         `<span><b>${esc(a.name)}</b><small>${esc(PLACE[a.id] || a.kind.split(" · ")[0])}</small></span></a>`;
-      const branches = YDDRASIL_APPS.filter((a) => !ROOTS.includes(a.id)).reverse();
-      const roots = YDDRASIL_APPS.filter((a) => ROOTS.includes(a.id));
+      const branches = YDDRASIL_APPS.filter((a) => !a.wanderer && !ROOTS.includes(a.id)).reverse();
+      const roots = YDDRASIL_APPS.filter((a) => !a.wanderer && ROOTS.includes(a.id));
       box.innerHTML =
         `<div class="tree-crown"><span class="tree-seed"></span><span class="tree-seed"></span><span class="tree-seed"></span>` +
         `<p>빈 가지<small>다 자란 이슬 요정이 올라올 자리</small></p></div>` +

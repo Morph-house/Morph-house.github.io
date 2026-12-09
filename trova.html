@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trova Browser — Yddrasil</title>
+  <meta name="description" content="Trova Browser: 웹을 떠도는 보따리 상인 요정 트로바의 브라우저. 광고·트래커를 막고, 연재물과 긴 글을 방해 없이 읽어요.">
+  <meta property="og:title" content="Trova Browser — 떠돌이 요정">
+  <meta property="og:description" content="방해 없는 웹의 바다를 떠돌며 읽을거리와 보물을 건져 올리는 브라우저.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/trova.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/trova.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/trova.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#AAD65C">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/trova.svg" alt="Trova Browser 아이콘: 풀색 나비 날개에 기워 입은 원피스를 입고, 갈색 머리를 높이 묶은 요정 트로바가 막대기에 매단 보따리를 어깨에 메고 있다" width="180" height="180">
+      <div>
+        <p class="fairy-kind">떠돌이 요정 · 웹 브라우저</p>
+        <h1>Trova Browser <span>트로바 브라우저</span> <em class="badge" data-release="Morph-house/TrovaBrowser-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">세계수에 가지를 두지 않고 웹의 바다를 떠도는 보따리 상인 요정 트로바의 브라우저예요.
+          광고와 트래커를 걷어 내고, 연재물과 긴 글을 방해 없이 읽게 해 줘요. 쓰는 법은 익숙한 브라우저 그대로이고, 트로바는 빈 페이지에만 나와요.</p>
+        <div class="cta">
+          <!-- 릴리스가 올라오면 version.js 가 APK 주소를 넣고 버튼을 켠다 -->
+          <a class="btn primary" data-apk="Morph-house/TrovaBrowser-releases" data-ready-text="APK 내려받기" aria-disabled="true" rel="noopener">곧 공개해요</a>
+          <a class="btn ghost" data-release-page="Morph-house/TrovaBrowser-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>방해 없이 읽기</h2>
+      <p class="section-lead">광고 차단은 기본기로 깔고, 읽는 데 집중하게 해요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>광고·트래커 차단</h3><p>EasyList와 EasyPrivacy 목록으로 광고와 트래커를 막고 빈자리도 숨겨요. 목록은 4일마다 Wi-Fi에서 저절로 새로 받아요.</p></div>
+        <div class="feature"><h3>사이트마다 따로</h3><p>광고 차단이 문제를 일으키는 사이트는 ⋮ 메뉴에서 그 사이트만 꺼요. 막은 개수도 보여 줘요.</p></div>
+        <div class="feature"><h3>웹페이지 어둡게</h3><p>어두운 테마에서는 밝기만 한 페이지도 어둡게 바꿔 밤에도 눈이 편해요. 사이트마다 끌 수 있어요.</p></div>
+        <div class="feature"><h3>글자 크기·데스크톱 사이트</h3><p>글자 크기를 앱 전체에서 키우고, 모바일 화면이 불편한 사이트는 탭마다 데스크톱 사이트로 열어요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>탭은 가볍게</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>나란히 보기</h3><p>휴대폰에서는 두 칸, 태블릿과 폴더블에서는 서너 칸으로 탭을 나란히 띄워요. 소리가 겹치지 않게 칸마다 정리해요.</p></div>
+        <div class="feature"><h3>탭 미리보기</h3><p>탭 목록을 미리보기 카드로 보여 줘요. 앱을 다시 열면 보던 탭이 그대로 돌아와요.</p></div>
+        <div class="feature"><h3>안 보는 탭 자동 정리</h3><p>한동안 보지 않은 탭은 1시간, 하루, 3일, 1주 중 고른 때가 지나면 닫아요. 남길 페이지는 보물 상자에 담아요.</p></div>
+        <div class="feature"><h3>다운로드</h3><p>받기 전에 파일 이름과 크기를 보여 주고, 기기의 다운로드 폴더에 받아요. 한글 파일 이름도 깨지지 않아요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>보물 상자와 그림자 걸음</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>보물 상자 · 북마크</h3><p>남기고 싶은 페이지를 보물 상자에 담아요. Chrome, 삼성 인터넷, Firefox에서 내보낸 북마크도 가져올 수 있어요.</p></div>
+        <div class="feature"><h3>그림자 걸음 · 시크릿 모드</h3><p>방문한 페이지, 쿠키, 입력한 내용을 기기에 남기지 않아요. 마지막 그림자 탭을 닫으면 모두 지워져요.</p></div>
+        <div class="feature"><h3>방문 기록</h3><p>날짜별 방문 기록을 찾아보고, 하나씩 또는 한꺼번에 지워요. 쿠키와 캐시도 골라서 지울 수 있어요.</p></div>
+        <div class="feature"><h3>백업 · 옮기기</h3><p>보물 상자와 설정을 파일 하나로 저장해, 기기를 바꿀 때 그대로 옮겨요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>내 브라우저처럼</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>기본 브라우저</h3><p>다른 앱의 웹 링크를 트로바로 열게 할 수 있어요. 검색엔진도 고를 수 있어요.</p></div>
+        <div class="feature"><h3>색 테마 여섯 가지</h3><p>풀잎, 나무, 밤하늘, 꽃잎, 바다, 배경화면 색 따르기. 밝게·어둡게·기기 설정 따르기도 골라요.</p></div>
+        <div class="feature"><h3>홈 화면 꾸미기</h3><p>빈 페이지의 하늘과 언덕이 시간대와 계절에 따라 바뀌어요. 단순한 화면이 좋으면 끌 수 있어요.</p></div>
+        <div class="feature"><h3>한 손 조작</h3><p>아래쪽 나침반 퀵 바에 뒤로, 앞으로, 탭, 홈, 새로고침을 모았어요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 버전을 곧 공개해요. 읽기 모드, 이미지 모아 받기, Lampad·Prismel로 보내기 같은 기능은 다음 단계에서 준비하고 있어요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>엔진</dt><dd>기기에 있는 Android System WebView를 써요. 보안 업데이트는 Play 스토어의 WebView 업데이트를 따라요.</dd>
+        <dt>구글 로그인</dt><dd>Google 정책 때문에 앱 안 브라우저에서는 Gmail·YouTube 같은 구글 계정 로그인이 막힐 수 있어요.</dd>
+        <dt>광고</dt><dd>트로바 브라우저에는 광고가 없어요.</dd>
+        <dt>언어</dt><dd>한국어, 영어</dd>
+        <dt>데이터</dt><dd>방문 기록, 탭, 보물 상자, 설정은 기기 안에만 두고, 개발자에게 보내지 않아요. <a href="privacy.html#trova">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>

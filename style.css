@@ -251,3 +251,11 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
   color: var(--text); text-decoration: none; font-size: .92rem; }
 .theater-teaser-list a:hover { border-color: rgba(165, 243, 252, .4); }
 .theater-teaser-list span { color: var(--muted); margin-right: 4px; }
+
+/* 홈: 세계수 밖 떠돌이 요정 */
+.wanderers { margin-top: 56px; text-align: center; }
+.wanderers h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.wanderers .fairy-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.wanderers .fairy-card { width: min(100%, 280px); }
+.fairy-card.wanderer { border-style: dashed; }
+.nav .fairy-menu-list .fairy-menu-wanderer { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 10px; }

@@ -46,6 +46,8 @@ tools/og-card.html  요정별 공유 이미지를 찍는 틀
 5. `privacy.html`에 그 앱의 개인정보처리방침 항목(`id="<id>"`)을 더합니다.
 6. 아래 "공유 이미지"대로 `assets/og/<id>.jpg`를 만들고, 상세 페이지의 `og:image`를 그 주소로 바꿉니다.
 7. `world.html`에 그 요정의 이야기 카드(`id="lore-<id>"`)를 더하고, 그 파일 아래쪽 스크립트의 `PLACE`에 사는 곳을 적습니다.
+
+세계수에 가지가 없는 **떠돌이 요정**(예: Trova Browser)은 `apps.js` 항목에 `wanderer: true`를 붙입니다. 세계수 지도와 요정 수(`data-fairy-count`)에서 빠지고, 홈에서는 "세계수 밖을 떠도는 요정"에 따로 나옵니다. 7번 대신 `world.html`의 "이어진 이야기"에 그 요정 이야기를 적습니다.
    뿌리에 사는 요정이면 `ROOTS`에도 넣습니다. 세계관은 각 앱 기획서의 "컨셉"과 Dew Cradle 기획서 1장을 따릅니다.
 
 스크린샷은 `assets/shots/<id>-*.jpg`에 넣고, 상세 페이지의 `.shots` 갤러리에 `<figure class="shot">`로 붙입니다.

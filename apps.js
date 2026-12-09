@@ -44,6 +44,11 @@ const YDDRASIL_APPS = [
     kind: "프리즘 요정 · 사진 편집",
     blurb: "일상 사진에 은은한 빛결과 필름 색감을 입혀요.",
     repo: "Morph-house/Prismel-releases", version: "0.1.1", prefix: "v" },
+  // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
+  { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
+    kind: "떠돌이 요정 · 웹 브라우저",
+    blurb: "광고와 방해 요소를 걷어 내고 연재물과 긴 글을 읽어요.",
+    repo: "Morph-house/TrovaBrowser-releases", version: "", prefix: "v" },
 ];
 
 (function () {
@@ -59,7 +64,7 @@ const YDDRASIL_APPS = [
     const toAnchor = menu.dataset.fairyMenu === "anchor";
     const listId = `fairy-menu-${n}`;
     const items = apps.map((a) =>
-      `<a href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
+      `<a${a.wanderer ? ' class="fairy-menu-wanderer"' : ""} href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
       `${icon(a, 36)}<span>${esc(a.name)}<small>${esc(a.kind.split(" · ").pop())}</small></span></a>`).join("");
     const all = toAnchor ? "" :
       `<a class="fairy-menu-all" href="./#fairies">모든 요정 한눈에 보기 →</a>` +
@@ -80,13 +85,20 @@ const YDDRASIL_APPS = [
     });
   });
 
-  // 홈의 요정 격자
+  // 홈의 요정 격자: 세계수 요정들 + 새싹 자리, 그 아래 따로 떠돌이 요정
+  const tree = apps.filter((a) => !a.wanderer);
+  const wanderers = apps.filter((a) => a.wanderer);
+  const card = (a) =>
+    `<a class="fairy-card reveal${a.wanderer ? " wanderer" : ""}" id="${a.id}" href="${a.id}.html" style="--accent:${a.accent}">` +
+    `${icon(a, 96)}<p class="fairy-kind">${esc(a.kind)}</p>` +
+    `<h3>${esc(a.name)}</h3><p class="fairy-ko">${esc(a.ko)}</p>` +
+    `<p class="fairy-blurb">${esc(a.blurb)}</p>${badge(a)}</a>`;
   document.querySelectorAll("[data-fairy-grid]").forEach((grid) => {
-    grid.innerHTML = apps.map((a) =>
-      `<a class="fairy-card reveal" id="${a.id}" href="${a.id}.html" style="--accent:${a.accent}">` +
-      `${icon(a, 96)}<p class="fairy-kind">${esc(a.kind)}</p>` +
-      `<h3>${esc(a.name)}</h3><p class="fairy-ko">${esc(a.ko)}</p>` +
-      `<p class="fairy-blurb">${esc(a.blurb)}</p>${badge(a)}</a>`).join("") +
+    if (wanderers.length) grid.insertAdjacentHTML("afterend",
+      `<div class="wanderers"><h3 class="reveal">세계수 밖을 떠도는 요정</h3>` +
+      `<p class="section-lead reveal">가지 없이 세계수 사이와 웹의 바다를 떠돌며 일하는 요정이에요.</p>` +
+      `<div class="fairy-grid">${wanderers.map(card).join("")}</div></div>`);
+    grid.innerHTML = tree.map(card).join("") +
       `<div class="fairy-card seed reveal"><div class="seed-icon" aria-hidden="true"><span></span></div>` +
       `<p class="fairy-kind">새싹</p><h3>다음 요정</h3>` +
       `<p class="fairy-blurb">세계수에는 아직 빈 가지가 많아요. 다음 요정이 맡을 일은 곧 알려 드릴게요.</p></div>`;
@@ -95,7 +107,7 @@ const YDDRASIL_APPS = [
   // "일곱 요정이 …" 처럼 요정 수를 글로 적는 자리
   const words = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯"];
   document.querySelectorAll("[data-fairy-count]").forEach((el) => {
-    el.textContent = words[apps.length] || String(apps.length);
+    el.textContent = words[tree.length] || String(tree.length);
   });
 
   // 상세 페이지 아래 이전·다음 요정 (처음과 끝은 이어짐)
