@@ -127,6 +127,9 @@
 .tree-ground { position: relative; margin: 28px 0 22px; text-align: center; border-top: 1px dashed rgba(165, 243, 252, .25); }
 .tree-ground span { position: relative; top: -.8em; padding: 0 14px; background: #0B1026; color: var(--muted); font-size: .85rem; letter-spacing: .2em; }
 .tree-roots { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.tree-wanderers { position: absolute; top: 0; right: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.tree-node.tree-wanderer { border-style: dashed; background: rgba(11, 16, 38, .6); padding: 6px 16px 6px 6px; }
+.tree-wanderer small { font-size: .76rem; }
 .tree-cycle { margin: 22px auto 0; max-width: 32em; text-align: center; color: var(--muted); font-size: .9rem; }
 
 .lore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
@@ -184,6 +187,7 @@
   .tree-branch.left::after, .tree-branch.right::after { left: 0; right: auto; width: 26px; }
   .tree-branch.left .tree-node { flex-direction: row; padding: 8px 18px 8px 8px; text-align: left; }
   .tree-crown { text-align: left; padding-left: 4px; }
+  .tree-wanderers { position: static; align-items: flex-end; margin-bottom: 14px; }
   .lore { flex-direction: column; gap: 12px; padding: 20px; }
 }
 

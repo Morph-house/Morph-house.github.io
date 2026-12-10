@@ -219,7 +219,14 @@
         `<span><b>${esc(a.name)}</b><small>${esc(PLACE[a.id] || a.kind.split(" · ")[0])}</small></span></a>`;
       const branches = YDDRASIL_APPS.filter((a) => !a.wanderer && !ROOTS.includes(a.id)).reverse();
       const roots = YDDRASIL_APPS.filter((a) => !a.wanderer && ROOTS.includes(a.id));
+      // 떠돌이 요정은 가지 없이 나무 옆에 따로 둔다 (선으로 잇지 않음).
+      const wanderers = YDDRASIL_APPS.filter((a) => a.wanderer);
+      const roam = (a) =>
+        `<a class="tree-node tree-wanderer" href="#${a.id}" style="--accent:${a.accent}">` +
+        `<img src="assets/${a.id}.svg" alt="" width="48" height="48">` +
+        `<span><b>${esc(a.name)}</b><small>가지 없이 떠도는 요정</small></span></a>`;
       box.innerHTML =
+        (wanderers.length ? `<div class="tree-wanderers">${wanderers.map(roam).join("")}</div>` : "") +
         `<div class="tree-crown"><span class="tree-seed"></span><span class="tree-seed"></span><span class="tree-seed"></span>` +
         `<p>빈 가지<small>다 자란 이슬 요정이 올라올 자리</small></p></div>` +
         branches.map((a, i) => `<div class="tree-branch ${i % 2 ? "right" : "left"}">${node(a)}</div>`).join("") +
