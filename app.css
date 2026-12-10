@@ -217,6 +217,10 @@
   background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .ep-fairies img { border-radius: 8px; }
 .ep-strip { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; box-shadow: 0 18px 60px rgba(0, 0, 0, .4); }
+.ep-part { margin: 30px 0 10px; text-align: center; color: var(--accent); font-size: .85rem; font-weight: 600; letter-spacing: .12em; }
+.ep-part:first-of-type { margin-top: 0; }
+.ep-part span { color: var(--muted); font-weight: 400; }
+.ep-script h3 { margin: 14px 0 0; font-size: .88rem; color: var(--text); }
 .ep-script { margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
 .ep-script summary { cursor: pointer; width: fit-content; }
 .ep-script ol { margin: 10px 0 0; padding-left: 1.4em; line-height: 1.8; }

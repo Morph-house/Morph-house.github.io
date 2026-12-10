@@ -55,10 +55,26 @@
     grid.innerHTML = items.slice(0, shown).map((t) =>
       `<a class="ep-card${cur === t ? ' is-current' : ''}" href="#ep${t.no}"${cur === t ? ' aria-current="page"' : ''}>` +
       `<img src="${t.img}-thumb.jpg" alt="" width="640" height="202" loading="lazy">` +
-      `<span class="ep-no">제${t.no}화</span><strong>${esc(t.title)}</strong>` +
+      `<span class="ep-no">제${t.no}화${partsText(t)}</span><strong>${esc(t.title)}</strong>` +
       `<span class="ep-cast">${castText(t.cast)}</span></a>`).join('');
     more.hidden = items.length <= shown;
     more.textContent = `더 보기 (${items.length - shown}편 남음)`;
+  }
+
+  // 장편: parts 가 있으면 그림이 ep<no>-<file>-1.jpg, -2.jpg … 로 나뉘고, lines 는 부마다 배열 하나.
+  const partsText = (t) => (t.parts > 1 ? ` · ${t.parts}부작` : "");
+  function strips(t) {
+    const n = t.parts > 1 ? t.parts : 1;
+    return Array.from({ length: n }, (_, i) => {
+      const src = n > 1 ? `${t.img}-${i + 1}.jpg` : `${t.img}.jpg`;
+      const part = n > 1 ? ` ${i + 1}부` : "";
+      return (n > 1 ? `<p class="ep-part">${i + 1}부 <span>/ ${n}</span></p>` : "") +
+        `<img class="ep-strip" src="${src}" alt="4컷 만화 「${esc(t.title)}」${part}. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440"${i ? " loading=\"lazy\"" : ""}>`;
+    }).join("");
+  }
+  function script(t) {
+    const groups = t.parts > 1 ? t.lines : [t.lines];
+    return groups.map((g, i) => (t.parts > 1 ? `<h3>${i + 1}부</h3>` : "") + `<ol>${g.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>`).join("");
   }
 
   function renderView() {
@@ -74,11 +90,11 @@
       '<a href="theater.html">목록</a>' +
       (next ? `<a href="#ep${next.no}">제${next.no}화 →</a>` : '<span class="ep-last">마지막 화예요</span>') + '</nav>';
     view.innerHTML =
-      `<header><p class="ep-no">제${t.no}화</p><h1>${esc(t.title)}</h1><p class="ep-hook">${esc(t.hook)}</p>` +
+      `<header><p class="ep-no">제${t.no}화${partsText(t)}</p><h1>${esc(t.title)}</h1><p class="ep-hook">${esc(t.hook)}</p>` +
       '<ul class="ep-fairies">' + t.cast.map((id) => { const f = fairy(id); return `<li><a href="${id}.html" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="28" height="28">${esc(f.ko)}</a></li>`; }).join('') + '</ul></header>' +
       nav('top') +
-      `<img class="ep-strip" src="${t.img}.jpg" alt="4컷 만화 「${esc(t.title)}」. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440">` +
-      `<details class="ep-script"><summary>대사 보기</summary><ol>${t.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>` +
+      strips(t) +
+      `<details class="ep-script"><summary>대사 보기</summary>${script(t)}</details>` +
       nav('bottom');
   }
 
