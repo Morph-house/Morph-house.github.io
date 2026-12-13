@@ -135,6 +135,13 @@
               꽃잎 치마를 하고, 주위에 떠 있는 작은 프리즘들로 무지개 빛줄기를 내요. 별 지팡이를 흔들어 평범한 하루의 사진에 은은한 빛결과 필름 색감을 수놓아요.</p>
             <a href="prismel.html">Prismel 만나기 →</a></div>
         </article>
+        <article class="lore" id="lore-pixie" style="--accent:#FF5A8A">
+          <img src="assets/pixie.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">뿌리 속 비밀 오락실</p><h3>픽시 <span>Pixie Arcade</span></h3>
+            <p>세계수 뿌리 사이에 숨은 요정 오락실의 주인, 여우 요정이에요. 주황 털에 끝이 검은 큰 귀와 풍성한 꼬리를 하고,
+              오락실 앞치마에 조이스틱 모양 지팡이를 들고 다녀요. 요정들이 인간 세상에서 주워 온 낡은 오락기를 고쳐 놓고, 손님이 올 때마다 승부욕을 살살 긁어요.</p>
+            <a href="pixie.html">Pixie Arcade 만나기 →</a></div>
+        </article>
       </div>
     </section>
 
@@ -181,6 +188,13 @@
             세계수 밖 웹의 바다도 떠돌며, 방해 요소를 걷어 내고 읽을거리와 보물을 건져 올려요.</p>
           <p><a href="trova.html">Trova Browser 만나기 →</a></p>
         </div>
+        <div class="bond" style="--accent:#FF5A8A">
+          <div class="bond-icons"><img src="assets/pixie.svg" alt="" width="44" height="44"><img src="assets/trova.svg" alt="" width="44" height="44"></div>
+          <h3>뿌리 속 오락실의 단골들</h3>
+          <p>트로바는 세계수 밖에서 구한 오래된 게임 카트리지를 픽시에게 넘겨주는 조달책이에요. 미미르와 람파드는 엉뚱하거나 진지한 기록을 남기고 가는 손님이고,
+            이슬 요정 아기들은 레버와 동전을 만지작거리며 말썽을 부리는 꼬마 손님이에요.</p>
+          <p><a href="pixie.html">Pixie Arcade 만나기 →</a></p>
+        </div>
       </div>
     </section>
 
@@ -204,11 +218,11 @@
     // 세계수 지도: 뿌리에 사는 요정(ROOTS)은 아래에, 나머지는 먼저 온 순서대로 아래 가지부터 위로.
     // PLACE 에 없는 새 요정은 apps.js 의 kind(앞부분)를 사는 곳으로 쓴다.
     (function () {
-      const ROOTS = ["mimir", "dew"];
+      const ROOTS = ["mimir", "dew", "pixie"];
       const PLACE = {
         wisp: "밤길의 도깨비불", flit: "하늘을 나는 날갯짓", irisa: "물 위의 다리", mimir: "뿌리 아래 지혜의 샘",
         lumina: "달 위의 서고", lyriel: "달밤 숲속 빈터", dew: "미미르의 연못", stariel: "밤하늘의 별길",
-        lampad: "서고를 비추는 등불", prismel: "햇빛이 먼저 닿는 가지 끝"
+        lampad: "서고를 비추는 등불", prismel: "햇빛이 먼저 닿는 가지 끝", pixie: "뿌리 속 비밀 오락실"
       };
       const box = document.querySelector("[data-world-tree]");
       if (!box) return;

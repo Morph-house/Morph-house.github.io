@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixie Arcade — Yddrasil</title>
+  <meta name="description" content="Pixie Arcade: 세계수 뿌리 속 요정 오락실. 여우 요정 픽시가 지키는 오락기 일곱 대에서 벽돌깨기, 버블 슈터, 블록 퍼즐, 디펜스, 슈팅을 즐겨요.">
+  <meta property="og:title" content="Pixie Arcade — 오락실 여우 요정">
+  <meta property="og:description" content="동전 넣고 한 판! 세계수 뿌리 속 비밀 오락실에서 일곱 가지 게임을 즐겨요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/pixie.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/pixie.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/pixie.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#FF5A8A">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/pixie.svg" alt="Pixie Arcade 아이콘: 숲속 오락기 화면에 분홍 네온으로 그린 여우 얼굴" width="180" height="180">
+      <div>
+        <p class="fairy-kind">오락실 여우 요정 · 아케이드 게임 모음</p>
+        <h1>Pixie Arcade <span>픽시 아케이드</span> <em class="badge" data-release="Morph-house/PixieArcade-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">세계수 뿌리 사이에 숨은 요정 오락실이에요. 요정들이 인간 세상에서 주워 온 낡은 오락기를 고쳐 늘어놓았고,
+          주인장인 여우 요정 픽시가 동전 넣을 손님을 기다려요. 회원가입 없이 켜자마자 한 판, 게임은 인터넷이 없어도 돼요.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/PixieArcade-releases/releases/download/v0.1.0/PixieArcade-v0.1.0.apk" data-apk="Morph-house/PixieArcade-releases" rel="noopener">APK 내려받기</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/PixieArcade-releases/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>요정 소개</h2>
+      <figure>
+        <img src="assets/portraits/pixie.jpg" alt="픽시 캐릭터 일러스트: 주황 털에 끝이 검은 큰 귀, 끝이 흰 풍성한 꼬리를 가진 여우 요정이 투명한 요정 날개를 달고, 목에 헤드셋을 건 채 초록 오락실 앞치마를 입고, 동전 장식이 달린 조이스틱 모양 지팡이를 들고 씩 웃고 있다. 성격: 장난기 많고 승부욕을 살살 긁는 오락실 사장님, 손님 놀리기를 좋아함." width="900" height="1200" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="reveal">
+      <h2>오락기 일곱 대</h2>
+      <p class="section-lead">로비에서 오락기를 옆으로 넘기며 고르면 픽시가 한마디씩 거들어요. 동전을 넣으면 한 판 시작이에요.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="assets/shots/pixie-firefly.jpg" alt="보라 수정이 솟은 반딧불 브레이커 오락기" width="336" height="480" loading="lazy"><figcaption><b>반딧불 브레이커</b>패들로 빛 구슬을 튕겨 수정 블록을 깨요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-dewpop.jpg" alt="색색 이슬방울이 달린 듀 팝 오락기" width="336" height="480" loading="lazy"><figcaption><b>듀 팝</b>같은 색 이슬 셋을 이어 퐁! 8발마다 천장이 내려와요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-runestack.jpg" alt="이끼 낀 돌로 지은 룬 스택 오락기" width="336" height="480" loading="lazy"><figcaption><b>룬 스택</b>룬 조각을 쌓아 줄을 지우고, 같은 룬을 모아 힘을 깨워요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-wispdrop.jpg" alt="쇠사슬과 위스프가 감긴 위스프 드롭 오락기" width="336" height="480" loading="lazy"><figcaption><b>위스프 드롭</b>짝으로 떨어지는 위스프를 넷씩 이어 연쇄로 터뜨려요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-dewmerge.jpg" alt="열매 덩굴이 덮인 듀 머지 오락기" width="336" height="480" loading="lazy"><figcaption><b>듀 머지</b>같은 보물끼리 합쳐 세계수의 황금 열매를 노려요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-defense.jpg" alt="성벽 모양 지붕의 페어리 디펜스 오락기" width="336" height="480" loading="lazy"><figcaption><b>페어리 디펜스</b>경비 요정을 불러 세계수 둘레로 몰려오는 적을 막아요</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/pixie-sylph.jpg" alt="깃털과 바람 무늬의 질풍 슈터 오락기" width="336" height="480" loading="lazy"><figcaption><b>질풍 슈터</b>폰을 눕혀 날며 적과 보스를 쏘는 가로 화면 슈팅</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>오락실의 재미</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>스테이지와 보스</h3><p>퍼즐 게임은 스테이지를 하나씩 깨며 나아가고, 몇 스테이지마다 어둠의 핵이나 봉인 석판 같은 보스가 기다려요.</p></div>
+        <div class="feature"><h3>요정의 힘</h3><p>게임마다 게이지를 채워 쓰는 한 방이 있어요. 빛의 축복, 무지개 이슬, 세계수 빛처럼 위기를 뒤집어요.</p></div>
+        <div class="feature"><h3>그림 도움말</h3><p>게임마다 일시정지 메뉴에 그림이 들어간 도움말이 있어서, 처음 하는 게임도 금방 익혀요.</p></div>
+        <div class="feature"><h3>명예의 전당</h3><p>게임이 끝나면 오락실처럼 이니셜 세 글자를 새겨요. 랭킹은 게임마다 따로 쌓여요.</p></div>
+        <div class="feature"><h3>픽시의 한마디</h3><p>로비에서 오락기를 고를 때마다 픽시가 웃고, 뻐기고, 삐치며 말을 걸어요.</p></div>
+        <div class="feature"><h3>내 손에 맞게</h3><p>패들 감도, 효과음 크기, 진동을 설정에서 맞춰요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>지금 버전은 <span data-release="Morph-house/PixieArcade-releases" data-prefix="v">v0.1.0</span>이에요. 배경음악은 다음 업데이트에서 들어가요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상. 질풍 슈터만 가로 화면이고, 나머지는 세로 화면이에요.</dd>
+        <dt>광고</dt><dd>게임 화면 맨 위에 배너 광고가 하나 있어요. 로비와 명예의 전당에는 광고가 없어요.</dd>
+        <dt>언어</dt><dd>한국어</dd>
+        <dt>데이터</dt><dd>점수, 랭킹, 설정은 기기 안에만 두고, 개발자에게도 광고에도 보내지 않아요. 인터넷은 광고에만 써요. <a href="privacy.html#pixie">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>

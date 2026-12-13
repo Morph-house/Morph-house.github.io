@@ -44,6 +44,10 @@ const YDDRASIL_APPS = [
     kind: "프리즘 요정 · 사진 편집",
     blurb: "일상 사진에 은은한 빛결과 필름 색감을 입혀요.",
     repo: "Morph-house/Prismel-releases", version: "0.1.1", prefix: "v" },
+  { id: "pixie", name: "Pixie Arcade", ko: "픽시 아케이드", accent: "#FF5A8A",
+    kind: "오락실 여우 요정 · 아케이드 게임 모음",
+    blurb: "뿌리 속 요정 오락실에서 일곱 가지 게임을 즐겨요.",
+    repo: "Morph-house/PixieArcade-releases", version: "0.1.0", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",
