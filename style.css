@@ -265,7 +265,8 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
   border-radius: 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: inherit; text-decoration: none;
   transition: transform .25s ease, border-color .25s ease; }
 .novel-card:hover { transform: translateY(-3px); border-color: rgba(201, 214, 255, .45); }
-.novel-card img { flex: none; width: 120px; height: 120px; }
+.novel-card img { flex: none; width: 150px; height: 200px; object-fit: cover; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
 .novel-card h3 { margin: 4px 0 10px; font-family: "Gowun Batang", serif; font-size: 1.4rem; }
 .novel-card p { margin: 0 0 10px; color: var(--muted); line-height: 1.7; }
 .novel-kind { font-size: .88rem; color: #C9D6FF !important; }
@@ -273,5 +274,5 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
 .novel-card .btn { margin-top: 6px; }
 @media (max-width: 640px) {
   .novel-card { flex-direction: column; text-align: center; padding: 24px 20px; }
-  .novel-card img { width: 96px; height: 96px; }
+  .novel-card img { width: 120px; height: 160px; }
 }
