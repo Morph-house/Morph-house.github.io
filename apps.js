@@ -48,6 +48,10 @@ const YDDRASIL_APPS = [
     kind: "오락실 여우 요정 · 아케이드 게임 모음",
     blurb: "뿌리 속 요정 오락실에서 일곱 가지 게임을 즐겨요.",
     repo: "Morph-house/PixieArcade-releases", version: "0.1.0", prefix: "v" },
+  { id: "cadence", name: "Cadence", ko: "케이던스", accent: "#FFA552",
+    kind: "걸음 요정 · 하루 리듬 코치",
+    blurb: "걸음·심박·수면으로 하루 리듬을 가꾸고, 걸으며 꽃을 모아요.",
+    repo: "Morph-house/Cadence-releases", version: "", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",

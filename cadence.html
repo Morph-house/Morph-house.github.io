@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadence — Yddrasil</title>
+  <meta name="description" content="Cadence: 걸음 요정 케이던스와 함께하는 하루 리듬 코치. 갤럭시 Fit의 걸음·심박·수면으로 오늘의 리듬 점수를 보여 주고, 지도에서 꽃을 주워 도감을 채워요.">
+  <meta property="og:title" content="Cadence — 걸음 요정">
+  <meta property="og:description" content="하나, 둘! 걸음·심박·수면으로 하루 리듬을 가꾸고, 걸으며 꽃 100종을 모아요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/cadence.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/cadence.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/cadence.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page" style="--accent:#FFA552">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/cadence.svg" alt="Cadence 아이콘: 귤빛 아침 하늘과 풀 언덕 위에서, 귤색 포니테일에 초록 운동복을 입은 요정이 데이지 꽃 시계를 찬 손을 흔든다" width="180" height="180">
+      <div>
+        <p class="fairy-kind">걸음 요정 · 하루 리듬 코치</p>
+        <h1>Cadence <span>케이던스</span> <em class="badge" data-release="Morph-house/Cadence-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">손목의 데이지 꽃 시계로 하루의 박자를 세는 걸음 요정이에요. 갤럭시 Fit이 잰 걸음·심박·수면을 읽어
+          오늘의 리듬을 꽃잎 다섯 장으로 보여 주고, 리듬을 지키도록 호루라기를 불며 응원해요. 걷다 보면 동네 곳곳에 꽃이 피어요.</p>
+        <div class="cta">
+          <!-- 릴리스가 올라오면 version.js 가 APK 주소를 넣고 버튼을 켠다 -->
+          <a class="btn primary" data-apk="Morph-house/Cadence-releases" data-ready-text="APK 내려받기" aria-disabled="true" rel="noopener">곧 공개해요</a>
+          <a class="btn ghost" data-release-page="Morph-house/Cadence-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>오늘의 리듬</h2>
+      <p class="section-lead">하루 컨디션을 양보다 <b>규칙성</b>으로 봐요. 꽃잎 다섯 장이 채워질수록 리듬 점수가 올라가요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>수면 시간</h3><p>지난밤 실제로 잠든 시간을 7시간 목표와 견줘요.</p></div>
+        <div class="feature"><h3>수면 리듬</h3><p>잠든 시각과 일어난 시각이 내 평소와 얼마나 가까운지 봐요.</p></div>
+        <div class="feature"><h3>걸음 목표</h3><p>오늘 걸음이 8,000보에 얼마나 다가갔는지, 낮 동안 꽃잎이 차올라요.</p></div>
+        <div class="feature"><h3>고르게 움직이기</h3><p>오래 앉아만 있지 않았는지, 낮 시간 중 몇 시간을 걸었는지 세요.</p></div>
+        <div class="feature"><h3>회복</h3><p>오늘 심박이 내 평소보다 높지 않은지 살펴요.</p></div>
+        <div class="feature"><h3>내 평소와 비교</h3><p>기록이 쌓이면 남의 기준이 아니라 지난 2주 동안의 내 평소 값과 견줘요. 점수마다 근거를 함께 보여 줘요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>걸으며 모으는 꽃</h2>
+      <p class="section-lead">지도를 열면 내 주변에 꽃밭이 피어요. 가까이 걸어가면 꽃을 주워 도감에 담아요. 꽃밭은 자정과 정오마다 새로 피어요.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="assets/shots/cadence-daisy.jpg" alt="흰 꽃잎의 데이지 그림" width="384" height="384" loading="lazy"><figcaption><b>데이지</b>보통 · 케이던스 꽃 시계의 꽃</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/cadence-edelweiss.jpg" alt="솜털 덮인 에델바이스 그림" width="384" height="384" loading="lazy"><figcaption><b>에델바이스</b>희귀</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/cadence-moonflower.jpg" alt="달빛에 빛나는 달빛꽃 그림" width="384" height="384" loading="lazy"><figcaption><b>달빛꽃</b>신비</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/cadence-fairy-lantern.jpg" alt="등불처럼 빛나는 요정등불꽃 그림" width="384" height="384" loading="lazy"><figcaption><b>요정등불꽃</b>신비</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/cadence-galaxy-blossom.jpg" alt="소용돌이 은하 모양 꽃잎의 은하꽃 그림" width="384" height="384" loading="lazy"><figcaption><b>은하꽃</b>전설</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/cadence-world-tree-blossom.jpg" alt="세계수에 피는 세계수꽃 그림" width="384" height="384" loading="lazy"><figcaption><b>세계수꽃</b>신화</figcaption></figure>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><h3>꽃 도감 100종</h3><p>보통·희귀·신비·전설·신화 다섯 등급. 제철에만 피는 꽃도 있어요.</p></div>
+        <div class="feature"><h3>선물상자</h3><p>리듬 점수 90점을 넘긴 날에는 케이던스가 선물상자를 줘요. 열면 꽃 한 송이, 가끔 아이템도 들어 있어요.</p></div>
+        <div class="feature"><h3>아이템 세 가지</h3><p>넓은 손길은 더 먼 꽃까지 줍고, 다시 피우기는 꽃밭을 새로 피우고, 꽃씨는 근처에 귀한 꽃을 심어요.</p></div>
+        <div class="feature"><h3>업적 24개</h3><p>도감 채우기, 첫 전설 꽃, 상자 연속으로 받기 같은 업적을 이루면 메달과 선물상자를 받아요.</p></div>
+        <div class="feature"><h3>계정에 저장</h3><p>Google 계정으로 로그인하면 도감과 업적을 계정에 저장해, 폰을 바꿔도 이어서 모아요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>만드는 중이에요. 아침·저녁 코칭 알림, 추이 화면, 미미르 리플과의 대화가 차례로 들어갈 예정이에요.</dd>
+        <dt>필요한 것</dt><dd>삼성 헬스에서 Health Connect 동기화를 켜야 걸음·심박·수면이 넘어와요. 갤럭시 Fit 말고도 Health Connect에 기록하는 기기·앱이면 돼요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상. Android 13 이하는 Health Connect 앱이 따로 필요할 수 있어요.</dd>
+        <dt>건강 정보</dt><dd>생활 습관을 돕는 웰니스 앱이에요. 진단이나 치료를 위한 앱이 아니에요.</dd>
+        <dt>언어</dt><dd>한국어</dd>
+        <dt>데이터</dt><dd>건강 기록과 위치는 기기 안에서만 쓰고 어디에도 보내지 않아요. 로그인했을 때만 꽃 도감·업적 기록을 계정에 저장해요. <a href="privacy.html#cadence">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
