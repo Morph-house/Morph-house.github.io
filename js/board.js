@@ -1,5 +1,5 @@
 // 요정 우체통: functions/api/board 의 API 로 글을 읽고 쓴다.
-// 주소 ?app=<요정 id> 로 열면 그 요정이 골라진 채로 열린다. ?admin 으로 열면 관리자 열쇠를 묻는다.
+// 주소 ?app=<요정 id>&q=<검색어>&page=<쪽> 로 그 목록이 열린다. ?admin 으로 열면 관리자 열쇠를 묻고, 관리자는 &todo=1 로 답장 안 한 글만 본다.
 // GitHub Pages(github.io)에는 서버 코드가 없으므로 Cloudflare Pages 주소의 API 를 부른다.
 (function () {
   const API = (location.hostname.endsWith("pages.dev") || location.hostname === "localhost" || location.hostname === "127.0.0.1"
@@ -10,20 +10,43 @@
   const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
 
   const $ = (s) => document.querySelector(s);
-  const form = $("[data-form]"), list = $("[data-list]"), more = $("[data-more]");
+  const form = $("[data-form]"), list = $("[data-list]"), pager = $("[data-pager]");
   const listStatus = $("[data-list-status]"), formStatus = $("[data-form-status]");
+  const search = $("[data-search]"), todo = $("[data-todo]");
   const params = new URLSearchParams(location.search);
-  let current = byId[params.get("app")] ? params.get("app") : "";
-  let last = 0;
+  const isAdminUrl = params.has("admin");
+
+  // 지금 보는 목록: 요정, 검색어, 페이지, 답장 안 한 글만(관리자). 주소에 남겨 뒤로 가기와 링크 공유가 되게 한다
+  const state = readState(params);
+  function readState(p) {
+    return { app: byId[p.get("app")] ? p.get("app") : "", q: (p.get("q") || "").slice(0, 50),
+      page: Math.max(1, parseInt(p.get("page"), 10) || 1), todo: p.get("todo") === "1" };
+  }
+  function query(st, forApi) {
+    const q = new URLSearchParams();
+    if (st.app) q.set("app", st.app);
+    if (st.q) q.set("q", st.q);
+    if (st.page > 1) q.set("page", st.page);
+    if (st.todo) q.set("todo", "1");
+    if (!forApi && isAdminUrl) q.set("admin", "");
+    return q.toString().replace(/admin=(&|$)/, "admin$1");
+  }
+  function go(change, push = true) {
+    Object.assign(state, change);
+    const url = location.pathname + (query(state) ? "?" + query(state) : "");
+    if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    load();
+  }
+  addEventListener("popstate", () => { Object.assign(state, readState(new URLSearchParams(location.search))); syncInputs(); load(); });
 
   // ---- 관리자 ----
   const KEY = "yddrasil-board-admin";
-  if (params.has("admin") && !sessionStorage.getItem(KEY)) {
+  if (isAdminUrl && !sessionStorage.getItem(KEY)) {
     const k = prompt("관리자 열쇠");
     if (k) sessionStorage.setItem(KEY, k.trim());
   }
   const adminKey = () => sessionStorage.getItem(KEY) || "";
-  $("[data-admin-off]").addEventListener("click", () => { sessionStorage.removeItem(KEY); location.search = current ? "?app=" + current : ""; });
+  $("[data-admin-off]").addEventListener("click", () => { sessionStorage.removeItem(KEY); location.search = state.app ? "?app=" + state.app : ""; });
 
   async function call(path, method = "GET", data) {
     const headers = {};
@@ -39,8 +62,8 @@
   const select = $("[data-app-select]");
   select.innerHTML = `<option value="">요정을 골라 주세요</option>` +
     apps.map((a) => `<option value="${a.id}">${esc(a.name)}${a.ko ? " · " + esc(a.ko) : ""}</option>`).join("");
-  select.value = current;
-  if (current) $("[data-write]").open = params.has("write");
+  select.value = state.app;
+  if (state.app) $("[data-write]").open = params.has("write");
 
   const filter = $("[data-filter]");
   filter.innerHTML = [`<a href="board.html" data-app="">모두</a>`,
@@ -49,34 +72,65 @@
     const a = e.target.closest("a[data-app]");
     if (!a) return;
     e.preventDefault();
-    current = a.dataset.app;
-    history.replaceState(null, "", current ? "?app=" + current + (params.has("admin") ? "&admin" : "") : location.pathname + (params.has("admin") ? "?admin" : ""));
-    if (current) select.value = current;
-    load(true);
+    if (a.dataset.app) select.value = a.dataset.app;
+    go({ app: a.dataset.app, page: 1 });
   });
 
+  // ---- 검색, 답장 안 한 글만 ----
+  function syncInputs() { search.q.value = state.q; todo.checked = state.todo; }
+  syncInputs();
+  search.addEventListener("submit", (e) => { e.preventDefault(); go({ q: search.q.value.trim().slice(0, 50), page: 1 }); });
+  search.addEventListener("reset", () => setTimeout(() => go({ q: "", page: 1 })));
+  todo.addEventListener("change", () => go({ todo: todo.checked, page: 1 }));
+
   // ---- 목록 ----
-  async function load(reset) {
-    filter.querySelectorAll("a").forEach((a) => a.toggleAttribute("aria-current", a.dataset.app === current));
-    if (reset) { list.innerHTML = ""; last = 0; }
+  let loading = 0;
+  async function load() {
+    const ticket = ++loading;
+    filter.querySelectorAll("a").forEach((a) => a.toggleAttribute("aria-current", a.dataset.app === state.app));
+    search.querySelector("[type=reset]").hidden = !state.q;
     listStatus.textContent = "편지를 가져오는 중…";
-    more.hidden = true;
     try {
-      const q = new URLSearchParams();
-      if (current) q.set("app", current);
-      if (last) q.set("before", last);
-      const out = await call("?" + q);
+      const out = await call("?" + query(state, true));
+      if (ticket !== loading) return; // 더 늦게 누른 쪽만 그린다
       $("[data-admin-bar]").hidden = !out.admin;
+      $("[data-admin-only]").hidden = !out.admin;
       if (adminKey() && !out.admin) { sessionStorage.removeItem(KEY); alert("관리자 열쇠가 맞지 않아요."); }
+      list.innerHTML = "";
       out.posts.forEach((p) => list.append(item(p, out.admin)));
-      if (out.posts.length) last = out.posts[out.posts.length - 1].id;
-      more.hidden = !out.more;
-      listStatus.textContent = list.children.length ? "" : "아직 편지가 없어요. 첫 편지를 남겨 주세요!";
+      if (out.page !== state.page) { state.page = out.page; history.replaceState(null, "", location.pathname + (query(state) ? "?" + query(state) : "")); }
+      drawPager(out.page, out.pages);
+      listStatus.textContent = out.posts.length
+        ? (state.q || state.todo ? `${out.total}통을 찾았어요.` : "")
+        : (state.q ? "찾는 편지가 없어요." : state.todo ? "답장을 기다리는 편지가 없어요." : "아직 편지가 없어요. 첫 편지를 남겨 주세요!");
     } catch (e) {
-      listStatus.textContent = e.message;
+      if (ticket === loading) listStatus.textContent = e.message;
     }
   }
-  more.addEventListener("click", () => load(false));
+
+  // 페이지 번호: 처음·이전·(지금 쪽 앞뒤 2쪽, 맨 앞·맨 뒤는 늘)·다음·끝
+  function drawPager(page, pages) {
+    pager.hidden = pages <= 1;
+    if (pages <= 1) { pager.innerHTML = ""; return; }
+    const nums = new Set([1, pages]);
+    for (let i = page - 2; i <= page + 2; i++) if (i >= 1 && i <= pages) nums.add(i);
+    const sorted = [...nums].sort((x, y) => x - y);
+    const btn = (n, label, aria, off) => off ? `<span class="board-page is-off" aria-hidden="true">${label}</span>`
+      : `<button type="button" class="board-page" data-page="${n}" aria-label="${aria}"${n === page ? ` aria-current="page"` : ""}>${label}</button>`;
+    let html = btn(page - 1, "‹", "이전 쪽", page === 1);
+    sorted.forEach((n, i) => {
+      if (i && n - sorted[i - 1] > 1) html += `<span class="board-gap" aria-hidden="true">…</span>`;
+      html += btn(n, n, n + "쪽", false);
+    });
+    html += btn(page + 1, "›", "다음 쪽", page === pages);
+    pager.innerHTML = html;
+  }
+  pager.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-page]");
+    if (!b || Number(b.dataset.page) === state.page) return;
+    go({ page: Number(b.dataset.page) });
+    $("[data-filter]").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   function item(p, admin) {
     const a = byId[p.app] || { name: p.app, accent: "#9AA6CF" };
@@ -128,10 +182,10 @@
         const text = prompt("답장 (비우면 답장을 지워요)", p.reply || "");
         if (text === null) return;
         await call(`/${p.id}/reply`, "POST", { reply: text });
-        load(true);
+        load();
       } else if (b.dataset.act === "hide") {
         await call(`/${p.id}/hide`, "POST", { hidden: !p.hidden });
-        load(true);
+        load();
       }
     } catch (err) {
       alert(err.message);
@@ -156,9 +210,8 @@
       form.reset();
       select.value = app;
       say("편지를 보냈어요. 고마워요!");
-      current = app;
-      history.replaceState(null, "", "?app=" + app);
-      load(true);
+      go({ app, q: "", page: 1, todo: false });
+      syncInputs();
     } catch (err) {
       say(err.message);
     } finally {
@@ -176,5 +229,5 @@
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  load(true);
+  load();
 })();

@@ -2,7 +2,7 @@
 // 바인딩: DB (D1 데이터베이스), ADMIN_KEY (관리자 열쇠, 비밀 값), IP_SALT (IP 해시용 소금, 비밀 값).
 // 표 만들기는 tools/board-schema.sql. 설정 방법은 README "요정 우체통".
 //
-//   GET    /api/board/posts?app=<id>&before=<id>   글 목록 (20개씩, 최신부터)
+//   GET    /api/board/posts?app=&q=&page=&todo=   글 목록 (20개씩, 최신부터, 검색·페이지)
 //   POST   /api/board/posts                        글 쓰기
 //   POST   /api/board/posts/<id>/open              비밀글 열기 (비밀번호 또는 관리자)
 //   DELETE /api/board/posts/<id>                   글 지우기 (비밀번호 또는 관리자)
@@ -48,21 +48,31 @@ async function route(request, env, path) {
 }
 
 // ---------- 글 목록 ----------
+// ?app=<id>  요정별, ?q=<말>  제목·내용·이름 검색, ?page=<n>  페이지(1부터), ?todo=1  답장 안 한 글만(관리자)
 async function list(request, env) {
   const url = new URL(request.url);
   const admin = isAdmin(request, env);
   const app = url.searchParams.get("app");
-  const before = Number(url.searchParams.get("before")) || 0;
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 50);
   const where = [], args = [];
   if (!admin) where.push("hidden = 0");
   if (app) { checkApp(app); where.push("app = ?"); args.push(app); }
-  if (before > 0) { where.push("id < ?"); args.push(before); }
-  const sql = `SELECT id, app, kind, nick, title, body, secret, hidden, created_at, reply, reply_at FROM posts
-    ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY id DESC LIMIT ${PAGE + 1}`;
-  const { results } = await env.DB.prepare(sql).bind(...args).all();
-  const more = results.length > PAGE;
-  const posts = results.slice(0, PAGE).map((p) => view(p, admin));
-  return json({ posts, more, admin });
+  if (q) {
+    // 비밀글의 제목·내용은 관리자가 아니면 검색하지 않는다 (검색 결과로 내용이 새지 않게)
+    const like = "%" + q.replace(/[\\%_]/g, (c) => "\\" + c) + "%";
+    const text = "(title LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')";
+    where.push(admin ? `(${text} OR nick LIKE ? ESCAPE '\\')` : `((secret = 0 AND ${text}) OR nick LIKE ? ESCAPE '\\')`);
+    args.push(like, like, like);
+  }
+  if (admin && url.searchParams.get("todo") === "1") where.push("reply IS NULL");
+  const cond = where.length ? "WHERE " + where.join(" AND ") : "";
+  const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM posts ${cond}`).bind(...args).first()).n;
+  const pages = Math.max(1, Math.ceil(total / PAGE));
+  const page = Math.min(Math.max(1, parseInt(url.searchParams.get("page"), 10) || 1), pages);
+  const { results } = await env.DB.prepare(
+    `SELECT id, app, kind, nick, title, body, secret, hidden, created_at, reply, reply_at FROM posts
+     ${cond} ORDER BY id DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`).bind(...args).all();
+  return json({ posts: results.map((p) => view(p, admin)), total, page, pages, admin });
 }
 
 // 비밀글은 관리자가 아니면 제목·본문·답장을 가린다 (답장이 있는지만 알려 준다)

@@ -1,4 +1,5 @@
 /* 요정 우체통 (board.html) */
+.board [hidden] { display: none !important; }
 .board-lead { color: #C9D2F2; margin: 8px 0 28px; }
 .board-admin-bar { padding: 10px 16px; border-radius: 12px; background: rgba(253, 230, 138, .1); border: 1px solid rgba(253, 230, 138, .3); color: var(--gold); font-size: .92rem; }
 .board button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--flit); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -52,8 +53,19 @@
 .board-tools { display: flex; gap: 14px; }
 .board-tools button.link { color: var(--muted); }
 .board-tools button.link:hover { color: var(--text); }
-.board-more { text-align: center; margin-top: 28px; }
-.board-more .btn { cursor: pointer; background: none; font: inherit; }
+.board-tools-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 0 0 18px; }
+.board-search { display: flex; align-items: center; gap: 8px; flex: 1 1 320px; max-width: 520px; }
+.board-search input { flex: 1; min-width: 0; padding: 8px 12px !important; }
+.board-search .btn { cursor: pointer; background: none; font: inherit; padding: 8px 18px; }
+.board-search button.link { color: var(--muted); white-space: nowrap; }
+.board-search button[hidden] { display: none; }
+.board-pager { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 32px; }
+.board-page { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: none;
+  color: var(--muted); font: inherit; font-size: .92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.board-page:hover { color: var(--text); border-color: color-mix(in srgb, var(--wisp) 45%, transparent); }
+.board-page[aria-current] { color: #0B1026; background: var(--wisp); border-color: transparent; font-weight: 700; cursor: default; }
+.board-page.is-off { opacity: .35; cursor: default; }
+.board-gap { color: var(--muted); padding: 0 2px; }
 
 @media (max-width: 640px) {
   .board-row { grid-template-columns: 1fr; }
