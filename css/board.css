@@ -1,0 +1,61 @@
+/* 요정 우체통 (board.html) */
+.board-lead { color: #C9D2F2; margin: 8px 0 28px; }
+.board-admin-bar { padding: 10px 16px; border-radius: 12px; background: rgba(253, 230, 138, .1); border: 1px solid rgba(253, 230, 138, .3); color: var(--gold); font-size: .92rem; }
+.board button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--flit); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.board-write { margin: 0 0 36px; }
+.board-write > summary { list-style: none; cursor: pointer; width: fit-content; }
+.board-write > summary::-webkit-details-marker { display: none; }
+.board-write[open] > summary { display: none; }
+.board-write form { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(17, 26, 58, .6); }
+.board-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.board label { display: grid; gap: 6px; font-size: .92rem; color: var(--muted); }
+.board input:not([type=checkbox]), .board select, .board textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--text); background: rgba(11, 16, 38, .7);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.board textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.board input:focus, .board select:focus, .board textarea:focus { outline: 2px solid color-mix(in srgb, var(--wisp) 60%, transparent); outline-offset: 1px; }
+.board select option { background: var(--bg-2); }
+.board label.board-check { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.board-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.board-note { margin: 0; font-size: .86rem; color: var(--muted); }
+.board-note a { color: var(--flit); }
+.board-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.board-actions .btn { border: 0; cursor: pointer; font: inherit; }
+.board-actions .btn:disabled { opacity: .5; cursor: default; }
+.board-status { color: var(--muted); font-size: .92rem; margin: 0; }
+
+.board-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.board-filter a { text-decoration: none; font-size: .88rem; padding: 5px 12px; border-radius: 999px; color: var(--muted);
+  border: 1px solid var(--line); }
+.board-filter a:hover { color: var(--text); }
+.board-filter a[aria-current] { color: #0B1026; background: var(--accent, var(--wisp)); border-color: transparent; font-weight: 600; }
+
+.board-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.board-item { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(17, 26, 58, .55);
+  border-left: 3px solid var(--accent); }
+.board-item.is-hidden { opacity: .55; }
+.board-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .84rem; color: var(--muted); }
+.board-meta img { border-radius: 8px; }
+.board-app { color: color-mix(in srgb, var(--accent) 60%, white); font-weight: 600; }
+.board-kind, .board-lock, .board-replied { padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.board-kind.kind-bug { color: #FFB4A8; border-color: rgba(255, 180, 168, .35); }
+.board-kind.kind-thanks { color: #FFD3E6; border-color: rgba(255, 211, 230, .35); }
+.board-replied { color: var(--gold); border-color: rgba(253, 230, 138, .35); }
+.board-item h3 { font-size: 1.15rem; margin: 10px 0 6px; }
+.board-body { margin: 0; color: #C9D2F2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.board-reply { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(79, 209, 197, .08); border: 1px solid rgba(79, 209, 197, .25); }
+.board-reply b { color: var(--wisp); font-size: .9rem; }
+.board-reply p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #DDF7FB; }
+.board-reply time { font-size: .8rem; color: var(--muted); }
+.board-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: .84rem; color: var(--muted); }
+.board-tools { display: flex; gap: 14px; }
+.board-tools button.link { color: var(--muted); }
+.board-tools button.link:hover { color: var(--text); }
+.board-more { text-align: center; margin-top: 28px; }
+.board-more .btn { cursor: pointer; background: none; font: inherit; }
+
+@media (max-width: 640px) {
+  .board-row { grid-template-columns: 1fr; }
+  .board-write form { padding: 18px; }
+}

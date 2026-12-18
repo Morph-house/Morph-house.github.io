@@ -5,7 +5,7 @@
   <title>공유 이미지 틀</title>
   <meta name="robots" content="noindex">
   <!-- 요정별 공유(og) 이미지를 만드는 틀. og-card.html?id=stariel 을 1200x630 창으로 열어 찍는다.
-       찍는 방법은 README의 "공유 이미지" 참고. 내용은 ../apps.js 목록에서 가져온다. -->
+       찍는 방법은 README의 "공유 이미지" 참고. 내용은 ../js/apps.js 목록에서 가져온다. -->
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <style>
@@ -38,7 +38,7 @@
     <p class="blurb"></p>
   </div>
   <div class="brand"><img src="../assets/logo.svg" alt="" width="40" height="40">Yddrasil</div>
-  <script src="../apps.js"></script>
+  <script src="../js/apps.js"></script>
   <script>
     const id = new URLSearchParams(location.search).get("id") || YDDRASIL_APPS[0].id;
     const app = YDDRASIL_APPS.find((a) => a.id === id);

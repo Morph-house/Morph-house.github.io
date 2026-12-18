@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요정 우체통 — Yddrasil</title>
+  <meta name="description" content="요정 우체통: Yddrasil 요정 앱에 바라는 점, 고장, 물음, 고마운 마음을 남기는 게시판">
+  <meta property="og:title" content="요정 우체통 — Yddrasil">
+  <meta property="og:description" content="요정들에게 바라는 점이나 고장 난 곳을 편지로 남겨 주세요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/board.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body class="doc-page">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+      <a href="board.html" aria-current="page">우체통</a>
+    </nav>
+  </header>
+
+  <main class="doc board">
+    <p class="eyebrow">Fairy Mailbox</p>
+    <h1>요정 우체통</h1>
+    <p class="board-lead">요정들에게 바라는 점, 고장 난 곳, 궁금한 것, 고마운 마음을 편지로 남겨 주세요.
+      편지는 하나하나 읽고, 답장은 이 게시판에 달아 드려요.</p>
+    <p class="board-admin-bar" data-admin-bar hidden>관리자 모드예요. <button type="button" class="link" data-admin-off>나가기</button></p>
+
+    <details class="board-write" data-write>
+      <summary><span class="btn primary">편지 쓰기</span></summary>
+      <form data-form novalidate>
+        <div class="board-row">
+          <label>어느 요정에게?
+            <select name="app" data-app-select required></select>
+          </label>
+          <label>어떤 편지인가요?
+            <select name="kind">
+              <option value="idea">바라는 점</option>
+              <option value="bug">고장 났어요</option>
+              <option value="question">궁금해요</option>
+              <option value="thanks">고마워요</option>
+            </select>
+          </label>
+        </div>
+        <label>제목 <input name="title" maxlength="80" required autocomplete="off"></label>
+        <label>내용
+          <textarea name="body" rows="7" maxlength="2000" required
+            placeholder="고장 났다면 폰 기종, 안드로이드 버전, 앱 버전, 어떻게 하다가 생겼는지를 함께 적어 주면 빨리 고칠 수 있어요."></textarea>
+        </label>
+        <div class="board-row">
+          <label>이름 <input name="nick" maxlength="20" placeholder="익명 요정" autocomplete="nickname"></label>
+          <label>비밀번호 <input name="password" type="password" minlength="4" maxlength="64" required autocomplete="new-password"
+            placeholder="글을 지우거나 비밀글을 볼 때 써요"></label>
+        </div>
+        <!-- 사람에게는 안 보이는 칸: 채워져 있으면 봇으로 보고 저장하지 않는다 -->
+        <label class="board-hp" aria-hidden="true">웹사이트 <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="board-check"><input type="checkbox" name="secret"> 비밀글 (운영자와 나만 봐요)</label>
+        <p class="board-note">이메일, 전화번호 같은 개인정보는 적지 말아 주세요. 공개 글은 누구나 볼 수 있어요.
+          남기는 정보는 <a href="privacy.html#board">개인정보처리방침</a>에 적어 두었어요.</p>
+        <div class="board-actions">
+          <button class="btn primary" type="submit">보내기</button>
+          <span class="board-status" data-form-status role="status"></span>
+        </div>
+      </form>
+    </details>
+
+    <nav class="board-filter" data-filter aria-label="요정별로 보기"></nav>
+    <p class="board-status" data-list-status role="status"></p>
+    <ol class="board-list" data-list></ol>
+    <p class="board-more"><button class="btn ghost" type="button" data-more hidden>더 보기</button></p>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="board.html">요정 우체통</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="js/apps.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/board.js"></script>
+</body>
+</html>

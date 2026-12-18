@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="doc-page">
   <header class="nav">
@@ -26,7 +26,7 @@
   <main class="doc">
     <p class="eyebrow">Privacy Policy</p>
     <h1>개인정보처리방침</h1>
-    <p class="doc-meta">시행일 2026년 12월 18일</p>
+    <p class="doc-meta">시행일 2026년 12월 19일</p>
 
     <p>Yddrasil(이하 "우리")은 Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade, Cadence 등 안드로이드 앱(이하 "앱")을 만듭니다.
       이 방침은 각 앱이 어떤 정보를 다루고, 어디에 두며, 누구와 나누는지 설명합니다.
@@ -47,19 +47,20 @@
       <a href="#trova">12. Trova Browser</a>
       <a href="#pixie">13. Pixie Arcade</a>
       <a href="#cadence">14. Cadence</a>
-      <a href="#rights">15. 이용자의 권리와 삭제</a>
-      <a href="#children">16. 아동의 개인정보</a>
-      <a href="#changes">17. 방침의 변경</a>
-      <a href="#contact">18. 문의</a>
+      <a href="#board">15. 요정 우체통 (게시판)</a>
+      <a href="#rights">16. 이용자의 권리와 삭제</a>
+      <a href="#children">17. 아동의 개인정보</a>
+      <a href="#changes">18. 방침의 변경</a>
+      <a href="#contact">19. 문의</a>
     </nav>
 
     <section id="common">
       <h2>1. 공통 원칙</h2>
       <ul>
-        <li><strong>우리는 따로 서버를 두지 않습니다.</strong> 앱이 다루는 정보는 이용자의 기기 안, 또는 이용자가 직접 연결한 계정(예: Google 드라이브)에만 저장됩니다. 예외는 두 가지입니다. Cadence에서 이용자가 Google로 로그인하면 꽃 수집 기록을 Google Firebase에 있는 계정 저장소에 두고(14항), Mimir에서 이용자가 AI 대답을 신고하면 그 신고 내용이 개발자의 Google 폼으로 전송됩니다(5항). 우리는 이용자의 정보를 열람하거나 앱 기능 밖의 목적으로 쓰지 않습니다.</li>
+        <li><strong>우리는 따로 서버를 두지 않습니다.</strong> 앱이 다루는 정보는 이용자의 기기 안, 또는 이용자가 직접 연결한 계정(예: Google 드라이브)에만 저장됩니다. 예외는 세 가지입니다. Cadence에서 이용자가 Google로 로그인하면 꽃 수집 기록을 Google Firebase에 있는 계정 저장소에 두고(14항), Mimir에서 이용자가 AI 대답을 신고하면 그 신고 내용이 개발자의 Google 폼으로 전송되며(5항), 이 사이트의 요정 우체통에 쓴 글은 Cloudflare에 저장됩니다(15항). 우리는 이용자의 정보를 열람하거나 앱 기능 밖의 목적으로 쓰지 않습니다.</li>
         <li><strong>정보를 팔지 않습니다.</strong> 이용자의 정보를 판매하거나, 앱의 기능과 관계없는 목적으로 쓰지 않습니다.</li>
         <li><strong>필요한 권한만 요청합니다.</strong> 권한은 그 권한이 필요한 기능을 처음 쓸 때 요청하며, 거부해도 그 기능 외의 부분은 쓸 수 있습니다.</li>
-        <li><strong>외부 서비스</strong>는 아래 앱별 항목에 적은 것(Google 로그인·드라이브, Google Firebase, Google 폼, Google 지도, Google 광고, Google Play 결제, Google 위치 서비스, Google ML Kit, Health Connect)만 쓰며, 각 서비스는 해당 회사의 개인정보처리방침을 따릅니다.</li>
+        <li><strong>외부 서비스</strong>는 아래 앱별 항목에 적은 것(Google 로그인·드라이브, Google Firebase, Google 폼, Cloudflare, Google 지도, Google 광고, Google Play 결제, Google 위치 서비스, Google ML Kit, Health Connect)만 쓰며, 각 서비스는 해당 회사의 개인정보처리방침을 따릅니다.</li>
         <li><strong>기기 백업</strong>: 안드로이드의 기본 백업 기능이 켜져 있으면 앱 데이터가 이용자의 Google 계정 백업에 포함될 수 있습니다. 이는 기기 설정에서 끌 수 있습니다.</li>
       </ul>
     </section>
@@ -504,29 +505,48 @@
       </ul>
     </section>
 
+    <section id="board">
+      <h2>15. 요정 우체통 (게시판)</h2>
+      <p>이 사이트의 <a href="board.html">요정 우체통</a>은 앱에 바라는 점, 고장, 물음을 받는 게시판입니다. 회원가입이나 로그인 없이 쓸 수 있습니다.</p>
+      <table>
+        <thead><tr><th>다루는 정보</th><th>쓰는 곳</th><th>저장 위치</th></tr></thead>
+        <tbody>
+          <tr><td>고른 요정(앱), 글 종류, 이름(별명), 제목, 내용, 비밀글 여부, 쓴 시각</td><td>게시판에 글 보여 주기, 답장</td><td>Cloudflare D1 (Cloudflare의 데이터베이스)</td></tr>
+          <tr><td>글 비밀번호</td><td>글쓴이 본인 확인 (글 지우기, 비밀글 열기)</td><td>Cloudflare D1. 비밀번호 그대로가 아니라 되돌릴 수 없는 해시(PBKDF2)로만 둠</td></tr>
+          <tr><td>IP 주소의 해시</td><td>도배 막기 (1분에 한 글, 하루 열 글까지)</td><td>Cloudflare D1. IP 주소 그대로는 두지 않으며, 해시도 30일 뒤 지움</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>공개 범위</strong>: 공개 글은 누구나 볼 수 있습니다. 비밀글은 운영자와, 비밀번호를 아는 글쓴이만 볼 수 있습니다. 이메일, 전화번호 같은 개인정보는 적지 말아 주세요.</li>
+        <li><strong>쓰는 목적</strong>: 글은 앱을 고치고 답장하는 데에만 쓰며, 광고나 다른 목적에 쓰지 않고 팔지 않습니다.</li>
+        <li><strong>보관과 삭제</strong>: 글은 글쓴이나 운영자가 지울 때까지 둡니다. 글쓴이는 쓸 때 정한 비밀번호로 언제든 지울 수 있고, 비밀번호를 잊었으면 아래 문의처로 연락해 주세요. 운영자는 광고·욕설·개인정보가 담긴 글을 숨기거나 지울 수 있습니다.</li>
+        <li><strong>Cloudflare</strong>: 이 사이트와 게시판은 Cloudflare Pages에서 돌아가며, Cloudflare는 서비스를 제공하고 공격을 막기 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다. 자세한 내용은 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보처리방침</a>을 참고하세요.</li>
+      </ul>
+    </section>
+
     <section id="rights">
-      <h2>15. 이용자의 권리와 삭제</h2>
+      <h2>16. 이용자의 권리와 삭제</h2>
       <ul>
         <li>모든 정보가 이용자의 기기나 계정에 있으므로, 이용자는 언제든 직접 열람·수정·삭제할 수 있습니다. Cadence 계정 저장소의 기록은 앱의 설정 → 계정 → 계정 삭제로 지웁니다.</li>
         <li><strong>앱을 지우면</strong> 앱 저장 공간의 데이터가 함께 지워집니다. Wisp의 <code>/sdcard/Wisp</code> 폴더, Lumina Archive의 휴지통·비밀 서고 폴더, 이용자가 내보낸 백업 파일·악보 파일·세이브 파일, Stariel Ferry로 받은 파일, Lampad로 읽은 원본 책 파일, Prismel로 저장한 사진, Trova Browser로 내려받은 파일, 드라이브에 올라간 파일은 이용자가 직접 지워야 합니다.</li>
         <li>안드로이드 설정의 앱 정보 화면에서 권한을 언제든 끄거나, 앱 데이터를 지울 수 있습니다.</li>
-        <li>Cadence 계정 저장소와 Mimir에서 보낸 AI 대답 신고 말고는 우리가 받아 두는 이용자 정보가 없으므로, 우리 쪽에서 따로 지울 정보는 없습니다. 앱을 지운 뒤 Cadence 계정 기록을 지우고 싶거나, 보낸 신고를 지우고 싶거나, 궁금한 점이 있으면 아래 문의처로 연락해 주세요.</li>
+        <li>Cadence 계정 저장소, Mimir에서 보낸 AI 대답 신고, 요정 우체통에 쓴 글 말고는 우리가 받아 두는 이용자 정보가 없으므로, 우리 쪽에서 따로 지울 정보는 없습니다. 앱을 지운 뒤 Cadence 계정 기록을 지우고 싶거나, 보낸 신고를 지우고 싶거나, 궁금한 점이 있으면 아래 문의처로 연락해 주세요.</li>
       </ul>
     </section>
 
     <section id="children">
-      <h2>16. 아동의 개인정보</h2>
+      <h2>17. 아동의 개인정보</h2>
       <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 정보를 일부러 수집하지 않습니다.</p>
     </section>
 
     <section id="changes">
-      <h2>17. 방침의 변경</h2>
+      <h2>18. 방침의 변경</h2>
       <p>앱의 기능이나 외부 서비스가 바뀌면 이 방침을 고치고, 이 페이지 위쪽의 시행일을 바꿉니다.
         중요한 변경은 앱 안 공지나 배포 페이지에도 알립니다.</p>
     </section>
 
     <section id="contact">
-      <h2>18. 문의</h2>
+      <h2>19. 문의</h2>
       <p>개인정보와 관련한 문의는 아래로 보내 주세요.</p>
       <ul>
         <li>이메일: <a href="mailto:highkrs@gmail.com">highkrs@gmail.com</a></li>
@@ -543,9 +563,11 @@
     <span class="sep">·</span>
     <a href="install.html">설치 안내</a>
     <span class="sep">·</span>
+    <a href="board.html">요정 우체통</a>
+    <span class="sep">·</span>
     <a href="privacy.html">개인정보처리방침</a>
   </footer>
-  <script src="apps.js"></script>
-  <script src="version.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/version.js"></script>
 </body>
 </html>
