@@ -22,29 +22,31 @@ export async function onRequest(ctx) {
   const cors = corsHeaders(request);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   try {
-    if (!env.DB) throw new HttpError(503, "게시판이 아직 준비되지 않았어요.");
+    if (!env.DB) throw new HttpError(503, ["게시판이 아직 준비되지 않았어요.", "The mailbox is not ready yet."]);
     const res = await route(request, env, ctx.params.path || []);
     for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
     return res;
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
     if (status === 500) console.error(e);
-    return json({ error: e instanceof HttpError ? e.message : "잠시 문제가 생겼어요. 나중에 다시 해 주세요." }, status, cors);
+    const en = request.headers.get("x-lang") === "en";
+    const text = e instanceof HttpError ? e.text : ["잠시 문제가 생겼어요. 나중에 다시 해 주세요.", "Something went wrong. Please try again later."];
+    return json({ error: text[en ? 1 : 0] }, status, cors);
   }
 }
 
 async function route(request, env, path) {
   const m = request.method;
-  if (path[0] !== "posts") throw new HttpError(404, "없는 주소예요.");
+  if (path[0] !== "posts") throw new HttpError(404, ["없는 주소예요.", "No such address."]);
   if (path.length === 1 && m === "GET") return list(request, env);
   if (path.length === 1 && m === "POST") return create(request, env);
   const id = Number(path[1]);
-  if (!Number.isInteger(id) || id < 1) throw new HttpError(404, "없는 글이에요.");
+  if (!Number.isInteger(id) || id < 1) throw new HttpError(404, ["없는 글이에요.", "No such post."]);
   if (path.length === 2 && m === "DELETE") return remove(request, env, id);
   if (path.length === 3 && m === "POST" && path[2] === "open") return open(request, env, id);
   if (path.length === 3 && m === "POST" && path[2] === "reply") return reply(request, env, id);
   if (path.length === 3 && m === "POST" && path[2] === "hide") return hide(request, env, id);
-  throw new HttpError(404, "없는 주소예요.");
+  throw new HttpError(404, ["없는 주소예요.", "No such address."]);
 }
 
 // ---------- 글 목록 ----------
@@ -89,13 +91,13 @@ async function create(request, env) {
   if (d.website) return json({ ok: true }, 201); // 사람에게는 안 보이는 칸을 채웠으면 봇: 저장하지 않고 성공처럼 답한다
   const app = str(d.app, 20); checkApp(app);
   const kind = KINDS.includes(d.kind) ? d.kind : "idea";
-  const nick = str(d.nick, LIMIT.nick) || "익명 요정";
+  const nick = str(d.nick, LIMIT.nick) || (request.headers.get("x-lang") === "en" ? "Anonymous fairy" : "익명 요정");
   const title = str(d.title, LIMIT.title);
   const text = str(d.body, LIMIT.body, true);
   const pw = typeof d.password === "string" ? d.password : "";
-  if (!title) throw new HttpError(400, "제목을 적어 주세요.");
-  if (!text) throw new HttpError(400, "내용을 적어 주세요.");
-  if (pw.length < LIMIT.pwMin || pw.length > LIMIT.pwMax) throw new HttpError(400, `비밀번호는 ${LIMIT.pwMin}~${LIMIT.pwMax}자로 정해 주세요.`);
+  if (!title) throw new HttpError(400, ["제목을 적어 주세요.", "Please write a title."]);
+  if (!text) throw new HttpError(400, ["내용을 적어 주세요.", "Please write a message."]);
+  if (pw.length < LIMIT.pwMin || pw.length > LIMIT.pwMax) throw new HttpError(400, [`비밀번호는 ${LIMIT.pwMin}~${LIMIT.pwMax}자로 정해 주세요.`, `Please choose a password of ${LIMIT.pwMin}–${LIMIT.pwMax} characters.`]);
 
   const now = nowSec();
   const ip = await ipHash(request, env);
@@ -105,8 +107,8 @@ async function create(request, env) {
     const r = await env.DB.prepare(
       "SELECT MAX(created_at) AS last, SUM(CASE WHEN created_at > ? THEN 1 ELSE 0 END) AS day FROM posts WHERE ip_hash = ?")
       .bind(now - 86400, ip).first();
-    if (r && r.last && now - r.last < RATE.gapSec) throw new HttpError(429, "조금 천천히요! 1분쯤 뒤에 다시 써 주세요.");
-    if (r && r.day >= RATE.perDay) throw new HttpError(429, "오늘은 글을 충분히 써 주셨어요. 내일 다시 와 주세요.");
+    if (r && r.last && now - r.last < RATE.gapSec) throw new HttpError(429, ["조금 천천히요! 1분쯤 뒤에 다시 써 주세요.", "Not so fast! Please try again in about a minute."]);
+    if (r && r.day >= RATE.perDay) throw new HttpError(429, ["오늘은 글을 충분히 써 주셨어요. 내일 다시 와 주세요.", "You have written plenty today. Please come back tomorrow."]);
   }
   const { hash, salt } = await hashPassword(pw);
   const res = await env.DB.prepare(
@@ -151,7 +153,8 @@ async function hide(request, env, id) {
 }
 
 // ---------- 도움 함수 ----------
-class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
+// 알림 글은 [한국어, 영어] 짝으로 두고, 요청 머리글 x-lang: en 이면 영어를 돌려준다 (영어판 우체통)
+class HttpError extends Error { constructor(status, message) { super(message[0]); this.status = status; this.text = message; } }
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8",
@@ -163,13 +166,13 @@ function corsHeaders(request) {
   if (!ORIGINS.some((re) => re.test(origin))) return {};
   return { "access-control-allow-origin": origin, "vary": "origin",
     "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
-    "access-control-allow-headers": "content-type, authorization", "access-control-max-age": "86400" };
+    "access-control-allow-headers": "content-type, authorization, x-lang", "access-control-max-age": "86400" };
 }
 
 async function body(request) {
-  if (Number(request.headers.get("content-length") || 0) > 16384) throw new HttpError(413, "글이 너무 길어요.");
+  if (Number(request.headers.get("content-length") || 0) > 16384) throw new HttpError(413, ["글이 너무 길어요.", "That message is too long."]);
   try { const d = await request.json(); return d && typeof d === "object" ? d : {}; }
-  catch { throw new HttpError(400, "보낸 내용을 읽지 못했어요."); }
+  catch { throw new HttpError(400, ["보낸 내용을 읽지 못했어요.", "We could not read what you sent."]); }
 }
 
 // 앞뒤 공백을 자르고 길이를 확인한다. multiline 이 아니면 줄바꿈을 공백으로 바꾼다
@@ -178,17 +181,17 @@ function str(v, max, multiline = false) {
   let s = v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
   if (!multiline) s = s.replace(/\n/g, " ");
   s = s.trim();
-  if ([...s].length > max) throw new HttpError(400, `${max}자까지 쓸 수 있어요.`);
+  if ([...s].length > max) throw new HttpError(400, [`${max}자까지 쓸 수 있어요.`, `You can write up to ${max} characters.`]);
   return s;
 }
 
 function checkApp(app) {
-  if (!/^[a-z][a-z0-9-]{1,19}$/.test(app || "")) throw new HttpError(400, "어느 요정 이야기인지 골라 주세요.");
+  if (!/^[a-z][a-z0-9-]{1,19}$/.test(app || "")) throw new HttpError(400, ["어느 요정 이야기인지 골라 주세요.", "Please choose which fairy this is about."]);
 }
 
 async function getPost(env, id) {
   const p = await env.DB.prepare("SELECT * FROM posts WHERE id = ?").bind(id).first();
-  if (!p) throw new HttpError(404, "없거나 지워진 글이에요.");
+  if (!p) throw new HttpError(404, ["없거나 지워진 글이에요.", "This post does not exist or was deleted."]);
   return p;
 }
 
@@ -197,7 +200,7 @@ async function authorize(request, env, p) {
   if (isAdmin(request, env)) return;
   const d = await body(request);
   const pw = typeof d.password === "string" ? d.password : "";
-  if (!pw || !(await checkPassword(pw, p.pw_hash, p.pw_salt))) throw new HttpError(403, "비밀번호가 맞지 않아요.");
+  if (!pw || !(await checkPassword(pw, p.pw_hash, p.pw_salt))) throw new HttpError(403, ["비밀번호가 맞지 않아요.", "Wrong password."]);
 }
 
 function isAdmin(request, env) {
@@ -207,7 +210,7 @@ function isAdmin(request, env) {
 }
 
 function requireAdmin(request, env) {
-  if (!isAdmin(request, env)) throw new HttpError(403, "관리자만 할 수 있어요.");
+  if (!isAdmin(request, env)) throw new HttpError(403, ["관리자만 할 수 있어요.", "Only the admin can do that."]);
 }
 
 function safeEqual(a, b) {

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prismel — Yddrasil</title>
+  <meta name="description" content="Prismel: a photo editor where Prismel the prism fairy gives everyday photos a soft glow and film tones.">
+  <meta property="og:title" content="Prismel — the prism fairy">
+  <meta property="og:description" content="A clear glow for ordinary moments. Filters, crops, frames, date stamps and pretty cover-ups, all on your phone.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/prismel.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/prismel.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/prismel.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/prismel.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/prismel.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/prismel.html">
+</head>
+<body class="app-page" style="--accent:#9D8CFF">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../prismel.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/prismel.svg" alt="Prismel icon: Prismel, a tiny fairy with four rainbow butterfly wings, floating among little prisms with a star wand" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Prism fairy · Photo editing</p>
+        <h1>Prismel <em class="badge" data-release="Morph-house/Prismel-releases" data-prefix="v">v0.1.1</em></h1>
+        <p class="lead">A photo editor where Prismel, a fairy of light and color who carries a clear prism crystal, gives your everyday photos a soft glow and film tones.
+          Filters, cropping, frames, date stamps and pretty cover-ups all happen on your phone, and your photos never leave it.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Prismel-releases/releases/download/v0.1.1/Prismel-v0.1.1.apk" data-apk="Morph-house/Prismel-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/Prismel-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/prismel.jpg" alt="Prismel character illustration: a fairy with a lavender bob, rainbow wings and a pastel petal dress, carrying a camera and a star wand. Personality: overflowing with feelings and baseless confidence, knows no restraint, sunny and never sorry, weak for anything cute." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=prismel">See comics featuring Prismel →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The screenshots show the Korean UI. The app can also be switched to English.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/prismel-home.jpg" alt="Home screen gathering edited photos" width="540" height="1088" loading="lazy"><figcaption><b>Pick a photo</b>Choose from your album and start</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/prismel-filter.jpg" alt="Photo with the Silver Wing filter at 100%" width="540" height="1088" loading="lazy"><figcaption><b>Glow filters</b>Eight glows, strength 0–100%</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/prismel-crop.jpg" alt="Crop and straighten" width="540" height="1088" loading="lazy"><figcaption><b>Crop</b>Ratio, level, rotate and flip</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/prismel-frame.jpg" alt="Photo with an instant-photo frame" width="540" height="1088" loading="lazy"><figcaption><b>Border frames</b>Instant photo, film strip, border and date stamp</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/prismel-cover.jpg" alt="Photo covered with the petal brush" width="540" height="1088" loading="lazy"><figcaption><b>Pretty cover-ups</b>Rub over with a petal brush</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/prismel-theme.jpg" alt="Pearl light theme" width="540" height="1088" loading="lazy"><figcaption><b>App themes</b>Pearl Light, one of five themes</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Glow filters and color</h2>
+      <p class="section-lead">One tap changes the mood, and sliders fine-tune the details.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Eight glows</h3><p>Sunlight Film, Dawn Crystal, Sunset Prism, Starry Voyage, Teacup Warmth, Faded Letter, Forest Breath and Silver Wing, with strength from 0 to 100%.</p></div>
+        <div class="feature"><h3>Fine-tuning</h3><p>Adjust exposure, contrast, highlights, shadows, color temperature and sharpness with sliders.</p></div>
+        <div class="feature"><h3>Compare with the original</h3><p>Press and hold the photo to see the original. Let go to return to your edit.</p></div>
+        <div class="feature"><h3>Undo freely</h3><p>Go back and forth as many times as you like with undo and redo. The original photo stays untouched.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Crop, frame and stamp</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Crop and rotate</h3><p>Crop to Original, Free, 1:1, 4:5, 3:4 or 9:16, straighten (±15°), rotate 90° and flip.</p></div>
+        <div class="feature"><h3>Border frames</h3><p>Wrap your photo in an instant-photo frame with a thick bottom, a perforated film strip or an even border.</p></div>
+        <div class="feature"><h3>Date stamp</h3><p>Print an orange date in the lower right of the photo, taken from the photo's own details.</p></div>
+        <div class="feature"><h3>Five app themes</h3><p>Choose Ink Charcoal, Deep Sea Teal, Pearl Light, Dawn Rose or Fairy Night Sky.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Pretty cover-ups</h2>
+      <p class="section-lead">Hide passers-by's faces or license plates beautifully instead of with clunky boxes.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Four brushes</h3><p>Watercolor bleed, retro dots, petals and sparkles. Pick one of three brush sizes and rub with your finger.</p></div>
+        <div class="feature"><h3>Truly hidden</h3><p>Covered areas are redrawn from a tiny scaled-down copy, so no trace of the original face or text remains.</p></div>
+        <div class="feature"><h3>Saved at full quality</h3><p>Redrawn at the original resolution the same way as the preview, saved to <code>Pictures/Prismel</code> and ready to share.</p></div>
+        <div class="feature"><h3>Location left out</h3><p>Saved photos keep only the date taken and the camera model; location data like GPS is not kept.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>The current version is <span data-release="Morph-house/Prismel-releases" data-prefix="v">v0.1.1</span>. One-tap auto-enhance and automatic cover-ups are being prepared for the next stage.</dd>
+        <dt>Devices</dt><dd>Android 13 (API 33) or later</dd>
+        <dt>Photo access</dt><dd>Asks for photo access so you can pick recent photos quickly. Without it you can still pick one at a time with the system photo picker, and on Android 14 or later you can allow only some photos.</dd>
+        <dt>Ads</dt><dd>There's one ad on the photo-picking screen. None on the editing or saving screens. The GitHub build has no ad removal.</dd>
+        <dt>Language</dt><dd>Korean, English</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=prismel&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Photos and edits stay on your device and are never sent to the developer or to advertisers. The internet is used only for ads. <a href="privacy.html#prismel">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

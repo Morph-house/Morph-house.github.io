@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irisa Bridge — Yddrasil</title>
+  <meta name="description" content="Irisa Bridge: a sync app that connects a phone folder with a Google Drive folder">
+  <meta property="og:title" content="Irisa Bridge — the fairy who joins two shores">
+  <meta property="og:description" content="A sync app that connects your phone folders with Google Drive folders">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/irisa.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/irisa.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/irisa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/irisa.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/irisa.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/irisa.html">
+</head>
+<body class="app-page" style="--accent:#B9A7FF">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../irisa.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/irisa.svg" alt="Irisa Bridge icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Bridge fairy · Google Drive sync</p>
+        <h1>Irisa Bridge <em class="badge" data-release="Morph-house/IrisaBridge-releases" data-prefix="v">v1.0.0</em></h1>
+        <p class="lead">A sync app that connects folders on your phone with folders in Google Drive.
+          The fairy Irisa builds a bridge between the two shores and carries your photos, documents and videos across.
+          When the work is done, she settles on the bridge to rest.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/IrisaBridge-releases/releases/download/v1.0.0/IrisaBridge-v1.0.0.apk" data-apk="Morph-house/IrisaBridge-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/IrisaBridge-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/irisa.jpg" alt="Irisa character illustration: a fairy with purple twin tails and a small golden crown, holding a laptop and building a glowing bridge. Personality: confident and eager, precise but inflexible, quick to pass the blame." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=irisa">See comics featuring Irisa →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/irisa-bridges.jpg" alt="Bridge list grouped by category" width="540" height="1088" loading="lazy"><figcaption><b>Bridges</b>Grouped by category at a glance</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-filter.jpg" alt="Bridge list with sort and filter open" width="540" height="1088" loading="lazy"><figcaption><b>Sort and filter</b>Show only bridges with problems</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-add.jpg" alt="Add bridge screen" width="540" height="1088" loading="lazy"><figcaption><b>Build a bridge</b>Pick a phone folder and a Drive folder</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-edit.jpg" alt="Sync interval, direction and conflict settings" width="540" height="1088" loading="lazy"><figcaption><b>Bridge settings</b>Set interval, direction and conflict handling</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-history.jpg" alt="Sync history by date" width="540" height="1088" loading="lazy"><figcaption><b>History</b>See transferred files by date</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-undo.jpg" alt="Undo list" width="540" height="1088" loading="lazy"><figcaption><b>Undo</b>Roll back recent syncs</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Two shores, one bridge</h2>
+      <div class="bridge-diagram" aria-label="A bridge connecting a phone folder and a Drive folder">
+        <div class="shore"><span class="shore-icon" aria-hidden="true">📱</span><b>Phone folder</b><small>/DCIM/Camera</small></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <path d="M10,70 Q120,0 230,70" fill="none" stroke="#6B4A2F" stroke-width="12" stroke-linecap="round"/>
+          <path d="M10,70 Q120,0 230,70" fill="none" stroke="#B98A55" stroke-width="7" stroke-linecap="round"/>
+          <path d="M0,84 Q30,78 60,84 T120,84 T180,84 T240,84" fill="none" stroke="#7FF5D6" stroke-opacity=".5" stroke-width="2"/>
+          <circle class="mote m1" r="3" fill="#7FF5D6"/>
+          <circle class="mote m2" r="3" fill="#B9A7FF"/>
+        </svg>
+        <div class="shore"><span class="shore-icon" aria-hidden="true">☁️</span><b>Google Drive</b><small>/Photo backup</small></div>
+      </div>
+      <p class="section-lead">A pair of one phone folder and one Drive folder is called a <strong>bridge</strong>. You choose the direction for each bridge.</p>
+      <div class="direction-list">
+        <div><b>⇄ Two-way</b><span>Changes on either side are matched</span></div>
+        <div><b>→ Phone → Drive</b><span>Back up your phone's photos to Drive</span></div>
+        <div><b>← Drive → Phone</b><span>Bring files from Drive to your phone</span></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Safe to leave in her hands</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Conflict copies kept</h3><p>If the same file was changed on both sides, the newest one wins and the other is kept as a conflict copy. You can also choose to decide every time.</p></div>
+        <div class="feature"><h3>Undo the last 3 syncs</h3><p>Content is backed up before it's overwritten, so you can roll back the three most recent syncs.</p></div>
+        <div class="feature"><h3>Safe transfers</h3><p>Interrupted uploads resume where they left off, and downloads replace a file only after the size and MD5 check out.</p></div>
+        <div class="feature"><h3>Trash first</h3><p>Deleted files go to the trash instead of vanishing. On the phone side they're cleaned up automatically after 30 days.</p></div>
+        <div class="feature"><h3>Background sync</h3><p>Choose manual, every 15 minutes, 30 minutes or 1 hour for each bridge. Irisa works even when the app is closed.</p></div>
+        <div class="feature"><h3>Easy to organize</h3><p>Group bridges into categories and keep lots of them tidy with sort, filter and edit mode.</p></div>
+      </div>
+      <p class="note">Supported files: photos (JPG, PNG, HEIC, WebP), documents (PDF, DOCX, XLSX, PPTX, TXT, HWP), videos (MP4, MOV, MKV and more). Google Docs, Sheets and Slides formats are skipped.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>Five skins</h2>
+      <p class="section-lead">Each skin has its own dark and light mode.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/irisa-theme-d1.jpg" alt="Moonlit Lake skin, dark mode" width="360" height="725" loading="lazy"><figcaption><b>Moonlit Lake</b>Default</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-d2.jpg" alt="Dawn Forest skin, dark mode" width="360" height="725" loading="lazy"><figcaption><b>Dawn Forest</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-d3.jpg" alt="Sunset River skin, dark mode" width="360" height="725" loading="lazy"><figcaption><b>Sunset River</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-d4.jpg" alt="Milky Way skin, dark mode" width="360" height="725" loading="lazy"><figcaption><b>Milky Way</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-d5.jpg" alt="Modern skin, dark mode" width="360" height="725" loading="lazy"><figcaption><b>Modern</b></figcaption></figure>
+      </div>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/irisa-theme-l1.jpg" alt="Moonlit Lake skin, light mode" width="360" height="725" loading="lazy"><figcaption><b>Moonlit Lake</b>Default</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-l2.jpg" alt="Dawn Forest skin, light mode" width="360" height="725" loading="lazy"><figcaption><b>Dawn Forest</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-l3.jpg" alt="Sunset River skin, light mode" width="360" height="725" loading="lazy"><figcaption><b>Sunset River</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-l4.jpg" alt="Milky Way skin, light mode" width="360" height="725" loading="lazy"><figcaption><b>Milky Way</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/irisa-theme-l5.jpg" alt="Modern skin, light mode" width="360" height="725" loading="lazy"><figcaption><b>Modern</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Free and Pro</h2>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><ul><li>1 bridge</li><li>All sync features</li><li>Shows ads</li></ul></div>
+        <div class="plan pro"><h3>Pro</h3><ul><li>Unlimited bridges</li><li>All sync features</li><li>No ads</li></ul></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Requires</dt><dd>A Google account (with consent to Drive access)</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=irisa&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Files travel directly between your phone and your Drive. They never pass through Yddrasil's servers. <a href="privacy.html#irisa">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

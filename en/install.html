@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Install an APK — Yddrasil</title>
+  <meta name="description" content="How to download, install and update Yddrasil apps as APKs from GitHub, and what to check when it doesn't work">
+  <meta property="og:title" content="How to Install an APK — Yddrasil">
+  <meta property="og:description" content="How to install and update fairy apps downloaded from GitHub">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/install.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/install.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/install.html">
+</head>
+<body class="doc-page" style="--accent:var(--wisp)">
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#trouble">Troubleshooting</a>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../install.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="eyebrow">How to install</p>
+    <h1>How to Install an APK</h1>
+    <p class="doc-meta">Bringing a fairy home from GitHub, without the Play Store</p>
+
+    <p>Tapping "Download APK" on a fairy's page downloads the installer file (APK) we put on GitHub.
+      Because the app comes from outside the Play Store, Android asks you to confirm a few times, but once you allow it the first time, later installs go straight through.</p>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#install">1. Installing</a>
+      <a href="#update">2. Updating</a>
+      <a href="#play">3. Play Store and GitHub versions</a>
+      <a href="#trouble">4. If something goes wrong</a>
+      <a href="#safe">5. Downloading safely</a>
+    </nav>
+
+    <section id="install">
+      <h2>1. Installing</h2>
+      <ol class="steps">
+        <li><strong>Download the APK</strong>Tap "Download APK" on the fairy's page. If your browser warns that the "file might be harmful", tap "Download". This is a general notice shown for every APK file.</li>
+        <li><strong>Open the downloaded file</strong>Tap the downloaded file (<code>….apk</code>) in the download notification or in My Files › Downloads.</li>
+        <li><strong>Allow from this source</strong>If you see "For your security, your phone is not allowed to install unknown apps from this source", tap "Settings", turn on "Allow from this source" and go back. You only need to do this once for each browser or file app.</li>
+        <li><strong>Install</strong>Tap "Install". If Play Protect warns about an unknown app, tap "More details › Install anyway". The wording differs a little between devices.</li>
+      </ol>
+      <p class="note">Once installed, you can turn "Allow from this source" from step 3 back off. Just turn it on again when you update.</p>
+    </section>
+
+    <section id="update">
+      <h2>2. Updating</h2>
+      <ul>
+        <li>The version shown on each fairy page and its "Download APK" button always point to the latest version on GitHub.</li>
+        <li>Download the new APK and install it right over the app you have. Your in-app data and settings stay as they are.</li>
+        <li>Please don't uninstall the app first to update it. Uninstalling also deletes the data kept on your device.</li>
+        <li>You can see what changed in the "Release notes" on each fairy page.</li>
+      </ul>
+    </section>
+
+    <section id="play">
+      <h2>3. Play Store and GitHub versions</h2>
+      <ul>
+        <li>Some fairies are also released on the Play Store. Features that need Play billing, like ad removal, are only available in the Play Store version.
+          It differs from fairy to fairy, so please check "Good to know" on each page.</li>
+        <li>The two versions are signed differently, so one can't be installed over the other. To switch, move your data with the app's backup or export, uninstall the app, then install the other version.</li>
+      </ul>
+    </section>
+
+    <section id="trouble">
+      <h2>4. If something goes wrong</h2>
+      <h3>"App not installed"</h3>
+      <p>This appears when another version of the same app (such as the Play Store version) is already installed and the signatures don't match, or when storage is low.
+        Please see <a href="#play">3. Play Store and GitHub versions</a>.</p>
+      <h3>"There was a problem parsing the package"</h3>
+      <p>This appears when the file didn't finish downloading, or when your Android version is lower than the app requires.
+        Try downloading the file again, and check the supported devices under "Good to know" on the fairy's page.</p>
+      <h3>"Auto Blocker" blocks it on a Samsung Galaxy</h3>
+      <p>While Auto Blocker is on, apps from outside the Play Store can't be installed.
+        Turn off Auto Blocker for a moment in Settings › Security and privacy › Auto Blocker, install, then turn it back on.</p>
+      <h3>Still stuck?</h3>
+      <p>Tell us your device name, Android version and the message you saw in the <a href="board.html?write">Fairy Mailbox</a> or on <a href="https://github.com/Morph-house" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
+
+    <section id="safe">
+      <h2>5. Downloading safely</h2>
+      <ul>
+        <li>Please download APKs only from the buttons on this site or from the <code>Morph-house</code> repositories on GitHub. Files posted elsewhere may not be made by us.</li>
+        <li>Which permissions each app uses and what information it handles is written in our <a href="privacy.html">Privacy Policy</a>.</li>
+      </ul>
+    </section>
+
+    <p class="doc-back"><a class="btn ghost" href="./">← Back to Yddrasil</a></p>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+</body>
+</html>

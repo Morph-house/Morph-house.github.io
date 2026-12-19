@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Yddrasil</title>
+  <meta name="description" content="Privacy Policy for the Yddrasil apps (Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade, Cadence)">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/privacy.html">
+</head>
+<body class="doc-page">
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="#common">General</a>
+      <span class="fairy-menu" data-fairy-menu="anchor"><a href="#wisp">By app</a></span>
+      <a href="#contact">Contact</a>
+      <a class="lang-switch" href="../privacy.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Privacy Policy</h1>
+    <p class="doc-meta">Effective December 19, 2026</p>
+
+    <p>Yddrasil ("we") makes Android apps ("the apps") including Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade and Cadence.
+      This policy explains what information each app handles, where it is kept and who it is shared with.
+      Because each app handles different information, the app-specific details are listed separately after the general principles.</p>
+    <p class="note">This is an English translation of the <a href="../privacy.html" hreflang="ko" lang="ko">Korean privacy policy</a>. If the two differ, the Korean version prevails.</p>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#common">1. General principles</a>
+      <a href="#wisp">2. Wisp</a>
+      <a href="#flit">3. Flit</a>
+      <a href="#irisa">4. Irisa Bridge</a>
+      <a href="#mimir">5. Mimir</a>
+      <a href="#lumina">6. Lumina Archive</a>
+      <a href="#lyriel">7. Lyriel Waltz</a>
+      <a href="#dew">8. Dew Cradle</a>
+      <a href="#stariel">9. Stariel Ferry</a>
+      <a href="#lampad">10. Lampad</a>
+      <a href="#prismel">11. Prismel</a>
+      <a href="#trova">12. Trova Browser</a>
+      <a href="#pixie">13. Pixie Arcade</a>
+      <a href="#cadence">14. Cadence</a>
+      <a href="#board">15. Fairy Mailbox (message board)</a>
+      <a href="#rights">16. Your rights and deletion</a>
+      <a href="#children">17. Children's privacy</a>
+      <a href="#changes">18. Changes to this policy</a>
+      <a href="#contact">19. Contact</a>
+    </nav>
+
+    <section id="common">
+      <h2>1. General principles</h2>
+      <ul>
+        <li><strong>We don't run our own servers.</strong> Information the apps handle is stored only on your device or in an account you connect yourself (for example, Google Drive). There are three exceptions: if you sign in with Google in Cadence, your flower collection records are kept in an account store on Google Firebase (section 14); if you report an AI reply in Mimir, the report is sent to the developer's Google Form (section 5); and posts written in this site's Fairy Mailbox are stored on Cloudflare (section 15). We do not view your information or use it for anything outside the apps' features.</li>
+        <li><strong>We don't sell information.</strong> We do not sell your information or use it for purposes unrelated to the apps' features.</li>
+        <li><strong>We ask only for the permissions we need.</strong> A permission is requested the first time you use the feature that needs it, and if you decline, you can still use everything other than that feature.</li>
+        <li><strong>External services</strong>: we use only those listed in each app's section below (Google Sign-In and Drive, Google Firebase, Google Forms, Cloudflare, Google Maps, Google ads, Google Play billing, Google location services, Google ML Kit, Health Connect), and each service follows its own company's privacy policy.</li>
+        <li><strong>Device backup</strong>: if Android's built-in backup is on, app data may be included in your Google account backup. You can turn this off in your device settings.</li>
+      </ul>
+    </section>
+
+    <section id="wisp" class="app-policy" style="--accent:#4FD1C5">
+      <h2><img src="../assets/wisp.svg" alt="" width="36" height="36"> 2. Wisp</h2>
+      <p>An app for creating and running scripts that automatically reply to messenger notifications.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Messenger notification content (room name, sender name, message, profile picture)</td><td>Passed to scripts you turn on, to compose replies</td><td>Processed in device memory. Not kept unless a script saves it</td></tr>
+          <tr><td>Scripts, settings, and logs or files written by scripts</td><td>Running bots</td><td>The <code>/sdcard/Wisp</code> folder on your device</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Notification access</strong>: needed to read notifications and reply through their reply action. You must allow it yourself in Android settings, and you can turn it off at any time.</li>
+        <li><strong>Internet</strong>: the app itself never sends notification content anywhere. However, <strong>scripts you write</strong> can make requests to outside addresses with features like <code>Http</code>, or call external APIs (such as a translation API) with credentials you provide. What is sent and where is decided by the user who writes the script, and that user is responsible for that processing.</li>
+        <li><strong>Boot completed</strong>: used to prepare the scripts you had turned on when your device restarts.</li>
+        <li>If you run a bot in a group chat, we recommend letting the other participants know that their messages are passed to the bot.</li>
+      </ul>
+    </section>
+
+    <section id="flit" class="app-policy" style="--accent:#7FA8FF">
+      <h2><img src="../assets/flit.svg" alt="" width="36" height="36"> 3. Flit</h2>
+      <p>An app for writing down to-dos and plans and getting reminders. This section is updated whenever features change.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>To-dos, events, memos, repeat rules</td><td>Lists, widgets and reminders</td><td>The app database on your device</td></tr>
+          <tr><td>Events in your device calendar</td><td>Read and written when you turn on calendar sync</td><td>Your device calendar (the app does not copy or send them elsewhere)</td></tr>
+          <tr><td>Locations set for place reminders (latitude, longitude, radius) and your current location</td><td>Reminders when you arrive at or leave a place</td><td>Place coordinates are stored on your device. Your current location is not stored</td></tr>
+          <tr><td>Backup files</td><td>When you export or import</td><td>A location you choose</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Location (including background)</strong>: requested only if you turn on place reminders. To be notified of arrivals while you aren't using the app, "Allow all the time" is needed, and you must choose it yourself in settings. Place detection uses Google Play location services (geofencing), and location processing in this step follows the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+        <li><strong>Calendar</strong>: used only to exchange events with your device calendar.</li>
+        <li><strong>Notifications, boot completed, foreground service</strong>: used to send reminders on time, reschedule them after a reboot, and keep the local API running.</li>
+        <li><strong>Local API</strong>: when you turn it on, it opens only at an on-device address (<code>127.0.0.1</code>) so other apps on the same device can add to-dos. It cannot be reached from the internet.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free build shows Google AdMob ads. To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can choose whether to allow personalized ads. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad-removal purchases are processed by Google Play billing. We only check whether a purchase was made and never receive payment details such as card numbers.</li>
+      </ul>
+    </section>
+
+    <section id="irisa" class="app-policy" style="--accent:#B9A7FF">
+      <h2><img src="../assets/irisa.svg" alt="" width="36" height="36"> 4. Irisa Bridge</h2>
+      <p>An app that syncs folders on your phone with folders in Google Drive.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Google account email, access token</td><td>Showing sign-in status, calling the Drive API</td><td>On your device (tokens are managed by Google services)</td></tr>
+          <tr><td>Files in the phone and Drive folders you choose (photos, documents, videos)</td><td>Uploading and downloading between the two folders</td><td>Your phone and your Google Drive. <strong>Never passes through our servers</strong></td></tr>
+          <tr><td>File names, sizes, modification times, Drive file IDs, MD5 values, sync history</td><td>Detecting changed files, handling conflicts, the history screen</td><td>The app database on your device</td></tr>
+          <tr><td>Backups made before overwriting, deleted files</td><td>Undo (last 3 syncs), trash</td><td>App storage, the <code>.irisa-trash</code> folder in your phone folder (deleted automatically after 30 days), Drive trash</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Google user data</h3>
+      <ul>
+        <li>The app requests Google Drive access (<code>https://www.googleapis.com/auth/drive</code>). This scope is needed to pick existing folders that you created yourself or uploaded from other devices, and to sync the files inside them.</li>
+        <li>The app uses this access <strong>only to list the folders you connect and to upload, download and move files to the trash</strong> in them. It does not open files in folders you haven't connected.</li>
+        <li>Data received from Drive is used only to provide the sync feature. It is not used for advertising, transferred to others or sold, and no person reads it.</li>
+        <li>Irisa Bridge's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows Google AdMob ads. To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can choose whether to allow personalized ads. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Pro (ad removal) purchases are processed by Google Play billing. We only check whether a purchase was made and never receive payment details such as card numbers.</li>
+      </ul>
+
+      <h3>Disconnecting</h3>
+      <ul>
+        <li>You can sign out in the app's settings. To fully revoke the app's Drive access, remove Irisa Bridge under <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">third-party connections in your Google Account</a>.</li>
+        <li>Deleting a bridge (folder pair) also deletes that bridge's sync history and undo backups. The actual files on your phone and in Drive remain.</li>
+      </ul>
+    </section>
+
+    <section id="mimir" class="app-policy" style="--accent:#F5B88A">
+      <h2><img src="../assets/mimir.svg" alt="" width="36" height="36"> 5. Mimir</h2>
+      <p>An app for chatting with Ripples (bots) by running a small AI model on your phone. Apart from AI replies you choose to report, conversations never leave your device.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>A Ripple's name, character, way of speaking and greeting</td><td>Ripple chats and lists</td><td>The app's settings store on your device</td></tr>
+          <tr><td>AI model files used for chat</td><td>Generating Ripple replies</td><td>App storage on your device. Downloaded from Hugging Face (huggingface.co) when you choose to download a model</td></tr>
+          <tr><td>Other apps' package names, signing certificate fingerprints, approval times</td><td>Checking whether another app may call a Ripple</td><td>The app's settings store on your device (shown under "Allowed apps" at the Spring)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Conversations</strong>: chats with Ripples are not sent to our servers; the model processes them on your device. The internet is used only to download model files, for ads, for purchase checks, and for AI reply reports that you send yourself.</li>
+        <li><strong>Reporting AI replies</strong>: if you long-press an AI reply and report it, that reply, the message you sent right before it, the reason and details you chose, the model name, the app version and the device language are sent to the developer's Google Form (Google Forms). No name, account or device identifiers are sent, and reports are used only to improve reply quality. Conversations you do not report never leave your device.</li>
+        <li><strong>Calls from other apps</strong>: when another app calls a Ripple, Mimir checks whether that app is allowed. The first time an app calls, you are asked in a notification whether to allow it, and if you don't, Mimir doesn't answer. You can change or remove allowed apps at any time under "Allowed apps" at the Spring.</li>
+        <li><strong>Permissions</strong>: internet, network state, notifications, restart after boot, foreground service and keep screen on. It does not request information such as location, contacts or photos.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free build shows Google AdMob ads. To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can choose whether to allow personalized ads. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad-removal purchases are processed by Google Play billing. We only check whether a purchase was made and never receive payment details such as card numbers.</li>
+      </ul>
+
+      <h3>Disconnecting and deletion</h3>
+      <ul>
+        <li>Clearing the allowed-app list in settings, or clearing Mimir's storage from the app info screen, deletes Ripple settings, approval records and downloaded model files together.</li>
+        <li>Uninstalling the app deletes all of its information on your device.</li>
+      </ul>
+    </section>
+
+    <section id="lumina" class="app-policy" style="--accent:#C9D6FF">
+      <h2><img src="../assets/lumina.svg" alt="" width="36" height="36"> 6. Lumina Archive</h2>
+      <p>A file manager and text viewer for browsing and opening files on your device. Files and file information never leave your device.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Files and folders in storage (file names, sizes, folder structure, contents)</td><td>Browsing; copy, move, rename, delete, compress and extract; opening in the in-app viewer</td><td>Your storage. <strong>Never sent off the device</strong></td></tr>
+          <tr><td>Favorites, trash records, recent searches, display settings</td><td>Lists, search and display</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Files moved to the trash</td><td>Restoring deleted files</td><td>The <code>.lumina_trash</code> folder in storage</td></tr>
+          <tr><td>Files placed in the secret library</td><td>Hiding them and opening them after unlocking</td><td>The <code>.lumina_vault</code> folder in storage (encrypted on the device with AES-256-GCM)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>All files access (Android 11 and later)</strong>: needed for the core features of a file manager, browsing every folder in storage and working with files. You must allow it yourself in settings. Android 8–10 uses the storage read/write permissions.</li>
+        <li><strong>Foreground service, notifications</strong>: used to continue long jobs like copying and moving after you close the app, and to show progress in a notification.</li>
+        <li><strong>Biometrics</strong>: used only to open the secret library with your fingerprint (optional). Fingerprint data is managed by Android and never received by the app.</li>
+        <li><strong>Internet</strong>: used only for ads and ad-removal payment. Files and file information are not sent.</li>
+        <li><strong>Secret library recovery code</strong>: the app doesn't store or send it, so you must keep it yourself. If you lose the recovery code, we cannot recover the files either.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows Google AdMob ads. To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can change your choice under Settings › Ads › Ad privacy options. You can also reset or delete your advertising ID in device settings.</li>
+        <li>If you buy ad removal, the ad features don't run at all.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad-removal purchases are processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
+      </ul>
+
+      <h3>What remains after uninstalling</h3>
+      <ul>
+        <li>The trash (<code>.lumina_trash</code>) and secret library (<code>.lumina_vault</code>) folders are in your storage, so they remain after you uninstall the app. Delete them yourself if you no longer need them. Files in the secret library cannot be opened without the recovery code.</li>
+      </ul>
+    </section>
+
+    <section id="lyriel" class="app-policy" style="--accent:#FFB3D1">
+      <h2><img src="../assets/lyriel.svg" alt="" width="36" height="36"> 7. Lyriel Waltz</h2>
+      <p>A practice and songwriting helper with a tuner, metronome, chord listening, chord sheets and a songwriting notebook. Sound analysis and text recognition all happen on your device, and your sounds, sheets and ideas are never sent off the device.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Microphone audio</td><td>Tuner, chord listening, pitch graph and intonation check</td><td>Analyzed on the device in real time and <strong>not stored</strong></td></tr>
+          <tr><td>Songwriting notebook recordings (humming, guitar or piano playing)</td><td>Transcribing melodies, chords and multiple notes into sheets; playback</td><td>The app's private storage on your device (only when you save it as an idea)</td></tr>
+          <tr><td>Photos of chord sheets (document scans or photos picked from the gallery)</td><td>Reading the text and splitting it into chords and lyrics</td><td>Only the text read from the photo is saved as a sheet. Text recognition runs on the device</td></tr>
+          <tr><td>Sheets, set lists, ideas, lyric notes, practice logs, settings</td><td>Lists, viewing, playback and editing sheets</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Exported MusicXML and MIDI files</td><td>Opening in other notation or music apps</td><td>A location you choose</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Microphone</strong>: used only for the tuner, chord listening and recording, and requested the first time you use them. If you decline, you can still use the metronome, chord sheets and tools.</li>
+        <li><strong>Camera and photos</strong>: the app does not request camera permission. Sheet photos are taken in the document scanner screen of Google Play services, and the app receives only the scanned image. From the gallery, it receives only the one photo you choose.</li>
+        <li><strong>Foreground service, notifications, vibration</strong>: used to keep the metronome sounding with the screen off, to show that it's playing in a notification, and for the vibrating metronome.</li>
+        <li><strong>Internet</strong>: used for ads and ad-removal payment. The tuner, metronome, chord listening, sheet recognition and transcription work without the internet, and sounds, photos, sheets and ideas are never sent. Google ML Kit, used for text recognition and document scanning, may download the document scanner module through Google Play services or send device information and usage statistics (errors, performance and so on) to Google. For details, see the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows Google AdMob ads. Ads appear only on non-playing screens such as the sheet, set list and idea lists and Settings, never while tuning, using the metronome, listening for chords, viewing a sheet or recording.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can change your choice under Settings › About › Reset ad consent. You can also reset or delete your advertising ID in device settings.</li>
+        <li>If you buy ad removal, the ad features don't run at all.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad removal can be purchased only in the app installed from the Play Store and is processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
+        <li>The build downloaded from GitHub has no payment feature and always shows ads.</li>
+      </ul>
+    </section>
+
+    <section id="dew" class="app-policy" style="--accent:#A8E6F0">
+      <h2><img src="../assets/dew.svg" alt="" width="36" height="36"> 8. Dew Cradle</h2>
+      <p>A fairy-raising game where you raise a baby fairy who woke in Mimir's pond. It works without servers or accounts, and your fairies and records are stored only on your device.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>The fairy's name and condition, schedule, stats, dew beads, dress-up items, collection, raising records</td><td>Game progress, endings and the collection</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Settings (bedtime, notifications, sound, language)</td><td>Time calculation, notifications, display and sound</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Exported save files (<code>.dewcradle</code>)</td><td>Continuing on a new device</td><td>A location you choose or the app you share it to (encrypted on the device with AES-GCM)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Notifications</strong>: let you know when your fairy is sick or hungry, or when Trova the wandering fairy arrives. Up to 3 a day, never during sleeping hours, and you can turn them off in Settings.</li>
+        <li><strong>Run after restart</strong>: used only to reschedule notifications when your phone restarts.</li>
+        <li><strong>Save export and import</strong>: files are created or read only when you do it yourself. You choose where to save with the Android file picker, so no storage permission is needed, and you can send the file to apps like Google Drive or Irisa Bridge from the share menu. Once shared, the file follows that app's policy.</li>
+        <li><strong>Internet</strong>: not used. The app has no internet permission and sends no information off the device.</li>
+        <li><strong>Ads and payments</strong>: the current version has no ads or payments. If ads or subscriptions are added later, we will add them to this policy first.</li>
+      </ul>
+    </section>
+
+    <section id="stariel" class="app-policy" style="--accent:#FFD97A">
+      <h2><img src="../assets/stariel.svg" alt="" width="36" height="36"> 9. Stariel Ferry</h2>
+      <p>An FTP server (Star Pier) and FTP client (Starways) for swapping files between devices on the same Wi-Fi. It works without servers or accounts, and files travel only between this device and devices you connect yourself. Files, addresses, accounts and passwords are never sent to us or to ad services.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Files in the shared folder</td><td>When the Star Pier is open, other devices (PCs, phones) on the same Wi-Fi can view, download and upload them</td><td>The folder you choose. The app is granted access to that folder only</td></tr>
+          <tr><td>Star Pier account (username, password), port, shared folder settings</td><td>Checking devices that connect to the Star Pier</td><td>The app's private storage on your device. Passwords are encrypted with an Android Keystore key</td></tr>
+          <tr><td>Guest information (IP addresses of connected devices, names of files being moved)</td><td>Showing who's connected on screen and in a notification</td><td>The connection list is kept in memory only while the Star Pier is open. Files moved by guests are recorded in the ferry log below along with the IP address</td></tr>
+          <tr><td>Star Map (server name, address, port, username, password, encoding and so on)</td><td>Connecting to other FTP servers</td><td>The app's private storage on your device. Passwords are encrypted with an Android Keystore key (only if you choose to save them)</td></tr>
+          <tr><td>Ferry log (file path, size, direction, result, time, counterpart: Star Map name or guest IP address)</td><td>The log on the transfer screen</td><td>The app's private storage on your device (last 500 entries). No passwords. Deleted when you uninstall the app</td></tr>
+          <tr><td>Received files</td><td>Files downloaded from other servers</td><td>A folder you choose</td></tr>
+          <tr><td>Settings (theme, language, Quiet Night, number of simultaneous transfers and so on)</td><td>Display and behavior</td><td>The app's private storage on your device</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Internet and network</strong>: used to swap files with devices on the same Wi-Fi, and for the ads and ad-removal payment below. File transfers happen only with servers whose addresses you enter yourself or devices that connect to your Star Pier.</li>
+        <li><strong>Unencrypted connections</strong>: FTP sends passwords and files without encryption. Others on the same Wi-Fi could see them, so please use it on Wi-Fi you trust, like at home or work. The Star Pier closes itself after the set time when there are no guests.</li>
+        <li><strong>Foreground service, notifications</strong>: keep the app working after you leave it while the Star Pier is open or files are moving, and show the address, guests, progress and [Close]/[Pause] buttons in a notification.</li>
+        <li><strong>Folder access</strong>: the app accesses only folders you pick with the Android file picker and does not request access to all of storage.</li>
+        <li><strong>Device backup</strong>: the Star Map, log and settings may be included in Android backup, but encrypted passwords can only be decrypted on this device, so they are excluded from backup. On a new device you'll need to enter passwords again.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows Google AdMob ads. Ads appear only on Home and the Star Map, never on screens for picking or moving files or on the Star Pier screen.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data. Files, file names, server addresses, accounts and passwords are never passed to ad services.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can change your choice under Settings › About › Reset ad consent. You can also reset or delete your advertising ID in device settings.</li>
+        <li>If you buy ad removal, the ad features don't run at all.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad removal can be purchased only in the app installed from the Play Store and is processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
+        <li>The build downloaded from GitHub has no payment feature and always shows ads.</li>
+      </ul>
+    </section>
+
+    <section id="lampad" class="app-policy" style="--accent:#E8A33D">
+      <h2><img src="../assets/lampad.svg" alt="" width="36" height="36"> 10. Lampad</h2>
+      <p>A novel reader that lets you read your own TXT and EPUB files comfortably at night. It works without servers or accounts, and book contents and reading history are never sent off the device. The internet is used only for ads.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Book files you choose (TXT, EPUB)</td><td>Showing them on the reading screen</td><td>Originals stay where you keep them. The app gets read access only to files you choose, and never changes or deletes the originals</td></tr>
+          <tr><td>Book information (title, author, file location, size, encoding, cover, contents)</td><td>The library and table of contents</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Reading copies (a cache of the book split into chapters)</td><td>Fast reopening, search inside books</td><td>The app's private storage on your device. Deleted when you remove the book from the library or uninstall the app</td></tr>
+          <tr><td>Reading history (position, progress, finished or not, first read date, time read, reading speed)</td><td>Resuming, estimating time left, the finished screen</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Bookmarks and highlights (position, selected sentences, color, notes)</td><td>Bookmark and highlight lists</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Settings (brightness, flame temperature, theme, late-night sleep mode hours, fonts and margins and so on)</td><td>Display and behavior</td><td>The app's private storage on your device</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>File access</strong>: the app accesses only files you pick with the Android file picker or open with "Open with Lampad" from another app, and does not request storage permission.</li>
+        <li><strong>Internet</strong>: used only to receive ads. Book contents, titles, reading history, highlights and notes are never sent to us or to ad services.</li>
+        <li><strong>Screen brightness</strong>: the lantern dimmer changes brightness and color only within this app's screen, and does not use the permission to draw over other apps (overlay).</li>
+        <li><strong>Device backup</strong>: the library, reading history and settings are not included in Android backup. When you change phones, you'll need to add your books again.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows one Google AdMob ad in the library. There are no ads on the reading screen, menus, contents or search, and no interstitial or rewarded ads are used.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data. Book contents, titles and reading history are never passed to ad services.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you open the app, and you can change your choice under Settings › Privacy › Change ad consent. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments</h3>
+      <ul>
+        <li>Currently there is only the GitHub build, which has no payment feature and always shows ads. If an ad-removal purchase is added to a Play Store version later, it will be described here.</li>
+      </ul>
+    </section>
+
+    <section id="prismel" class="app-policy" style="--accent:#9D8CFF">
+      <h2><img src="../assets/prismel.svg" alt="" width="36" height="36"> 11. Prismel</h2>
+      <p>A photo editor that adds filters, adjustments, crops, frames and cover-ups to photos on your device, then saves and shares them. It works without servers or accounts, and photos and edits are never sent off the device. The internet is used only for ads.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Photos on your device</td><td>Recent photo list, editing preview</td><td>Originals stay in your gallery. The app only reads them and never changes or deletes the originals</td></tr>
+          <tr><td>Photo details (date taken, camera model)</td><td>Date stamp; copying date taken and model into saved photos</td><td>Inside the saved photo. Location data such as GPS is not copied</td></tr>
+          <tr><td>Edits (filters, adjustment values, crop, frame, cover-up brush strokes)</td><td>Preview, undo and redo</td><td>Kept only in app memory while editing, and gone when you close the photo</td></tr>
+          <tr><td>Edited photos</td><td>Saving, sharing</td><td><code>Pictures/Prismel</code> in your gallery when saved. Temporary files made for sharing are kept in the app cache and deleted at the next save or share</td></tr>
+          <tr><td>Settings (app theme, whether ad removal was purchased)</td><td>Display and showing ads</td><td>The app's private storage on your device</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Photo permission</strong>: requests photo read access to show your recent photos. On Android 14 and later you can allow only some photos, and if you decline, the app opens only photos you pick with the system photo picker, which needs no permission.</li>
+        <li><strong>Internet</strong>: used only to receive ads. Photos, photo details and edits are never sent to us or to ad services.</li>
+        <li><strong>Sharing</strong>: when you tap Share, only the edited photo file is passed to the app you choose. What happens after that follows the receiving app's policy.</li>
+        <li><strong>Device backup</strong>: settings like the app theme may be included in Android device backup if you have it on. The app doesn't keep copies of your photos.</li>
+      </ul>
+
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows one Google AdMob ad on the photo-picking screen. There are no ads on the editing or saving screens, and no interstitial or rewarded ads are used.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data. Photos and edits are never included in ad requests.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you open the app, and you can change your choice under Settings › About › Reset ad consent. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+
+      <h3>Payments</h3>
+      <ul>
+        <li>The Play Store version offers a one-time ad-removal purchase. Payment is handled by Google Play, and we never receive payment method details. The app stores only whether a purchase was made on your device.</li>
+        <li>The GitHub build has no payment feature and always shows ads.</li>
+      </ul>
+    </section>
+
+    <section id="trova" class="app-policy" style="--accent:#AAD65C">
+      <h2><img src="../assets/trova.svg" alt="" width="36" height="36"> 12. Trova Browser</h2>
+      <p>A browser that shows web pages using the Android System WebView on your device. Trova has no servers or accounts of its own; history, tabs, bookmarks and settings stay on your device and are never sent to us. It contains no ads or analytics tools.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Open tabs (address, title, side-by-side state)</td><td>Restoring them when you reopen the app</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Tab preview images</td><td>The tab list</td><td>The app cache on your device</td></tr>
+          <tr><td>History (address, title, time visited)</td><td>The history screen, address bar</td><td>The app's private storage on your device. You can delete it at any time</td></tr>
+          <tr><td>Treasure chest (bookmarks)</td><td>Bookmarks and home shortcuts</td><td>The app's private storage on your device. Bookmark and backup files you export go where you choose</td></tr>
+          <tr><td>Cookies, site data, cache</td><td>How web pages work, such as staying signed in to websites</td><td>WebView storage on your device. Can be cleared with Clear browsing data</td></tr>
+          <tr><td>Settings (search engine, theme, sites with ad blocking off, sites with page darkening off and so on)</td><td>Display and behavior</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Downloaded files</td><td>Downloads</td><td>Your device's Download folder</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Websites you visit</strong>: when you open a page, your IP address and similar information are passed to that site and the services it calls. This follows each site's own policy, and with ad and tracker blocking on, some requests to known ad and tracker servers are blocked.</li>
+        <li><strong>Search</strong>: search terms typed into the address bar are sent to the search engine you chose.</li>
+        <li><strong>Block list updates</strong>: every few days the app connects to the list server (easylist.to) to download fresh block lists. Your device's IP address may be logged by that server; no other information, such as history, is sent.</li>
+        <li><strong>Shadow steps (private mode)</strong>: history, tabs and previews from shadow tabs are not saved, and cookies and site data are cleared when you close the last shadow tab. Pages put in the treasure chest and downloaded files remain.</li>
+        <li><strong>Permissions</strong>: only the internet. On Android 9 and earlier, storage permission is requested when saving files to the Download folder. If a website asks for the camera, location and so on, you are asked separately.</li>
+        <li><strong>Device backup</strong>: app data such as the treasure chest and settings may be included in Android device backup if you have it on.</li>
+      </ul>
+    </section>
+
+    <section id="pixie" class="app-policy" style="--accent:#FF5A8A">
+      <h2><img src="../assets/pixie.svg" alt="" width="36" height="36"> 13. Pixie Arcade</h2>
+      <p>A collection of arcade games set in a fairy arcade among the World Tree's roots. It works without servers or accounts, and scores, rankings and settings are stored only on your device.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Rankings (game, three-letter initials, score, stage, time recorded)</td><td>Hall of Fame, high scores in the lobby</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Settings (paddle sensitivity, sound effect and music volume, vibration, last initials entered)</td><td>Controls and sound</td><td>The app's private storage on your device</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Internet</strong>: used only for the ads below. The games can be played without the internet, and scores, initials and settings are never sent to us or to ad services.</li>
+        <li><strong>Vibration</strong>: used only for haptic feedback during play, and can be turned off in Settings.</li>
+        <li><strong>Device backup</strong>: rankings and settings may be included in Android device backup if you have it on.</li>
+      </ul>
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>One Google AdMob banner ad appears at the top of the game screen. It does not appear in the lobby or the Hall of Fame.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data. Game information such as scores or initials is never included in ad requests.</li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can choose whether to allow personalized ads. You can also reset or delete your advertising ID in device settings.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+        <li>The current version has no payments.</li>
+      </ul>
+    </section>
+
+    <section id="cadence" class="app-policy" style="--accent:#FFA552">
+      <h2><img src="../assets/cadence.svg" alt="" width="36" height="36"> 14. Cadence</h2>
+      <p>A wellness app that shows a daily rhythm score from the step, heart rate and sleep records in Health Connect, and lets you collect flowers on a map.
+        Health records and location are handled only on your device, and your flower collection records are saved to your account only when you sign in with a Google account.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Step, heart rate and sleep records (Health Connect read permission)</td><td>Today's rhythm score, step/heart rate/sleep cards, calculating your usual values</td><td>Read only and not stored separately. The originals are in Health Connect on your device. <strong>Never sent off the device</strong></td></tr>
+          <tr><td>Precise location (location permission)</td><td>Blooming flower patches around you on the map, measuring the distance to flowers, choosing where to plant flower seeds</td><td>On your device. Only the spots where seeds were planted remain in app storage, and <strong>are never sent to your account or to us</strong></td></tr>
+          <tr><td>Flower collection records (count per flower, date first found, achievements, number of items and gift boxes and when received)</td><td>Collection, achievements, gift boxes</td><td>App storage on your device. If you sign in, also in the account store below</td></tr>
+          <tr><td>Google account information (account identifier, email, name)</td><td>Signing in, showing the account section, saving records</td><td>Google Firebase Authentication</td></tr>
+          <tr><td>Settings (step goal, display settings, whether ad removal was purchased)</td><td>Score calculation, display and showing ads</td><td>App storage on your device</td></tr>
+        </tbody>
+      </table>
+      <h3>Health information</h3>
+      <ul>
+        <li>The app <strong>only reads steps, heart rate and sleep</strong> from Health Connect and never writes records to Health Connect. You can turn permissions off at any time in the Health Connect screen, and items you turn off are left out of the score.</li>
+        <li>Health records are used only to show scores and screens, and to pass the step summary described under "Mimir fairy chat" below. They are never sent to the account store, ads or analytics services, and never transferred or sold to any app or person other than Mimir.</li>
+        <li>Cadence is an app that supports daily habits. It is not a medical device for diagnosing or treating disease.</li>
+      </ul>
+      <h3>Maps and location</h3>
+      <ul>
+        <li>The map is drawn with Google Maps (Maps SDK). To show the map, the app requests map imagery of the area on screen from Google, and Google may receive basic connection information such as your IP address. For details, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+        <li>Your current location is obtained through Google Play services' location feature and used only while the app is on screen. Background location permission is not requested.</li>
+      </ul>
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble on the Today screen to chat with Cadence inside Mimir. So that Cadence can answer knowing about your day, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: today's step count and step goal, step counts for the last 7 days, today's rhythm score, the scores of the "Steps" and "Even movement" rhythm petals (including the number of active hours), the number of flowers in your collection, flowers picked today, and the number of gift boxes and when they were received.</li>
+        <li><strong>What is not passed</strong>: sleep records, heart rate records, location, Google account information.</li>
+        <li><strong>When it is passed</strong>: when you tap the speech bubble to open the chat, and once when the bubble first appears so the first reply can be prepared quickly. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. It is never sent over the internet or to our servers.</li>
+      </ul>
+      <h3>Account storage (optional)</h3>
+      <ul>
+        <li>Only if you sign in with Google in Settings, the flower collection records in the table above are saved to the Cadence account store on Google Firebase (Cloud Firestore, Seoul region). This lets you keep collecting after changing phones or across two phones.</li>
+        <li><strong>Health records and locations (where you picked flowers, where seeds were planted) are never uploaded</strong> to the account store.</li>
+        <li>Access to account records is restricted so that only the signed-in user can read and write them. We do not view or use the records the app saves for any other purpose.</li>
+        <li>If you don't sign in, nothing is uploaded, and every feature can be used on your device.</li>
+        <li><strong>Deletion</strong>: tap Settings → Account → Delete account to delete the records in the account store and your Cadence sign-in account. On that screen you can also choose whether to delete the records on this phone. Simply signing out leaves the account records in place.</li>
+      </ul>
+      <h3>Ads (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows one Google AdMob ad in the middle of the Today screen. There are no ads on the map, collection, achievements or settings screens, and no interstitial or rewarded ads are used.</li>
+        <li>To show ads and measure their performance, AdMob may collect the advertising ID, device and app information, approximate location (based on IP) and similar data. <strong>Health records, the precise location obtained by the app and flower collection records are never passed to ad services.</strong></li>
+        <li>In regions where the law requires it, Google's consent screen (UMP) appears when you first open the app, and you can change your choice under Settings › About › Reset ad consent. You can also reset or delete your advertising ID in device settings.</li>
+        <li>If you buy ad removal, the ad features don't run at all.</li>
+        <li>For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>.</li>
+      </ul>
+      <h3>Payments (Google Play)</h3>
+      <ul>
+        <li>Ad removal can be purchased only in the app installed from the Play Store and is processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
+        <li>The build downloaded from GitHub has no payment feature and always shows ads.</li>
+      </ul>
+      <ul>
+        <li><strong>Device backup</strong>: Cadence turns off Android device backup, so its app data is not included in device backups.</li>
+      </ul>
+    </section>
+
+    <section id="board">
+      <h2>15. Fairy Mailbox (message board)</h2>
+      <p>This site's <a href="board.html">Fairy Mailbox</a> is a message board for ideas, bug reports and questions about the apps. It can be used without signing up or logging in.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
+        <tbody>
+          <tr><td>Chosen fairy (app), letter type, name (nickname), title, message, private or not, time written</td><td>Showing posts on the board, replying</td><td>Cloudflare D1 (Cloudflare's database)</td></tr>
+          <tr><td>Post password</td><td>Confirming the author (deleting a post, opening a private post)</td><td>Cloudflare D1. Kept only as an irreversible hash (PBKDF2), never as the password itself</td></tr>
+          <tr><td>Hash of the IP address</td><td>Preventing spam (one post per minute, up to ten a day)</td><td>Cloudflare D1. The IP address itself is not kept, and the hash is deleted after 30 days</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Visibility</strong>: public posts can be seen by anyone. Private posts can be seen only by the operator and by the author who knows the password. Please don't include personal information such as your email or phone number.</li>
+        <li><strong>Purpose</strong>: posts are used only to improve the apps and to reply. They are not used for ads or other purposes, and never sold.</li>
+        <li><strong>Retention and deletion</strong>: posts are kept until the author or the operator deletes them. Authors can delete a post at any time with the password they set when writing it; if you forgot the password, please contact us below. The operator may hide or delete posts containing ads, abuse or personal information.</li>
+        <li><strong>Cloudflare</strong>: this site and the board run on Cloudflare Pages, and Cloudflare may process access logs (such as IP addresses) to provide the service and block attacks. For details, see the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</li>
+      </ul>
+    </section>
+
+    <section id="rights">
+      <h2>16. Your rights and deletion</h2>
+      <ul>
+        <li>Because all information is on your device or in your account, you can view, correct and delete it yourself at any time. Records in the Cadence account store are deleted with Settings → Account → Delete account in the app.</li>
+        <li><strong>Uninstalling an app</strong> deletes the data in its app storage. You must delete these yourself: Wisp's <code>/sdcard/Wisp</code> folder, Lumina Archive's trash and secret library folders, backup, sheet and save files you exported, files received with Stariel Ferry, original book files read with Lampad, photos saved with Prismel, files downloaded with Trova Browser, and files uploaded to Drive.</li>
+        <li>You can turn off permissions or clear app data at any time from the app info screen in Android settings.</li>
+        <li>Apart from the Cadence account store, AI reply reports sent from Mimir and posts in the Fairy Mailbox, we keep no user information, so there is nothing else for us to delete on our side. If you want to delete your Cadence account records after uninstalling the app, delete a report you sent, or have any questions, please contact us below.</li>
+      </ul>
+    </section>
+
+    <section id="children">
+      <h2>17. Children's privacy</h2>
+      <p>The apps are not directed at children under 14, and we do not knowingly collect children's information.</p>
+    </section>
+
+    <section id="changes">
+      <h2>18. Changes to this policy</h2>
+      <p>When an app's features or external services change, we update this policy and the effective date at the top of this page.
+        Important changes are also announced in the apps or on the release pages.</p>
+    </section>
+
+    <section id="contact">
+      <h2>19. Contact</h2>
+      <p>Please send privacy-related questions to:</p>
+      <ul>
+        <li>Email: <a href="mailto:highkrs@gmail.com">highkrs@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/Morph-house" target="_blank" rel="noopener">github.com/Morph-house</a></li>
+      </ul>
+    </section>
+
+    <p class="doc-back"><a class="btn ghost" href="./">← Back to Yddrasil</a></p>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

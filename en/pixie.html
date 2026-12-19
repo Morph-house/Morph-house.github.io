@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixie Arcade — Yddrasil</title>
+  <meta name="description" content="Pixie Arcade: a fairy arcade hidden in the World Tree's roots. Play brick breaking, bubble shooting, block puzzles, defense and shooting on seven machines kept by Pixie the fox fairy.">
+  <meta property="og:title" content="Pixie Arcade — the arcade fox fairy">
+  <meta property="og:description" content="Insert a coin and play! Seven games in a secret arcade among the World Tree's roots.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/pixie.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/pixie.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/pixie.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/pixie.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/pixie.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/pixie.html">
+</head>
+<body class="app-page" style="--accent:#FF5A8A">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../pixie.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/pixie.svg" alt="Pixie Arcade icon: a fox face drawn in pink neon on a forest arcade screen" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Arcade fox fairy · Arcade game collection</p>
+        <h1>Pixie Arcade <em class="badge" data-release="Morph-house/PixieArcade-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">A fairy arcade hidden among the roots of the World Tree. The fairies fixed up old arcade machines they found in the human world and lined them up,
+          and the owner, Pixie the fox fairy, waits for someone to drop in a coin. No sign-up, play the moment you open it, and the games need no internet.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/PixieArcade-releases/releases/download/v0.1.0/PixieArcade-v0.1.0.apk" data-apk="Morph-house/PixieArcade-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/PixieArcade-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/pixie.jpg" alt="Pixie character illustration: a fox fairy with orange fur, big black-tipped ears and a fluffy white-tipped tail, clear fairy wings, a headset around her neck and a green arcade apron, grinning with a joystick-shaped wand decorated with coins. Personality: a playful arcade boss who loves to needle your competitive streak and tease the customers." width="900" height="1200" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="reveal">
+      <h2>Seven arcade machines</h2>
+      <p class="section-lead">Swipe through the machines in the lobby and Pixie chimes in on each one. Drop in a coin to start a game. The game screens are in Korean.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/pixie-firefly.jpg" alt="Firefly Breaker machine with purple crystals" width="336" height="480" loading="lazy"><figcaption><b>Firefly Breaker</b>Bounce a ball of light off your paddle to smash crystal blocks</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-dewpop.jpg" alt="Dew Pop machine hung with colorful dewdrops" width="336" height="480" loading="lazy"><figcaption><b>Dew Pop</b>Match three dewdrops of a color and pop! The ceiling drops every 8 shots</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-runestack.jpg" alt="Rune Stack machine built of mossy stone" width="336" height="480" loading="lazy"><figcaption><b>Rune Stack</b>Stack rune pieces to clear lines, and gather matching runes to awaken their power</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-wispdrop.jpg" alt="Wisp Drop machine wrapped in chains and wisps" width="336" height="480" loading="lazy"><figcaption><b>Wisp Drop</b>Link falling pairs of wisps in fours to set off chains</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-dewmerge.jpg" alt="Dew Merge machine covered in fruiting vines" width="336" height="480" loading="lazy"><figcaption><b>Dew Merge</b>Merge matching treasures and aim for the World Tree's golden fruit</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-defense.jpg" alt="Fairy Defense machine with a castle-wall roof" width="336" height="480" loading="lazy"><figcaption><b>Fairy Defense</b>Call guard fairies to hold off enemies swarming the World Tree</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/pixie-sylph.jpg" alt="Gale Shooter machine with feather and wind patterns" width="336" height="480" loading="lazy"><figcaption><b>Gale Shooter</b>Turn your phone sideways and fly, shooting enemies and bosses</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Arcade fun</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Stages and bosses</h3><p>Puzzle games advance stage by stage, and every few stages a boss like the Core of Darkness or the Sealed Tablet is waiting.</p></div>
+        <div class="feature"><h3>Fairy power</h3><p>Every game has a special move you charge up on a gauge, like Blessing of Light, Rainbow Dew or World Tree Light, to turn a crisis around.</p></div>
+        <div class="feature"><h3>Picture guides</h3><p>Each game's pause menu has an illustrated guide, so even a new game is quick to learn.</p></div>
+        <div class="feature"><h3>Hall of Fame</h3><p>When a game ends, carve your three-letter initials, arcade style. Each game keeps its own ranking.</p></div>
+        <div class="feature"><h3>Pixie's two cents</h3><p>Every time you pick a machine in the lobby, Pixie laughs, brags or sulks at you.</p></div>
+        <div class="feature"><h3>Made for your hands</h3><p>Adjust paddle sensitivity, sound effect volume and vibration in Settings.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>The current version is <span data-release="Morph-house/PixieArcade-releases" data-prefix="v">v0.1.0</span>. Background music is coming in the next update.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later. Only Gale Shooter is landscape; the rest are portrait.</dd>
+        <dt>Ads</dt><dd>There's one banner ad at the top of the game screen. No ads in the lobby or the Hall of Fame.</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=pixie&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Scores, rankings and settings stay on your device and are never sent to the developer or to advertisers. The internet is used only for ads. <a href="privacy.html#pixie">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

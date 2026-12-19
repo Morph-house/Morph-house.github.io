@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lampad — Yddrasil</title>
+  <meta name="description" content="Lampad: a TXT and EPUB novel reader that's easy on the eyes at night. Lampad the lantern fairy sets the brightness and light color for you.">
+  <meta property="og:title" content="Lampad — the lantern fairy">
+  <meta property="og:description" content="A little lantern that lights your page in the dark. Read Korean TXT and EPUB comfortably at night.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/lampad.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/lampad.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/lampad.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/lampad.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/lampad.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/lampad.html">
+</head>
+<body class="app-page" style="--accent:#E8A33D">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../lampad.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/lampad.svg" alt="Lampad icon: Lampad the moth fairy in a hooded cloak, holding a staff with a lantern hanging from it" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Lantern fairy · TXT and EPUB reader</p>
+        <h1>Lampad <em class="badge" data-release="Morph-house/Lampad-releases" data-prefix="v">v0.1.1</em></h1>
+        <p class="lead">A TXT and EPUB reader where Lampad, a moth fairy drawn to lantern light, lights up your novels so they're easy on the eyes at night.
+          Set brightness and light color in one go, and as the night deepens the lantern dims to candlelight. Your books and reading history never leave your phone.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Lampad-releases/releases/download/v0.1.1/Lampad-v0.1.1.apk" data-apk="Morph-house/Lampad-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/Lampad-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/lampad.jpg" alt="Lampad character illustration: a small fairy with moth antennae in a red hooded cloak, holding a crooked staff with a lantern hanging from it. Personality: loves grand, heroic drama and romance, a natural leader, often let down by reality, the soul of a tired office worker with a weakness for late-night snacks." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=lampad">See comics featuring Lampad →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/lampad-library.jpg" alt="Library split into reading and finished" width="540" height="1088" loading="lazy"><figcaption><b>Night library</b>Reading, finished and unread</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lampad-reader.jpg" alt="Reading screen in the parchment theme" width="540" height="1088" loading="lazy"><figcaption><b>Reading screen</b>Time left, contents, bookmarks and search</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lampad-type.jpg" alt="Font and paragraph settings" width="540" height="1088" loading="lazy"><figcaption><b>Fonts and paragraphs</b>Serif or sans, line spacing, page turns</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lampad-dimmer.jpg" alt="Dimmer, theme and late-night sleep mode settings" width="540" height="1088" loading="lazy"><figcaption><b>Lantern dimmer</b>Flame temperature and sleep mode</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Lantern dimmer</h2>
+      <p class="section-lead">Brightness, light color and theme, all set with one lantern.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Darker still</h3><p>Lower the brightness below the system minimum, so the screen never glares even in a dark room.</p></div>
+        <div class="feature"><h3>Flame temperature</h3><p>Change the light from blue moonlight to red candlelight, with Moonlight, Dawn, Lantern and Candle presets.</p></div>
+        <div class="feature"><h3>Four themes</h3><p>Lantern, Parchment, Moonlight and Midnight. Midnight is true black for OLED screens.</p></div>
+        <div class="feature"><h3>Late-night sleep mode</h3><p>At the night hours you set (10 PM to 6 AM by default), the light slowly dims to candlelight over ten minutes.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Korean TXT and EPUB alike</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>No garbled text</h3><p>Tells UTF-8 and CP949 (EUC-KR) apart on its own. If text still looks broken, you can switch the encoding yourself.</p></div>
+        <div class="feature"><h3>Automatic contents</h3><p>Finds web-novel headings like "Episode 1", "Prologue", "Side Story" or "Chapter 5" and builds a table of contents.</p></div>
+        <div class="feature"><h3>Paragraphs restored</h3><p>For TXT files broken at every line, it joins sentences back into paragraphs and recognizes scene-break markers.</p></div>
+        <div class="feature"><h3>EPUB 2 and 3</h3><p>Keeps covers, authors, contents, bold, italics and pictures. Only DRM-free books can be opened.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>The night library</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Ember bookmark</h3><p>Reopen a book and a small ember flickers just before the sentence you were reading. Tap the lantern in the screen corner to set a bookmark.</p></div>
+        <div class="feature"><h3>Beam highlights</h3><p>Cast a soft amber, moonlight, moss or rose glow behind sentences you love, and add notes.</p></div>
+        <div class="feature"><h3>Search inside books</h3><p>Finds words quickly even in epics thousands of episodes long, and takes you there with a tap.</p></div>
+        <div class="feature"><h3>Time left</h3><p>Learns your reading speed to tell you things like "about N minutes left in this episode", and shows your record when you finish.</p></div>
+        <div class="feature"><h3>Tidy library</h3><p>Cover grid and list, sorting, reading/finished/unread filters, and search by title or author.</p></div>
+        <div class="feature"><h3>Comfortable reading</h3><p>Choose serif or sans, text size, line spacing, margins and indents, plus page-turn effects and volume-key turning.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>The current version is <span data-release="Morph-house/Lampad-releases" data-prefix="v">v0.1.1</span>. Read-aloud is being prepared for the next stage.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Files</dt><dd>TXT and EPUB (DRM-free only). Open original files by picking them or with "Open with Lampad"; the app never changes or deletes them.</dd>
+        <dt>Ads</dt><dd>There's one ad in the library. No ads on the reading screen, menus, contents or search. The GitHub build has no ad removal.</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=lampad&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Your books and reading history stay on your device and are never sent to the developer or to advertisers. The internet is used only for ads. <a href="privacy.html#lampad">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

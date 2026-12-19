@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisp — Yddrasil</title>
+  <meta name="description" content="Wisp: a JavaScript bot app that answers messenger notifications automatically">
+  <meta property="og:title" content="Wisp — the will-o'-the-wisp of your chat rooms">
+  <meta property="og:description" content="A messenger auto-reply bot you build with JavaScript">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/wisp.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/wisp.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/wisp.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/wisp.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/wisp.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/wisp.html">
+</head>
+<body class="app-page" style="--accent:#4FD1C5">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../wisp.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/wisp.svg" alt="Wisp icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Will-o'-the-wisp fairy · Messenger auto-reply</p>
+        <h1>Wisp <em class="badge" data-release="Morph-house/Wisp-releases" data-prefix="v">v1.0.1</em></h1>
+        <p class="lead">A bot app that receives messenger notifications and replies automatically. Write scripts in JavaScript
+          to build your own command replies, announcement relays, timers and more.
+          Like a will-o'-the-wisp on a night road, it quietly keeps a light on in the corner of your chat room.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Wisp-releases/releases/download/v1.0.1/app-release.apk" data-apk="Morph-house/Wisp-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/Wisp-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/WispDesktop-Release" target="_blank" rel="noopener">Wisp Desktop (PC)</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/wisp.jpg" alt="Wisp character illustration: a fairy whose body is a blue will-o'-the-wisp flame, with small wings, smiling and holding a rolled letter. Personality: an over-loyal assistant, oblivious and loud, well-meaning busybody, hard-working." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=wisp">See comics featuring Wisp →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/wisp-home.jpg" alt="Project list screen" width="540" height="1088" loading="lazy"><figcaption><b>Project list</b>Grouped into global, favorites and projects</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-scripts.jpg" alt="Scripts in a project and their start order" width="540" height="1088" loading="lazy"><figcaption><b>Scripts and start order</b>Linked in dependency order</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-editor.jpg" alt="Script editor with syntax highlighting" width="540" height="1088" loading="lazy"><figcaption><b>Editor</b>Edit and run right on your phone</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-testroom.jpg" alt="The bot replying in the test room" width="540" height="1088" loading="lazy"><figcaption><b>Test room</b>Try it before sending to a real chat</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-log.jpg" alt="Filtered run log screen" width="540" height="1088" loading="lazy"><figcaption><b>Run log</b>Filter by type, project and script</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-widget.jpg" alt="Home screen widget" width="540" height="1088" loading="lazy"><figcaption><b>Home screen widget</b>Compile and switch on or off at once</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>What you can do</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>JavaScript bots</h3><p>Supports both <strong>API2</strong> with ES6 syntax and a <strong>legacy API</strong> that lets you bring over existing bot scripts as they are.</p></div>
+        <div class="feature"><h3>Edit on your phone</h3><p>An editor with auto-indent, bracket closing, and find and replace. On tablets it spreads into three panes: list, editor and viewer.</p></div>
+        <div class="feature"><h3>Test room</h3><p>Try your script with simulated messages before sending anything to a real chat room.</p></div>
+        <div class="feature"><h3>Logs and console</h3><p>Filter and search received messages, sent messages and run logs. You can even inspect global variables while scripts run.</p></div>
+        <div class="feature"><h3>Start-order management</h3><p>Scripts are sorted automatically by their dependencies and precompiled in that order, even after a reboot.</p></div>
+        <div class="feature"><h3>Home screen widget</h3><p>Compile everything, switch everything on or off, and see recent messages right from the home screen.</p></div>
+        <div class="feature"><h3>Infinite-loop guard</h3><p>Stops any script that runs for more than 10 seconds of CPU time, so one script can't freeze the whole bot.</p></div>
+        <div class="feature"><h3>Five themes</h3><p>Night sky, dawn, sunset, forest and sea. You can turn off the drifting-star background animation.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Five themes</h2>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/wisp-theme-night.jpg" alt="Night sky theme" width="360" height="725" loading="lazy"><figcaption><b>Night sky</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-theme-dawn.jpg" alt="Dawn theme" width="360" height="725" loading="lazy"><figcaption><b>Dawn</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-theme-sunset.jpg" alt="Sunset theme" width="360" height="725" loading="lazy"><figcaption><b>Sunset</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-theme-forest.jpg" alt="Forest theme" width="360" height="725" loading="lazy"><figcaption><b>Forest</b></figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/wisp-theme-sea.jpg" alt="Sea theme" width="360" height="725" loading="lazy"><figcaption><b>Sea</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>A script looks like this</h2>
+      <div class="showcase">
+        <pre class="code" aria-label="API2 example code"><code><span class="c">// A bot that answers the command "add 2 3"</span>
+<span class="k">const</span> bot = BotManager.getCurrentBot();
+
+bot.addListener(<span class="s">"command"</span>, (msg) =&gt; {
+    <span class="k">if</span> (msg.command === <span class="s">"add"</span>) {
+        <span class="k">const</span> sum = msg.args.map(Number)
+                            .reduce((a, b) =&gt; a + b, <span class="n">0</span>);
+        msg.reply(<span class="s">"The total is "</span> + sum);
+    }
+});</code></pre>
+        <div class="chat" aria-label="Test room conversation example">
+          <p class="chat-title">Test room</p>
+          <p class="bubble me">add 2 3</p>
+          <p class="bubble bot">The total is 5</p>
+          <p class="bubble me">add 10 20 30</p>
+          <p class="bubble bot">The total is 60</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Getting started</h2>
+      <ol class="steps">
+        <li><strong>Allow permissions</strong> Allow notification access, all-files access, and exclusion from battery optimization.</li>
+        <li><strong>Create a project</strong> Tap + to create a project and pick an API. API2 is recommended.</li>
+        <li><strong>Write a script</strong> Tap + Script to create a file, write your code and save.</li>
+        <li><strong>Compile</strong> If there's an error, you jump straight to that line.</li>
+        <li><strong>Switch on and test</strong> Check it in the test room, then send a message in your real messenger.</li>
+      </ol>
+    </section>
+
+    <section class="reveal">
+      <h2>On your PC too: Wisp Desktop</h2>
+      <div class="split">
+        <p>If a script is too long to write on your phone, try <strong>Wisp Desktop</strong> for PC.
+          It's a desktop tool with a code editor, autocomplete, console and debugger for writing and testing Wisp scripts on your computer.</p>
+        <a class="btn ghost" href="https://github.com/Morph-house/WispDesktop-Release" target="_blank" rel="noopener">Get Wisp Desktop</a>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Devices</dt><dd>Android 12L (API 32) or later</dd>
+        <dt>Script engine</dt><dd>Mozilla Rhino 1.9.1 · JavaScript (legacy ES5, API2 ES6)</dd>
+        <dt>Storage</dt><dd><code>/sdcard/Wisp</code></dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=wisp&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Privacy</dt><dd>Notification content is processed only on your device. <a href="privacy.html#wisp">Privacy Policy</a></dd>
+      </dl>
+      <p class="note">Wisp reads notifications and replies through the notification's reply action, so please check your messenger's terms of service before using it. Automated accounts may be restricted by the messenger.</p>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

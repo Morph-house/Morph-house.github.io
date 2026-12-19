@@ -364,4 +364,10 @@ const YDDRASIL_TOONS = [
       ]
     ] },
 ];
-YDDRASIL_TOONS.forEach((t, i) => { t.no = i + 1; t.img = `assets/theater/ep${t.no}-${t.file}`; });
+// 영어판이면 toons-en.js 의 제목·소개·대사로 바꾸고, 그림 경로 앞에 YD_ROOT 를 붙인다
+YDDRASIL_TOONS.forEach((t, i) => {
+  t.no = i + 1;
+  t.img = `${typeof YD_ROOT !== "undefined" ? YD_ROOT : ""}assets/theater/ep${t.no}-${t.file}`;
+  const en = typeof YD_EN !== "undefined" && YD_EN && typeof YDDRASIL_TOONS_EN !== "undefined" && YDDRASIL_TOONS_EN[i];
+  if (en) Object.assign(t, en);
+});

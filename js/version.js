@@ -78,16 +78,18 @@
         if (!items.length) return;
         news.innerHTML = items.map(({ app, r, first }) =>
           `<a class="news-item" href="${esc(r.url)}" target="_blank" rel="noopener" style="--accent:${app.accent}">` +
-          `<img src="assets/${app.id}.svg" alt="" width="48" height="48">` +
+          `<img src="${YD_ROOT}assets/${app.id}.svg" alt="" width="48" height="48">` +
           `<span class="news-body"><span class="news-meta"><time datetime="${esc(r.date)}">${dateText(r.date)}</time>` +
-          `${first ? '<em>첫 공개</em>' : ''}${r.pre ? '<em>미리보기</em>' : ''}</span>` +
+          `${first ? `<em>${YD_T('첫 공개', 'First release')}</em>` : ''}${r.pre ? `<em>${YD_T('미리보기', 'Preview')}</em>` : ''}</span>` +
           `<strong>${esc(app.name)} ${esc(app.prefix + r.tag.replace(/^v/, ''))}</strong>` +
-          `<span class="news-summary">${esc(summary(r.body))}</span></span></a>`).join('');
+          // 릴리스 노트는 한국어라 영어판에서는 요약을 싣지 않는다
+          (YD_EN ? '' : `<span class="news-summary">${esc(summary(r.body))}</span>`) + `</span></a>`).join('');
       });
   }
 
   function dateText(iso) {
     const d = new Date(iso);
+    if (YD_EN) return d.toLocaleDateString("en-US", d.getFullYear() === new Date().getFullYear() ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" });
     const md = `${d.getMonth() + 1}월 ${d.getDate()}일`;
     return d.getFullYear() === new Date().getFullYear() ? md : `${d.getFullYear()}년 ${md}`;
   }

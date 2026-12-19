@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumina Archive — Yddrasil</title>
+  <meta name="description" content="Lumina Archive: a file manager and viewer guarded by Lumina, the moon fairy (v0.1.0 preview)">
+  <meta property="og:title" content="Lumina Archive — the fairy of the moonlit library">
+  <meta property="og:description" content="A file manager that organizes your files and opens text, code and PDFs right away. Your files never leave your phone.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/lumina.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/lumina.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/lumina.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/lumina.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/lumina.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/lumina.html">
+</head>
+<body class="app-page" style="--accent:#C9D6FF">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../lumina.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/lumina.svg" alt="Lumina Archive icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Moon fairy · File manager</p>
+        <h1>Lumina Archive <em class="badge" data-release="Morph-house/LuminaArchive-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">A file manager and viewer where Lumina the fairy guards and tidies your files in a library steeped in moonlight.
+          Your files and their details never leave your phone. The internet is used only for ads.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/LuminaArchive-releases/releases/download/v0.1.0/LuminaArchive-v0.1.0.apk" data-apk="Morph-house/LuminaArchive-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/LuminaArchive-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/lumina.jpg" alt="Lumina character illustration: a fairy with a black bob, round glasses and a crescent-moon hair ornament, wearing a black formal dress, holding a clipboard and pushing up her glasses. Personality: obsessed with tidiness, a neat freak who lives by the rules, calm and politely formal, the dry straight man who often ends up as the victim." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=lumina">See comics featuring Lumina →</a></p>
+      <p class="portrait-more"><a href="https://www.munpia.com/novel/detail/633031" target="_blank" rel="noopener">Read the serialized novel starring Lumina on Munpia (in Korean) →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/lumina-home.jpg" alt="Moon Library home screen" width="540" height="1088" loading="lazy"><figcaption><b>Moon Library</b>See your storage as phases of the moon</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-home-more.jpg" alt="Categories, constellations and recent files" width="540" height="1088" loading="lazy"><figcaption><b>Categories · Constellations</b>By type, favorites and recent files</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-shelves.jpg" alt="Shelves screen" width="540" height="1088" loading="lazy"><figcaption><b>Shelves</b>Storage, trash and the secret library</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-storage.jpg" alt="Folder list in internal storage" width="540" height="1088" loading="lazy"><figcaption><b>Browse the shelves</b>Folders as a list or grid</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-search.jpg" alt="Lantern search results" width="540" height="1088" loading="lazy"><figcaption><b>Lantern search</b>Filter by type, size and date</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-reader.jpg" alt="Reading room showing a JSON file as a tree" width="540" height="1088" loading="lazy"><figcaption><b>Moonlit reading room</b>Expand JSON as a tree</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-trash.jpg" alt="An empty Moon Shadow (trash)" width="540" height="1088" loading="lazy"><figcaption><b>Moon Shadow</b>Keeps deleted files for a while</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Explore the moonlit library</h2>
+      <p class="section-lead">Folders are shelves and files are the records on them. Lumina keeps them in order, and you can open and read them right in the reading room.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Browse the shelves</h3><p>See every folder in internal storage and on SD cards as a list or grid, sorted by name, size, date or type.</p></div>
+        <div class="feature"><h3>File operations</h3><p>Copy, move, rename, delete and share. When names clash, choose skip, overwrite or keep both. Long jobs continue in a notification even if you close the app.</p></div>
+        <div class="feature"><h3>Moon Shadow (trash)</h3><p>Deleted files are kept for the period you choose (7, 30 or 90 days) so you can bring them back.</p></div>
+        <div class="feature"><h3>Moon Library (home)</h3><p>Shows your storage as phases of the moon and gathers categories, constellations (favorites) and recent files.</p></div>
+        <div class="feature"><h3>Lantern search</h3><p>Find files by name across all your storage, filtered by type, size or date.</p></div>
+        <div class="feature"><h3>Moonlit reading room</h3><p>Text (large logs, automatic Korean encoding detection), JSON trees, code highlighting, Markdown, images, PDF, and a look inside ZIPs. Other apps can "Open with Lumina" too.</p></div>
+        <div class="feature"><h3>Compression</h3><p>Create and extract ZIPs. ZIPs with Korean file names won't get garbled.</p></div>
+        <div class="feature"><h3>The library behind the moon</h3><p>An AES-256 encrypted vault locked with a pattern or fingerprint. A recovery code lets you open it again.</p></div>
+      </div>
+      <p class="note">As a preview, it doesn't have the Fairy Village (links with other fairy apps) yet.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>Night and day: ten themes</h2>
+      <p class="section-lead">Choose from five dark themes and five light themes.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/lumina-theme-d1.jpg" alt="Dark theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-d2.jpg" alt="Dark theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-d3.jpg" alt="Dark theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-d4.jpg" alt="Dark theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-d5.jpg" alt="Dark theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/lumina-theme-l1.jpg" alt="Light theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-l2.jpg" alt="Light theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-l3.jpg" alt="Light theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-l4.jpg" alt="Light theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/lumina-theme-l5.jpg" alt="Light theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>First public preview (<span data-release="Morph-house/LuminaArchive-releases" data-prefix="v">v0.1.0</span>)</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Permissions</dt><dd>As a file manager it asks for "All files access". If you decline, it runs in a limited mode that uses only the folders you pick.</dd>
+        <dt>Ads</dt><dd>The GitHub build has one ad on the home screen. Ad removal can only be purchased in the Play Store version.</dd>
+        <dt>Recovery code</dt><dd>Please keep the secret library's recovery code somewhere safe. If you lose it, no one can recover the files.</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=lumina&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Your files and settings all stay on your device. <a href="privacy.html#lumina">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

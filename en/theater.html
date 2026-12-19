@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairy Theater — Yddrasil</title>
+  <meta name="description" content="Four-panel comics about the Yddrasil fairies. Soulless read-alouds, 500% filters and embarrassing moments synced in real time: a not-quite-perfect day for fairies who are great at their jobs.">
+  <meta property="og:title" content="Fairy Theater — Yddrasil four-panel comics">
+  <meta property="og:description" content="The chaotic everyday life of fairies who are great at their jobs, yet each missing something.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/theater/title.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/theater.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/theater.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/theater.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/theater.html">
+</head>
+<body class="app-page theater-page" style="--accent:#FFD97A">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="#episodes">Episodes</a>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../theater.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="theater-hero" data-theater-hero>
+      <p class="eyebrow">Fairy Theater</p>
+      <h1>Fairy Theater</h1>
+      <p class="lead">Fairies who are brilliant at their jobs, yet each a little lacking somewhere.
+        Four panels of the chaotic everyday life on every branch of the World Tree.
+        The comic art is in Korean, so each episode comes with its English script.</p>
+      <img class="theater-poster" src="../assets/theater/title.jpg" alt="Fairy Theater poster: Lampad, Mimir, Prismel, Lyriel, Lumina, Flit, Wisp, Irisa, Stariel, Trova the wandering fairy and the baby fairies of Dew Cradle all gathered in a moonlit forest" width="1600" height="900">
+    </section>
+
+    <article class="toon-view" data-toon-view hidden aria-live="polite"></article>
+
+    <section id="episodes" class="toon-list">
+      <div class="toon-list-head">
+        <h2 data-toon-list-title>Episodes</h2>
+        <span class="toon-count" data-toon-count></span>
+        <button type="button" class="toon-sort" data-toon-sort>Newest first</button>
+      </div>
+      <div class="toon-filters" data-toon-filters role="group" aria-label="Filter by fairy"></div>
+      <div class="ep-grid" data-toon-grid>
+        <noscript><p>Please turn on JavaScript to see the episode list.</p></noscript>
+      </div>
+      <p class="toon-more-wrap"><button type="button" class="btn ghost" data-toon-more hidden>Show more</button></p>
+    </section>
+
+    <section class="theater-end reveal">
+      <h2>That's all for today's show</h2>
+      <p class="section-lead">Off stage, the fairies really are very good at their jobs. Honestly.</p>
+      <div class="cta">
+        <a class="btn primary" href="./#fairies">Meet the fairies</a>
+        <a class="btn ghost" href="world.html">The World Tree story</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/toons-en.js"></script>
+  <script src="../js/toons.js"></script>
+  <script src="../js/theater.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

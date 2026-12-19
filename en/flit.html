@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flit — Yddrasil</title>
+  <meta name="description" content="Flit: a to-do and schedule app you write in everyday words">
+  <meta property="og:title" content="Flit — the wing-beat fairy who taps you at the right moment">
+  <meta property="og:description" content="A to-do and schedule app that understands everyday phrasing">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/flit.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/flit.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/flit.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/flit.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/flit.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/flit.html">
+</head>
+<body class="app-page" style="--accent:#7FA8FF">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../flit.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/flit.svg" alt="Flit icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Wing-beat fairy · To-dos and schedule</p>
+        <h1>Flit <em class="badge" data-release="Morph-house/Flit-releases">1.0.2</em></h1>
+        <p class="lead">An app for jotting down to-dos and plans lightly and never forgetting them.
+          Write the way you talk, like "dentist tomorrow at 3", and it picks out the date and time,
+          then gives you a gentle tap, like a beat of wings, at the right time or place.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Flit-releases/releases/download/v1.0.2/Flit-v1.0.2.apk" data-apk="Morph-house/Flit-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/Flit-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/flit.jpg" alt="Flit character illustration: a boy fairy with blue skin, antennae and leaf clothes, holding a checklist notebook. Personality: lively and always looking out for others, hasty and quick to shout, yet scatterbrained about his own things." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=flit">See comics featuring Flit →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/flit-calendar.jpg" alt="Monthly calendar screen" width="540" height="1088" loading="lazy"><figcaption><b>Calendar</b>Switch between month, week and list</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-quick.jpg" alt="Quick entry with 'dentist tomorrow at 3' typed in" width="540" height="1088" loading="lazy"><figcaption><b>Quick entry</b>"Dentist tomorrow at 3" becomes an event</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-todo.jpg" alt="To-do list with repeats and subtasks" width="540" height="1088" loading="lazy"><figcaption><b>To-dos</b>Repeats and checklists together</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-agenda.jpg" alt="List view by date" width="540" height="1088" loading="lazy"><figcaption><b>List view</b>Scan through day by day</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-matrix.jpg" alt="Four-box importance and urgency matrix" width="540" height="1088" loading="lazy"><figcaption><b>Matrix</b>Sort into four boxes by importance and urgency</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-memo.jpg" alt="Memo editor with handwriting" width="540" height="1088" loading="lazy"><figcaption><b>Memos</b>Text and handwriting, with tags and folders</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-widget-calendar.jpg" alt="Home screen calendar widget" width="540" height="1088" loading="lazy"><figcaption><b>Calendar widget</b>This month's plans on your home screen</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/flit-widget-today.jpg" alt="Memo sticker and today's to-do widgets" width="540" height="1088" loading="lazy"><figcaption><b>Memo and today widgets</b>Memo stickers and today's to-dos</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Write it the way you'd say it</h2>
+      <p class="section-lead">Flit pulls the date, time, repeat and title out of a single line, right on your device with no internet needed. It currently understands Korean phrasing; here is what that looks like in English.</p>
+      <div class="parse-list">
+        <div class="parse"><p class="parse-in">dentist tomorrow at 3</p><p class="parse-out"><span>Tomorrow</span><span>3:00 PM</span><b>Dentist</b></p></div>
+        <div class="parse"><p class="parse-in">weekly meeting every Monday 9:30</p><p class="parse-out"><span>Every Monday</span><span>9:30 AM</span><b>Weekly meeting</b></p></div>
+        <div class="parse"><p class="parse-in">Christmas dinner Dec 24 7 pm</p><p class="parse-out"><span>Dec 24</span><span>7:00 PM</span><b>Christmas dinner</b></p></div>
+        <div class="parse"><p class="parse-in">lunch date the day after tomorrow at noon</p><p class="parse-out"><span>Day after tomorrow</span><span>12:00 PM</span><b>Lunch date</b></p></div>
+        <div class="parse"><p class="parse-in">check card bill on the last day of every month</p><p class="parse-out"><span>Last day of every month</span><span>9:00 AM</span><b>Check card bill</b></p></div>
+      </div>
+      <p class="note">If you leave out AM/PM, as in "at 3", it assumes daytime (1–6 is PM, 7–11 is AM). If you give only a date, it sets 9 AM.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>What you can do</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Time reminders</h3><p>Get notified at the time you choose. Scheduled reminders stay in place even after you restart your phone.</p></div>
+        <div class="feature"><h3>Place reminders</h3><p>Get a nudge when you arrive at or leave a place like home or work. Place coordinates stay on your device.</p></div>
+        <div class="feature"><h3>Repeats and subtasks</h3><p>Repeat daily, weekly, monthly or yearly, and break big jobs into small steps to check off.</p></div>
+        <div class="feature"><h3>Home screen widgets</h3><p>Today's to-dos, a mini calendar for this month, and a quick memo widget that opens straight to writing.</p></div>
+        <div class="feature"><h3>Quick from anywhere</h3><p>Jot things down from a Quick Settings tile, and turn text shared from other apps into to-dos.</p></div>
+        <div class="feature"><h3>Device calendar</h3><p>See events from the calendar you already use, and add Flit's plans to it.</p></div>
+        <div class="feature"><h3>Pinned notification</h3><p>Keep today's to-dos in your notification shade and check them without opening the app.</p></div>
+        <div class="feature"><h3>Local API · Backup</h3><p>A local API so other apps on the same device can add to-dos, plus export and import to a file.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Night and day: ten themes</h2>
+      <p class="section-lead">Choose from five dark themes and five light themes.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/flit-theme-d1.jpg" alt="Dark theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-d2.jpg" alt="Dark theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-d3.jpg" alt="Dark theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-d4.jpg" alt="Dark theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-d5.jpg" alt="Dark theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/flit-theme-l1.jpg" alt="Light theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-l2.jpg" alt="Light theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-l3.jpg" alt="Light theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-l4.jpg" alt="Light theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/flit-theme-l5.jpg" alt="Light theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>Public version <span data-release="Morph-house/Flit-releases">1.0.2</span></dd>
+        <dt>Ads</dt><dd>The GitHub build shows one ad at the top of the to-do list.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=flit&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>To-dos and places are all stored on your device. <a href="privacy.html#flit">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

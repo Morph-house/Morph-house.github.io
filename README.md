@@ -15,11 +15,13 @@ install.html      APK 설치 안내 (앱 페이지 버튼 아래와 바닥글에
 world.html        세계수 이야기 (세계수 지도는 js/apps.js로 그림, 요정 이야기 카드는 직접 씀)
 theater.html      요정 극장: 4컷 만화 목록과 한 화 뷰어 (js/theater.js가 그림, 주소 #ep<번호>로 한 화를 엶)
 board.html        요정 우체통: 게시판 (js/board.js, 서버는 functions/api/board). 아래 "요정 우체통" 참고
+en/               영문판. 위 페이지와 같은 이름의 영어 페이지 (아래 "영문판" 참고)
 
 js/apps.js        요정 목록. 위쪽 "요정들" 메뉴, 홈 요정 격자, 상세 페이지 아래 이전·다음 링크를 여기서 그림
 js/version.js     GitHub 릴리스에서 버전 배지, APK 링크, 홈의 "새 소식"을 받아 와 채움 (10분 캐시)
 js/script.js      별·빛가루 배경, 스크롤 등장 효과
 js/toons.js       요정 극장 만화 목록 (제목, 소개, 나오는 요정, 대사). 새 화는 맨 아래에 더함
+js/toons-en.js    요정 극장 영어 대본 (toons.js 와 같은 순서). 영문판에서만 toons.js 앞에 불러옴
 js/theater.js     요정 극장 목록과 뷰어
 js/board.js       요정 우체통 화면
 css/style.css     공통 스타일
@@ -27,10 +29,11 @@ css/app.css       상세 페이지 스타일 (스크린샷 갤러리 .shots 포�
 css/board.css     요정 우체통 스타일
 
 functions/api/board/[[path]].js   요정 우체통 API (Cloudflare Pages Functions)
-assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/), 공유 이미지(og/<id>.jpg)
+assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/), 공유 이미지(og/<id>.jpg, 영어 og/en/<id>.jpg)
 assets/theater/   만화 그림: ep<번호>-<이름>.jpg (원본 PNG를 1080px로), ep<번호>-<이름>-thumb.jpg (첫 칸, 640×202)
 tools/og-card.html    요정별 공유 이미지를 찍는 틀
 tools/board-schema.sql  요정 우체통 데이터베이스 표
+tools/lang-links.js     모든 페이지에 언어 전환 링크(EN / 한국어)와 hreflang 을 넣는 스크립트
 ```
 
 
@@ -56,11 +59,23 @@ tools/board-schema.sql  요정 우체통 데이터베이스 표
 5. `privacy.html`에 그 앱의 개인정보처리방침 항목(`id="<id>"`)을 더합니다.
 6. 아래 "공유 이미지"대로 `assets/og/<id>.jpg`를 만들고, 상세 페이지의 `og:image`를 그 주소로 바꿉니다.
 7. `world.html`에 그 요정의 이야기 카드(`id="lore-<id>"`)를 더하고, 그 파일 아래쪽 스크립트의 `PLACE`에 사는 곳을 적습니다.
+8. 영문판에도 같은 것을 더합니다: `js/apps.js` 항목의 `en: { kind, blurb }`, `en/<id>.html`, `en/privacy.html`·`en/world.html` 항목, `assets/og/en/<id>.jpg`. 그리고 `node tools/lang-links.js .` 를 한 번 돌립니다.
 
 세계수에 가지가 없는 **떠돌이 요정**(예: Trova Browser)은 `js/apps.js` 항목에 `wanderer: true`를 붙입니다. 세계수 지도와 요정 수(`data-fairy-count`)에서 빠지고, 홈에서는 "세계수 밖을 떠도는 요정"에 따로 나옵니다. 7번 대신 `world.html`의 "이어진 이야기"에 그 요정 이야기를 적습니다.
    뿌리에 사는 요정이면 `ROOTS`에도 넣습니다. 세계관은 각 앱 기획서의 "컨셉"과 Dew Cradle 기획서 1장을 따릅니다.
 
 스크린샷은 `assets/shots/<id>-*.jpg`에 넣고, 상세 페이지의 `.shots` 갤러리에 `<figure class="shot">`로 붙입니다.
+
+## 영문판
+
+`en/` 폴더에 모든 페이지의 영어판이 같은 이름으로 있습니다 (`en/wisp.html` …). 주소는 `/en/` 이고, 위쪽 바의 EN / 한국어 링크로 오갑니다 (보던 `?쿼리`와 `#위치`를 그대로 가져감).
+
+- 공용 JS·CSS·그림은 하나만 두고 `../` 로 불러옵니다. `js/apps.js`가 `<html lang="en">`을 보고 영어로 바꿔 그립니다 (`YD_EN`, `YD_ROOT`, `YD_T(한국어, 영어)`, `YD_KIND`, `YD_BLURB`).
+- 요정 극장 영문판은 `js/toons-en.js`의 영어 대본을 씁니다. 만화 그림은 한국어 그대로라 대본을 펼쳐 보여 줍니다. 새 화를 더하면 `toons-en.js`에도 같은 순서로 더합니다.
+- 요정 우체통 API는 `x-lang: en` 머리글이 오면 영어로 오류를 알려 줍니다.
+- 한국어 페이지를 고치면 `en/` 의 같은 페이지도 고쳐 주세요. 영어 페이지는 직접 고치는 파일입니다.
+- 새 페이지를 더했거나 머리글을 바꿨다면 `node tools/lang-links.js .` 로 언어 링크와 hreflang 을 다시 넣습니다 (여러 번 돌려도 같음).
+- 영어 공유 이미지: `tools/og-card.html?id=<id>&lang=en` 을 아래 "공유 이미지"처럼 찍어 `assets/og/en/<id>.jpg` 에 둡니다.
 
 ## 새 소식
 

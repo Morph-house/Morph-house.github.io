@@ -6,6 +6,12 @@
   const fairy = (id) => apps.find((a) => a.id === id) || { id, name: id, ko: id, accent: '#A5F3FC' };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const STEP = 12;
+  // 영어판: 요정 이름은 영어 이름(name), 글자는 T(한국어, 영어)
+  const EN = typeof YD_EN !== 'undefined' && YD_EN;
+  const ROOT = typeof YD_ROOT !== 'undefined' ? YD_ROOT : '';
+  const T = (ko, en) => (EN ? en : ko);
+  const nameOf = (f) => (EN ? f.name : f.ko);
+  const epNo = (n) => T(`제${n}화`, `Episode ${n}`);
 
   const hero = document.querySelector('[data-theater-hero]');
   const view = document.querySelector('[data-toon-view]');
@@ -27,8 +33,8 @@
   const tally = {};
   toons.forEach((t) => t.cast.forEach((id) => { tally[id] = (tally[id] || 0) + 1; }));
   const cast = Object.keys(tally).sort((a, b) => tally[b] - tally[a] || apps.findIndex((x) => x.id === a) - apps.findIndex((x) => x.id === b));
-  filters.innerHTML = `<button type="button" data-who="all" aria-pressed="${who === 'all'}">전체</button>` +
-    cast.map((id) => { const f = fairy(id); return `<button type="button" data-who="${id}" aria-pressed="${who === id}" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="22" height="22">${esc(f.ko)}</button>`; }).join('');
+  filters.innerHTML = `<button type="button" data-who="all" aria-pressed="${who === 'all'}">${T('전체', 'All')}</button>` +
+    cast.map((id) => { const f = fairy(id); return `<button type="button" data-who="${id}" aria-pressed="${who === id}" style="--accent:${f.accent}"><img src="${ROOT}assets/${id}.svg" alt="" width="22" height="22">${esc(nameOf(f))}</button>`; }).join('');
   filters.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     who = b.dataset.who; shown = STEP;
@@ -42,59 +48,59 @@
 
   // 목록 카드의 출연 요정: 넷이 넘으면 셋만 적고 "외 N"
   function castText(ids) {
-    const names = ids.map((id) => esc(fairy(id).ko));
-    return names.length > 4 ? names.slice(0, 3).join(' · ') + ` 외 ${names.length - 3}` : names.join(' · ');
+    const names = ids.map((id) => esc(nameOf(fairy(id))));
+    return names.length > 4 ? names.slice(0, 3).join(' · ') + T(` 외 ${names.length - 3}`, ` +${names.length - 3}`) : names.join(' · ');
   }
 
   function renderList() {
     const cur = current();
     let items = toons.filter((t) => who === 'all' || t.cast.includes(who));
     if (newest) items = items.slice().reverse();
-    count.textContent = `${items.length}편`;
-    sortBtn.textContent = newest ? '최신 화부터' : '1화부터';
+    count.textContent = T(`${items.length}편`, `${items.length} episodes`);
+    sortBtn.textContent = newest ? T('최신 화부터', 'Newest first') : T('1화부터', 'From episode 1');
     grid.innerHTML = items.slice(0, shown).map((t) =>
       `<a class="ep-card${cur === t ? ' is-current' : ''}" href="#ep${t.no}"${cur === t ? ' aria-current="page"' : ''}>` +
       `<img src="${t.img}-thumb.jpg" alt="" width="640" height="202" loading="lazy">` +
-      `<span class="ep-no">제${t.no}화${partsText(t)}</span><strong>${esc(t.title)}</strong>` +
+      `<span class="ep-no">${epNo(t.no)}${partsText(t)}</span><strong>${esc(t.title)}</strong>` +
       `<span class="ep-cast">${castText(t.cast)}</span></a>`).join('');
     more.hidden = items.length <= shown;
-    more.textContent = `더 보기 (${items.length - shown}편 남음)`;
+    more.textContent = T(`더 보기 (${items.length - shown}편 남음)`, `Show more (${items.length - shown} left)`);
   }
 
   // 장편: parts 가 있으면 그림이 ep<no>-<file>-1.jpg, -2.jpg … 로 나뉘고, lines 는 부마다 배열 하나.
-  const partsText = (t) => (t.parts > 1 ? ` · ${t.parts}부작` : "");
+  const partsText = (t) => (t.parts > 1 ? T(` · ${t.parts}부작`, ` · ${t.parts} parts`) : "");
   function strips(t) {
     const n = t.parts > 1 ? t.parts : 1;
     return Array.from({ length: n }, (_, i) => {
       const src = n > 1 ? `${t.img}-${i + 1}.jpg` : `${t.img}.jpg`;
-      const part = n > 1 ? ` ${i + 1}부` : "";
-      return (n > 1 ? `<p class="ep-part">${i + 1}부 <span>/ ${n}</span></p>` : "") +
-        `<img class="ep-strip" src="${src}" alt="4컷 만화 「${esc(t.title)}」${part}. 대사는 아래 '대사 보기'에 있어요." width="1080" height="1440"${i ? " loading=\"lazy\"" : ""}>`;
+      const part = n > 1 ? T(` ${i + 1}부`, `, part ${i + 1}`) : "";
+      return (n > 1 ? `<p class="ep-part">${T(`${i + 1}부`, `Part ${i + 1}`)} <span>/ ${n}</span></p>` : "") +
+        `<img class="ep-strip" src="${src}" alt="${T(`4컷 만화 「${esc(t.title)}」${part}. 대사는 아래 '대사 보기'에 있어요.`, `Four-panel comic “${esc(t.title)}”${part}. The art is in Korean; the English dialogue is under “Read the script” below.`)}" width="1080" height="1440"${i ? " loading=\"lazy\"" : ""}>`;
     }).join("");
   }
   function script(t) {
     const groups = t.parts > 1 ? t.lines : [t.lines];
-    return groups.map((g, i) => (t.parts > 1 ? `<h3>${i + 1}부</h3>` : "") + `<ol>${g.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>`).join("");
+    return groups.map((g, i) => (t.parts > 1 ? `<h3>${T(`${i + 1}부`, `Part ${i + 1}`)}</h3>` : "") + `<ol>${g.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>`).join("");
   }
 
   function renderView() {
     const t = current();
     hero.hidden = !!t;
     view.hidden = !t;
-    listTitle.textContent = t ? '다른 화 보기' : '에피소드';
-    document.title = t ? `제${t.no}화 ${t.title} — 요정 극장` : baseTitle;
+    listTitle.textContent = t ? T('다른 화 보기', 'More episodes') : T('에피소드', 'Episodes');
+    document.title = t ? T(`제${t.no}화 ${t.title} — 요정 극장`, `Episode ${t.no}: ${t.title} — Fairy Theater`) : baseTitle;
     if (!t) return;
     const prev = toons[t.no - 2], next = toons[t.no];
-    const nav = (where) => `<nav class="ep-nav ep-nav-${where}" aria-label="화 넘기기">` +
-      (prev ? `<a href="#ep${prev.no}">← 제${prev.no}화</a>` : '<span></span>') +
-      '<a href="theater.html">목록</a>' +
-      (next ? `<a href="#ep${next.no}">제${next.no}화 →</a>` : '<span class="ep-last">마지막 화예요</span>') + '</nav>';
+    const nav = (where) => `<nav class="ep-nav ep-nav-${where}" aria-label="${T('화 넘기기', 'Episode navigation')}">` +
+      (prev ? `<a href="#ep${prev.no}">← ${epNo(prev.no)}</a>` : '<span></span>') +
+      `<a href="theater.html">${T('목록', 'All episodes')}</a>` +
+      (next ? `<a href="#ep${next.no}">${epNo(next.no)} →</a>` : `<span class="ep-last">${T('마지막 화예요', 'Latest episode')}</span>`) + '</nav>';
     view.innerHTML =
-      `<header><p class="ep-no">제${t.no}화${partsText(t)}</p><h1>${esc(t.title)}</h1><p class="ep-hook">${esc(t.hook)}</p>` +
-      '<ul class="ep-fairies">' + t.cast.map((id) => { const f = fairy(id); return `<li><a href="${id}.html" style="--accent:${f.accent}"><img src="assets/${id}.svg" alt="" width="28" height="28">${esc(f.ko)}</a></li>`; }).join('') + '</ul></header>' +
+      `<header><p class="ep-no">${epNo(t.no)}${partsText(t)}</p><h1>${esc(t.title)}</h1><p class="ep-hook">${esc(t.hook)}</p>` +
+      '<ul class="ep-fairies">' + t.cast.map((id) => { const f = fairy(id); return `<li><a href="${id}.html" style="--accent:${f.accent}"><img src="${ROOT}assets/${id}.svg" alt="" width="28" height="28">${esc(nameOf(f))}</a></li>`; }).join('') + '</ul></header>' +
       nav('top') +
       strips(t) +
-      `<details class="ep-script"><summary>대사 보기</summary>${script(t)}</details>` +
+      `<details class="ep-script"${EN ? ' open' : ''}><summary>${T('대사 보기', 'Read the script (English)')}</summary>${script(t)}</details>` +
       nav('bottom');
   }
 

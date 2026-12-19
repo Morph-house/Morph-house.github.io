@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mimir — Yddrasil</title>
+  <meta name="description" content="Mimir: an app for chatting with Ripples (bots) powered by a small AI model inside your phone (v0.4.0 preview)">
+  <meta property="og:title" content="Mimir — the fairy who wakes beside the spring">
+  <meta property="og:description" content="Chat with Ripples using a small AI model inside your phone. Your conversations never leave your phone.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/mimir.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/mimir.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/mimir.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/mimir.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/mimir.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/mimir.html">
+</head>
+<body class="app-page" style="--accent:#F5B88A">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../mimir.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/mimir.svg" alt="Mimir icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Fairy of the spring · On-device AI chat</p>
+        <h1>Mimir <em class="badge" data-release="Morph-house/Mimir-releases" data-prefix="v">v0.4.0</em></h1>
+        <p class="lead">Mimir runs a small AI model inside your phone so you can chat with Ripples (bots) that you awaken yourself.
+          Your conversations never leave your phone. The internet is used only to fetch spring water (the model) and for ads.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Mimir-releases/releases/download/v0.4.0/Mimir-v0.4.0.apk" data-apk="Morph-house/Mimir-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/Mimir-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairy</h2>
+      <figure>
+        <img src="../assets/portraits/mimir.jpg" alt="Mimir character illustration: a fairy with long sky-blue hair reaching the floor, water droplets floating above it, wearing a rippling sky-blue dress. Personality: speaks with solemn wisdom, pours her feelings into odd places, a kind but clumsy first-time caretaker." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=mimir">See comics featuring Mimir →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The app is currently in Korean.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/mimir-chat.jpg" alt="A test chat with the Ripple Roro" width="540" height="1088" loading="lazy"><figcaption><b>Chat by the water</b>Talk with a Ripple right away</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-ripples.jpg" alt="A list of five awakened Ripples" width="540" height="1088" loading="lazy"><figcaption><b>Ripples</b>Switch your Ripples on and off</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-wake.jpg" alt="Waking a new Ripple" width="540" height="1088" loading="lazy"><figcaption><b>Wake from the spring</b>Choose a name, character and way of speaking</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-ripple.jpg" alt="A Ripple's character, way of speaking, greeting and Book of Memory" width="540" height="1088" loading="lazy"><figcaption><b>Ripple details</b>Character, speech and Book of Memory</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-spring.jpg" alt="Fetching and filling spring water (models)" width="540" height="1088" loading="lazy"><figcaption><b>Spring water</b>Download, fill and empty models</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Wake Ripples beside the spring</h2>
+      <p class="section-lead">Give a Ripple a name, a character, a way of speaking and a greeting, then start talking right away.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Wake from the spring</h3><p>Create a Ripple by choosing its name, character, speech style and first greeting. You can also start from sample text.</p></div>
+        <div class="feature"><h3>Fetch spring water</h3><p>Download a model inside the app: the recommended Kanana 1.5 2.1B (about 1.4 GB) or the faster Qwen3 1.7B (about 1.7 GB). Mimir tells you whether it fits your phone's memory.</p></div>
+        <div class="feature"><h3>Book of Memory</h3><p>Hand a Ripple a book written as an md file and it will refer to it while chatting. Edit or add books in the folder yourself and they're read again next time.</p></div>
+        <div class="feature"><h3>Chat by the water</h3><p>Have a test chat with a Ripple. Its reply fills in character by character.</p></div>
+        <div class="feature"><h3>Called from other apps</h3><p>Fairy apps like Wisp, or other apps, can call a Ripple to chat. Mimir asks you first before allowing an app it hasn't seen.</p></div>
+        <div class="feature"><h3>Keep the spring awake</h3><p>Mimir answers calls from other apps even while it's in the background.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Night and day: ten themes</h2>
+      <p class="section-lead">Choose from five dark themes and five light themes.</p>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/mimir-theme-d1.jpg" alt="Dark theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-d2.jpg" alt="Dark theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-d3.jpg" alt="Dark theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-d4.jpg" alt="Dark theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-d5.jpg" alt="Dark theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+      <div class="shots small">
+        <figure class="shot"><img src="../assets/shots/mimir-theme-l1.jpg" alt="Light theme 1" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-l2.jpg" alt="Light theme 2" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-l3.jpg" alt="Light theme 3" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-l4.jpg" alt="Light theme 4" width="360" height="725" loading="lazy"></figure>
+        <figure class="shot"><img src="../assets/shots/mimir-theme-l5.jpg" alt="Light theme 5" width="360" height="725" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>Public preview (v0.4.0)</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later, 64-bit (arm64) phones</dd>
+        <dt>Memory</dt><dd>6 GB or more recommended</dd>
+        <dt>First reply</dt><dd>Loading the model can take from a few seconds to tens of seconds.</dd>
+        <dt>Language</dt><dd>Korean (the recommended model is tuned for Korean)</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=mimir&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Privacy</dt><dd>Chats are processed on your device. <a href="privacy.html#mimir">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yddrasil — Apps where fairies live</title>
+  <meta name="description" content="Yddrasil makes Android apps where one small fairy takes care of one job: messenger auto-replies, to-dos, Google Drive sync, on-device AI chat, file management, practice and songwriting, a fairy-raising game, Wi-Fi file transfer and more.">
+  <meta property="og:title" content="Yddrasil">
+  <meta property="og:description" content="Beneath the World Tree, fairies lend a hand with your day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <span class="fairy-menu" data-fairy-menu><a href="#fairies">Fairies</a></span>
+      <a href="#theater">Comics</a>
+      <a href="#novel">Novel</a>
+      <a href="#news">News</a>
+      <a href="#promise">Promise</a>
+      <a href="#contact">Contact</a>
+      <a href="board.html">Mailbox</a>
+      <a class="lang-switch" href="../" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Yddrasil Corporation</p>
+        <h1>Beneath the World Tree,<br><em>fairies</em> lend a hand with your day</h1>
+        <p class="lead">Yddrasil makes Android apps where one small fairy takes care of one job.
+          From a will-o'-the-wisp who answers your messages to a star fairy who ferries your files, <span data-fairy-count>ten</span> fairies are at work right now.</p>
+        <div class="cta">
+          <a class="btn primary" href="#fairies">Meet the fairies</a>
+          <a class="btn ghost" href="#about">Our story</a>
+        </div>
+      </div>
+
+      <div class="tree">
+        <img src="../assets/tree.jpg" width="1100" height="761" alt="A World Tree drawn in starlight, with fairies flying between its branches">
+      </div>
+    </section>
+
+    <section id="about" class="about reveal">
+      <h2>The Yddrasil story</h2>
+      <div class="about-grid">
+        <p>In the old tales, the World Tree held a different world on every branch.
+          Yddrasil's apps are the same. On each branch of a single tree lives one fairy,
+          and each fairy has one job.</p>
+        <p>Rather than cramming complicated features together, we make small apps that do one thing well, all the way through.
+          Then we give the fairy in charge a face and a name, because we wanted it to feel like someone by your side
+          is helping out, not a machine.</p>
+      </div>
+      <p class="about-more"><a class="btn ghost" href="world.html">More about the World Tree →</a></p>
+    </section>
+
+    <section id="fairies" class="fairies">
+      <h2 class="reveal">The fairies on every branch</h2>
+      <p class="section-lead reveal"><span data-fairy-count>ten</span> fairies are at work right now. New branches are still growing.</p>
+
+      <div class="fairy-grid" data-fairy-grid>
+        <ul class="fairy-fallback">
+          <li><a href="wisp.html">Wisp</a></li>
+          <li><a href="flit.html">Flit</a></li>
+          <li><a href="irisa.html">Irisa Bridge</a></li>
+          <li><a href="mimir.html">Mimir</a></li>
+          <li><a href="lumina.html">Lumina Archive</a></li>
+          <li><a href="lyriel.html">Lyriel Waltz</a></li>
+          <li><a href="dew.html">Dew Cradle</a></li>
+          <li><a href="stariel.html">Stariel Ferry</a></li>
+          <li><a href="lampad.html">Lampad</a></li>
+          <li><a href="prismel.html">Prismel</a></li>
+          <li><a href="pixie.html">Pixie Arcade</a></li>
+          <li><a href="cadence.html">Cadence</a></li>
+          <li><a href="trova.html">Trova Browser</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="theater" class="theater-teaser reveal">
+      <h2>Fairy Theater</h2>
+      <p class="section-lead">Four-panel comics about fairies who are great at their jobs, yet each a little off somewhere.</p>
+      <a class="theater-teaser-poster" href="theater.html"><img src="../assets/theater/title.jpg" alt="Fairy Theater poster: all the fairies gathered in a moonlit forest" width="1600" height="900" loading="lazy"></a>
+      <ul class="theater-teaser-list" data-toon-latest>
+        <li><a href="theater.html#ep1"><span>Episode 1</span> Aria for a Bunch of Scallions</a></li>
+      </ul>
+      <p class="about-more"><a class="btn ghost" href="theater.html" data-toon-all>See all →</a></p>
+    </section>
+
+    <section id="novel" class="novel reveal">
+      <h2>The Fairy Library</h2>
+      <p class="section-lead">We also publish the fairies' story as a serialized novel (in Korean).</p>
+      <a class="novel-card" href="https://www.munpia.com/novel/detail/633031" target="_blank" rel="noopener">
+        <img src="../assets/novel/cover.jpg" alt="Novel cover: Lumina in glasses with the other fairies beneath the World Tree" width="360" height="480" loading="lazy">
+        <div>
+          <p class="novel-kind">Serialized on Munpia · by Rosendaros · Korean</p>
+          <h3>That Was the World I Had to Tidy Up</h3>
+          <p>Lumina is the file manager of a tiny World Tree that fits in the palm of a hand. Storage is 95% full, and the Gallery, Messenger and Downloads fairies simply will not cooperate with the cleanup.</p>
+          <p class="novel-tags">#drama #AI #family #spirits #comedy</p>
+          <span class="btn primary">Read on Munpia →</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="news" class="news">
+      <h2 class="reveal">News</h2>
+      <p class="section-lead reveal">What the fairies have learned lately.</p>
+      <div class="news-list" data-news>
+        <p class="news-empty">We couldn't load the news. You can find release notes on each fairy's page or on <a href="https://github.com/Morph-house" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section id="promise" class="promise">
+      <h2 class="reveal">Our promise with the fairies</h2>
+      <div class="cards">
+        <div class="card reveal">
+          <h4>One fairy, one job</h4>
+          <p>Each app is narrowed down to a single job, so you know what it does the moment you open it.</p>
+        </div>
+        <div class="card reveal">
+          <h4>On your own device</h4>
+          <p>We use only the permissions we need and keep your data on your device and in your own accounts whenever we can.</p>
+        </div>
+        <div class="card reveal">
+          <h4>Dreamy, yet easy to read</h4>
+          <p>We love screens as lovely as the night sky, but information always stays clear.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <h2>Leave a note for the fairies</h2>
+      <p>Bug reports, ideas and questions are welcome in the Fairy Mailbox. For collaboration, find us on GitHub.</p>
+      <div class="cta">
+        <a class="btn primary" href="board.html">Write to the Fairy Mailbox</a>
+        <a class="btn ghost" href="https://github.com/Morph-house" target="_blank" rel="noopener">Visit GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© <span id="year">2026</span> Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/toons-en.js"></script>
+  <script src="../js/toons.js"></script>
+  <script>
+    (function () {
+      const list = document.querySelector("[data-toon-latest]");
+      if (!list || typeof YDDRASIL_TOONS === "undefined") return;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      list.innerHTML = YDDRASIL_TOONS.slice(-3).reverse().map((t) =>
+        `<li><a href="theater.html#ep${t.no}"><span>Episode ${t.no}</span> ${esc(t.title)}</a></li>`).join("");
+      document.querySelector("[data-toon-all]").textContent = `See all ${YDDRASIL_TOONS.length} episodes →`;
+    })();
+  </script>
+</body>
+</html>

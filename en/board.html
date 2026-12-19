@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairy Mailbox — Yddrasil</title>
+  <meta name="description" content="Fairy Mailbox: a board for leaving ideas, bug reports, questions and thanks for the Yddrasil fairy apps">
+  <meta property="og:title" content="Fairy Mailbox — Yddrasil">
+  <meta property="og:description" content="Leave the fairies a letter with your ideas or anything that's broken.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/board.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/board.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/board.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/board.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/board.html">
+</head>
+<body class="doc-page">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a href="board.html" aria-current="page">Mailbox</a>
+      <a class="lang-switch" href="../board.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main class="doc board">
+    <p class="eyebrow">Fairy Mailbox</p>
+    <h1>Fairy Mailbox</h1>
+    <p class="board-lead">Leave the fairies a letter with your ideas, anything that's broken, your questions or a word of thanks.
+      Every letter is read, and replies are posted right here. Writing in English is fine.</p>
+    <p class="board-admin-bar" data-admin-bar hidden>Admin mode. <button type="button" class="link" data-admin-off>Exit</button></p>
+
+    <details class="board-write" data-write>
+      <summary><span class="btn primary">Write a letter</span></summary>
+      <form data-form novalidate>
+        <div class="board-row">
+          <label>To which fairy?
+            <select name="app" data-app-select required></select>
+          </label>
+          <label>What kind of letter?
+            <select name="kind">
+              <option value="idea">Idea</option>
+              <option value="bug">Something's broken</option>
+              <option value="question">Question</option>
+              <option value="thanks">Thanks</option>
+            </select>
+          </label>
+        </div>
+        <label>Title <input name="title" maxlength="80" required autocomplete="off"></label>
+        <label>Message
+          <textarea name="body" rows="7" maxlength="2000" required
+            placeholder="If something's broken, telling us your phone model, Android version, app version and what you were doing helps us fix it fast."></textarea>
+        </label>
+        <div class="board-row">
+          <label>Name <input name="nick" maxlength="20" placeholder="Anonymous fairy" autocomplete="nickname"></label>
+          <label>Password <input name="password" type="password" minlength="4" maxlength="64" required autocomplete="new-password"
+            placeholder="Used to delete your letter or view a private one"></label>
+        </div>
+        <label class="board-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="board-check"><input type="checkbox" name="secret"> Private (only you and the operator can see it)</label>
+        <p class="board-note">Please don't include personal information like your email or phone number. Public letters can be seen by anyone.
+          What we keep is described in our <a href="privacy.html#board">Privacy Policy</a>.</p>
+        <div class="board-actions">
+          <button class="btn primary" type="submit">Send</button>
+          <span class="board-status" data-form-status role="status"></span>
+        </div>
+      </form>
+    </details>
+
+    <nav class="board-filter" data-filter aria-label="Filter by fairy"></nav>
+    <div class="board-tools-row">
+      <form class="board-search" data-search role="search">
+        <input name="q" type="search" maxlength="50" placeholder="Search titles, messages and names" aria-label="Search letters">
+        <button class="btn ghost" type="submit">Search</button>
+        <button class="link" type="reset" hidden>Clear search</button>
+      </form>
+      <label class="board-check" data-admin-only hidden><input type="checkbox" data-todo> Unanswered only</label>
+    </div>
+    <p class="board-status" data-list-status role="status"></p>
+    <ol class="board-list" data-list></ol>
+    <nav class="board-pager" data-pager aria-label="Pages" hidden></nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/board.js"></script>
+</body>
+</html>

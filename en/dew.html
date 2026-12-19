@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dew Cradle — Yddrasil</title>
+  <meta name="description" content="Dew Cradle: a fairy-raising game where you become the Cradlekeeper of a baby fairy who wakes from a dewdrop in Mimir's pond (v0.1.0 preview)">
+  <meta property="og:title" content="Dew Cradle — the dew fairies">
+  <meta property="og:description" content="Care for them, plan lessons with the neighboring fairies, and after about 35 days send your grown fairy to the World Tree. 60-some endings.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/dew.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/dew.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/dew.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/dew.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/dew.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/dew.html">
+</head>
+<body class="app-page" style="--accent:#A8E6F0">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../dew.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/dew.svg" alt="Dew Cradle icon" width="180" height="180">
+      <div>
+        <p class="fairy-kind">The dew fairies · Fairy-raising game</p>
+        <h1>Dew Cradle <em class="badge" data-release="Morph-house/DewCradle-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">Every dawn, when a drop of dew on the tip of a World Tree leaf falls into Mimir's pond, a baby fairy wakes in the middle of the ripples.
+          Become the Cradlekeeper: care for it, let it learn from the neighboring fairies, and raise it into a fairy who can take charge of an empty branch of the World Tree.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/DewCradle-releases/releases/download/v0.1.0/DewCradle-v0.1.0.apk" data-apk="Morph-house/DewCradle-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" href="https://github.com/Morph-house/DewCradle-releases/releases/latest" target="_blank" rel="noopener">Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="portrait reveal">
+      <h2>Meet the fairies</h2>
+      <figure>
+        <img src="../assets/portraits/dew.jpg" alt="Dew Cradle baby fairies illustration: chubby baby fairies in leaf diapers splashing in a lily-pad cradle. Personality: innocent little troublemakers, unpredictable as they grow, still babies no matter how much they show off." width="900" height="1200" loading="lazy">
+      </figure>
+      <p class="portrait-more"><a href="theater.html?who=dew">See comics featuring the baby fairies →</a></p>
+    </section>
+
+    <section class="reveal">
+      <h2>Take a look</h2>
+      <p class="section-lead">The screenshots show the Korean UI. The game can also be switched to English.</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/shots/dew-cradle.jpg" alt="A fairy in the lily-pad cradle" width="540" height="1088" loading="lazy"><figcaption><b>Lily-pad cradle</b>Feed, bathe, put to bed and play</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/dew-schedule.jpg" alt="Three-slot daily schedule" width="540" height="1088" loading="lazy"><figcaption><b>Three slots a day</b>Choose who to learn from</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/dew-fairy.jpg" alt="The fairy's stats and bonds with teachers" width="540" height="1088" loading="lazy"><figcaption><b>Your fairy</b>Stats and bonds with teachers</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/dew-minigame.jpg" alt="Catch the Droplets mini-game" width="540" height="1088" loading="lazy"><figcaption><b>Catch the Droplets</b>Play together to ease stress</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/dew-worldtree.jpg" alt="World Tree collection" width="540" height="1088" loading="lazy"><figcaption><b>World Tree</b>Meet the fairies who have left</figcaption></figure>
+        <figure class="shot"><img src="../assets/shots/dew-calendar.jpg" alt="Calendar" width="540" height="1088" loading="lazy"><figcaption><b>Calendar</b>When Trova visits and when it's time to leave</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>From the lily-pad cradle to the World Tree</h2>
+      <p class="section-lead">Game time flows with real time. Over about 35 days, your fairy grows from a baby to a child to a grown fairy.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Care</h3><p>Feed, bathe, put to bed, pat and rock the cradle. At night, when the Cradlekeeper sleeps, the fairy tucks in too.</p></div>
+        <div class="feature"><h3>Three slots a day</h3><p>Plan each day with lessons, errands, rest and outings. Lessons cost dew beads, and errands earn them.</p></div>
+        <div class="feature"><h3>Fairy teachers next door</h3><p>Learn wisdom from Mimir, scholarship from Lumina, song from Lyriel, wing-craft from Flit, light from Wisp, handiwork from Irisa and wayfinding from Stariel.</p></div>
+        <div class="feature"><h3>Playtime</h3><p>Ease stress by playing together in mini-games: Catch the Droplets, Skipping Stones and Firefly Hunt.</p></div>
+        <div class="feature"><h3>Full Moon Festival</h3><p>Grown fairies enter the festival contest. Small events and the first snow also visit the pond.</p></div>
+        <div class="feature"><h3>Dress-up</h3><p>Choose your fairy's look at the start, buy cradles, hair ornaments and pond decorations at Irisa's workshop, and clothes from Trova, the wandering fairy.</p></div>
+        <div class="feature"><h3>60-some endings</h3><p>What your fairy learned and who it befriended decide the job it takes on. Some endings are bittersweet, but every fairy finds its place.</p></div>
+        <div class="feature"><h3>World Tree collection</h3><p>Fairies who leave for the World Tree stay in the collection, and a new dewdrop falls into the pond. Half of your remaining dew beads carry over to the next fairy.</p></div>
+      </div>
+      <p class="note">Fairies never die from neglect. When worn out they turn back into dew and sleep, and wake again when you care for them.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>First preview (<span data-release="Morph-house/DewCradle-releases" data-prefix="v">v0.1.0</span>). Numbers and screens may change; fairy alarms, the intro and more are coming in the next version.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Notifications</dt><dd>Lets you know when your fairy is sick or hungry, or when Trova arrives. Up to 3 a day, never during sleeping hours, and you can turn them off in Settings.</dd>
+        <dt>Saves</dt><dd>When you change phones, move your game with an encrypted save file. You can send it straight to Google Drive or Irisa Bridge, and time stands still while it moves.</dd>
+        <dt>Language</dt><dd>Korean and English (choose in Settings)</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=dew&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>Your fairies, collection and records all stay on your device. No account sign-in needed. <a href="privacy.html#dew">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

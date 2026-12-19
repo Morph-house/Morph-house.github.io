@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>공유 이미지 틀</title>
   <meta name="robots" content="noindex">
-  <!-- 요정별 공유(og) 이미지를 만드는 틀. og-card.html?id=stariel 을 1200x630 창으로 열어 찍는다.
+  <!-- 요정별 공유(og) 이미지를 만드는 틀. og-card.html?id=stariel 을 1200x630 창으로 열어 찍는다. 영어판은 &lang=en 을 붙인다.
        찍는 방법은 README의 "공유 이미지" 참고. 내용은 ../js/apps.js 목록에서 가져온다. -->
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
@@ -38,16 +38,17 @@
     <p class="blurb"></p>
   </div>
   <div class="brand"><img src="../assets/logo.svg" alt="" width="40" height="40">Yddrasil</div>
+  <script>if (new URLSearchParams(location.search).get("lang") === "en") document.documentElement.lang = "en";</script>
   <script src="../js/apps.js"></script>
   <script>
     const id = new URLSearchParams(location.search).get("id") || YDDRASIL_APPS[0].id;
     const app = YDDRASIL_APPS.find((a) => a.id === id);
     document.body.style.setProperty("--accent", app.accent);
     document.querySelector(".icon").src = `../assets/${app.id}.svg`;
-    document.querySelector(".kind").textContent = app.kind;
+    document.querySelector(".kind").textContent = YD_KIND(app);
     document.querySelector("h1").textContent = app.name;
-    document.querySelector(".ko").textContent = app.ko;
-    document.querySelector(".blurb").textContent = app.blurb;
+    document.querySelector(".ko").textContent = YD_EN ? "" : app.ko;
+    document.querySelector(".blurb").textContent = YD_BLURB(app);
 
     // 별: 요정마다 같은 자리에 찍히도록 id로 씨앗을 정한다
     let seed = [...app.id].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) >>> 0;
