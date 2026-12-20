@@ -78,6 +78,12 @@ const YDDRASIL_APPS = [
     blurb: "광고와 방해 요소를 걷어 내고 연재물과 긴 글을 읽어요.",
     en: { kind: "Wandering fairy · Web browser", blurb: "Clears away ads and clutter so you can read serials and long articles." },
     repo: "Morph-house/TrovaBrowser-releases", version: "", prefix: "v" },
+  // hub: 요정이 아니라 세계수 자신(요정 앱들을 모아 보는 허브 앱). 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
+  { id: "yddrasil", name: "Yddrasil", ko: "세계수", accent: "#7FD6A4", hub: true,
+    kind: "세계수 · 요정 허브",
+    blurb: "요정 앱들을 한곳에 모아 설치·업데이트를 챙기고, 세계수에서 요정을 만나요.",
+    en: { kind: "The World Tree · Fairy hub", blurb: "Gathers the fairy apps in one place, keeps them updated, and lets you meet the fairies on the World Tree." },
+    repo: "Morph-house/Yddrasil-releases", version: "0.1.0", prefix: "v" },
 ];
 
 (function () {
@@ -93,7 +99,7 @@ const YDDRASIL_APPS = [
     const toAnchor = menu.dataset.fairyMenu === "anchor";
     const listId = `fairy-menu-${n}`;
     const items = apps.map((a) =>
-      `<a${a.wanderer ? ' class="fairy-menu-wanderer"' : ""} href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
+      `<a${a.wanderer || a.hub ? ` class="fairy-menu-${a.hub ? "hub" : "wanderer"}"` : ""} href="${toAnchor ? "#" + a.id : a.id + ".html"}" style="--accent:${a.accent}"${a.id === here ? ' aria-current="page"' : ""}>` +
       `${icon(a, 36)}<span>${esc(a.name)}<small>${esc(YD_KIND(a).split(" · ").pop())}</small></span></a>`).join("");
     const all = toAnchor ? "" :
       `<a class="fairy-menu-all" href="./#fairies">${YD_T("모든 요정 한눈에 보기 →", "See all fairies →")}</a>` +
@@ -114,15 +120,21 @@ const YDDRASIL_APPS = [
     });
   });
 
-  // 홈의 요정 격자: 세계수 요정들 + 새싹 자리, 그 아래 따로 떠돌이 요정
-  const tree = apps.filter((a) => !a.wanderer);
+  // 홈의 요정 격자: 세계수 요정들 + 새싹 자리, 그 아래 따로 떠돌이 요정, 맨 아래 세계수(허브 앱)
+  const tree = apps.filter((a) => !a.wanderer && !a.hub);
   const wanderers = apps.filter((a) => a.wanderer);
+  const hubs = apps.filter((a) => a.hub);
   const card = (a) =>
-    `<a class="fairy-card reveal${a.wanderer ? " wanderer" : ""}" id="${a.id}" href="${a.id}.html" style="--accent:${a.accent}">` +
+    `<a class="fairy-card reveal${a.wanderer ? " wanderer" : ""}${a.hub ? " hub" : ""}" id="${a.id}" href="${a.id}.html" style="--accent:${a.accent}">` +
     `${icon(a, 96)}<p class="fairy-kind">${esc(YD_KIND(a))}</p>` +
     `<h3>${esc(a.name)}</h3>${YD_EN ? "" : `<p class="fairy-ko">${esc(a.ko)}</p>`}` +
     `<p class="fairy-blurb">${esc(YD_BLURB(a))}</p>${badge(a)}</a>`;
   document.querySelectorAll("[data-fairy-grid]").forEach((grid) => {
+    // afterend 로 넣으므로 나중에 넣은 것이 위로 온다: 떠돌이 요정 다음에 세계수
+    if (hubs.length) grid.insertAdjacentHTML("afterend",
+      `<div class="wanderers hubs"><h3 class="reveal">${YD_T("요정들이 모이는 세계수", "The World Tree, where the fairies gather")}</h3>` +
+      `<p class="section-lead reveal">${YD_T("가지마다 사는 요정들을 한곳에서 만나고, 새 버전과 이어진 요정까지 챙겨요.", "Meet every fairy on its branch in one place, and keep track of new versions and how they work together.")}</p>` +
+      `<div class="fairy-grid">${hubs.map(card).join("")}</div></div>`);
     if (wanderers.length) grid.insertAdjacentHTML("afterend",
       `<div class="wanderers"><h3 class="reveal">${YD_T("세계수 밖을 떠도는 요정", "Fairies who wander beyond the World Tree")}</h3>` +
       `<p class="section-lead reveal">${YD_T("가지 없이 세계수 사이와 웹의 바다를 떠돌며 일하는 요정이에요.", "They have no branch of their own; they roam between the boughs and across the sea of the web.")}</p>` +

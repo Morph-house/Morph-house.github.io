@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yddrasil — 요정들이 모이는 세계수</title>
+  <meta name="description" content="Yddrasil: 세계수의 요정 앱들을 한곳에 모아 보는 허브 앱. 설치·업데이트를 챙기고, 공식 배포판인지 확인하고, 밤하늘 세계수에서 요정을 만나요.">
+  <meta property="og:title" content="Yddrasil — 요정들이 모이는 세계수">
+  <meta property="og:description" content="가지마다 사는 요정들을 한 그루 나무에서 만나는 허브 앱.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/yddrasil.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/yddrasil.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/yddrasil.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/yddrasil.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/yddrasil.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/yddrasil.html">
+</head>
+<body class="app-page" style="--accent:#7FD6A4">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+      <a class="lang-switch" href="en/yddrasil.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/yddrasil.svg" alt="Yddrasil 아이콘: 밤빛 숲색 바탕에 둥근 잎 세 덩이와 줄기, 뿌리로 그린 작은 세계수와 별 두 개" width="180" height="180">
+      <div>
+        <p class="fairy-kind">세계수 · 요정 허브</p>
+        <h1>Yddrasil <span>세계수</span> <em class="badge" data-release="Morph-house/Yddrasil-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">가지마다 요정이 하나씩 사는 세계수, 그 나무 자체가 앱이 되었어요.
+          흩어져 있던 요정 앱들을 한곳에 모아 설치와 업데이트를 챙기고, 밤하늘 아래 세계수를 오르며 요정들을 만나요.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Yddrasil-releases/releases/download/v0.1.0/Yddrasil-v0.1.0.apk" data-apk="Morph-house/Yddrasil-releases" rel="noopener">APK 내려받기</a>
+          <a class="btn ghost" data-release-page="Morph-house/Yddrasil-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>요정들을 한눈에</h2>
+      <p class="section-lead">요정 앱이 늘어나도, 무엇이 깔려 있고 무엇이 새로 나왔는지 한 화면에서 봐요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>설치 현황</h3><p>요정 앱마다 설치 여부와 버전을 보여 줘요. 깔려 있으면 바로 열고, 아직 만나지 못한 요정은 받으러 갈 수 있어요.</p></div>
+        <div class="feature"><h3>업데이트 확인</h3><p>새 버전이 나온 요정을 알려 주고, 누르면 그 요정의 소개 페이지에서 최신 APK를 받아요. 앱을 켤 때와 새로고침 버튼을 누를 때 확인해요.</p></div>
+        <div class="feature"><h3>공식 배포판 확인</h3><p>설치된 요정 앱의 서명을 공식 배포판의 인증서와 맞춰 봐요. 이름만 같은 다른 앱이면 경고해 줘요.</p></div>
+        <div class="feature"><h3>이어진 요정</h3><p>요정 카드를 펼치면 그 요정이 어떤 요정과 손잡고 일하는지 보여 줘요. 짝이 되는 앱이 없으면 무엇을 깔면 되는지 알려 줘요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>세계수를 오르며</h2>
+      <p class="section-lead">별빛으로 그린 나무를 뿌리부터 우듬지까지 올라가며 요정들을 만나요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>가지마다 요정</h3><p>먼저 온 요정일수록 아래 가지에 살아요. 뿌리 아래에는 미미르의 지혜의 샘과 픽시의 오락실이, 우듬지 위로는 떠돌이 트로바가 지나가요.</p></div>
+        <div class="feature"><h3>만난 요정은 빛나요</h3><p>설치한 요정은 금빛 빛무리 속에서 둥실거리고, 아직 만나지 못한 요정은 흑백으로 조용히 기다려요.</p></div>
+        <div class="feature"><h3>요정의 말</h3><p>요정을 누르면 사는 곳과 함께 말풍선이 한 글자씩 써져요. 누를 때마다 다른 이야기를 들려줘요.</p></div>
+        <div class="feature"><h3>빛줄기로 이어진 연동</h3><p>이미 이어진 요정은 잎빛 실선, 준비 중인 연동은 금빛 점선으로 나무 위에 그려져요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>첫 버전이에요. 세계수에서 고른 요정과 미미르의 대화 창으로 바로 이야기하는 기능을 준비하고 있어요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>인터넷</dt><dd>요정 앱들의 최신 버전을 확인할 때만 이 홈페이지에 한 번 물어요. 기기나 사용자 정보는 보내지 않아요.</dd>
+        <dt>광고</dt><dd>Yddrasil에는 광고가 없어요.</dd>
+        <dt>언어</dt><dd>한국어, 영어</dd>
+        <dt>의견</dt><dd>바라는 점이나 고장 난 곳은 <a href="board.html?app=yddrasil&amp;write">요정 우체통</a>에 남겨 주세요.</dd>
+        <dt>데이터</dt><dd>계정이 없고, 어떤 요정 앱이 깔려 있는지는 기기 안에서만 확인해요. <a href="privacy.html#yddrasil">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="board.html">요정 우체통</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="js/apps.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/version.js"></script>
+</body>
+</html>

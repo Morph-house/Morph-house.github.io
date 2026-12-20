@@ -245,8 +245,8 @@
         `<a class="tree-node" href="#lore-${a.id}" style="--accent:${a.accent}">` +
         `<img src="assets/${a.id}.svg" alt="" width="56" height="56">` +
         `<span><b>${esc(a.name)}</b><small>${esc(PLACE[a.id] || a.kind.split(" · ")[0])}</small></span></a>`;
-      const branches = YDDRASIL_APPS.filter((a) => !a.wanderer && !ROOTS.includes(a.id)).reverse();
-      const roots = YDDRASIL_APPS.filter((a) => !a.wanderer && ROOTS.includes(a.id));
+      const branches = YDDRASIL_APPS.filter((a) => !a.wanderer && !a.hub && !ROOTS.includes(a.id)).reverse();
+      const roots = YDDRASIL_APPS.filter((a) => !a.wanderer && !a.hub && ROOTS.includes(a.id));
       // 떠돌이 요정은 가지 없이 나무 옆에 따로 둔다 (선으로 잇지 않음).
       const wanderers = YDDRASIL_APPS.filter((a) => a.wanderer);
       const roam = (a) =>

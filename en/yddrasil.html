@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yddrasil — The World Tree where the fairies gather</title>
+  <meta name="description" content="Yddrasil: a hub app that gathers the World Tree's fairy apps in one place. Keep them installed and updated, check they are official builds, and meet the fairies on a starlit World Tree.">
+  <meta property="og:title" content="Yddrasil — The World Tree where the fairies gather">
+  <meta property="og:description" content="A hub app where you meet every fairy on the branches of one tree.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/yddrasil.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/yddrasil.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/yddrasil.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/yddrasil.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/yddrasil.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/yddrasil.html">
+</head>
+<body class="app-page" style="--accent:#7FD6A4">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../yddrasil.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/yddrasil.svg" alt="Yddrasil icon: a small World Tree of three round leaf clusters, a trunk and roots, with two stars, on a night-forest background" width="180" height="180">
+      <div>
+        <p class="fairy-kind">The World Tree · Fairy hub</p>
+        <h1>Yddrasil <em class="badge" data-release="Morph-house/Yddrasil-releases" data-prefix="v">v0.1.0</em></h1>
+        <p class="lead">The World Tree, where a fairy lives on every branch, has become an app of its own.
+          It gathers the scattered fairy apps in one place, keeps track of installs and updates, and lets you climb a starlit tree to meet the fairies.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Morph-house/Yddrasil-releases/releases/download/v0.1.0/Yddrasil-v0.1.0.apk" data-apk="Morph-house/Yddrasil-releases" rel="noopener">Download APK</a>
+          <a class="btn ghost" data-release-page="Morph-house/Yddrasil-releases" target="_blank" rel="noopener" hidden>Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Please read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Every fairy at a glance</h2>
+      <p class="section-lead">However many fairy apps there are, see what is installed and what is new on one screen.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>What's installed</h3><p>Shows whether each fairy app is installed and which version. Open the ones you have, and go get the fairies you have not met yet.</p></div>
+        <div class="feature"><h3>Update check</h3><p>Tells you which fairies have a new version; tap to get the latest APK from that fairy's page. It checks when you open the app and when you tap refresh.</p></div>
+        <div class="feature"><h3>Official build check</h3><p>Compares each installed fairy app's signature with the official release certificate, and warns you if an app only shares the name.</p></div>
+        <div class="feature"><h3>Linked fairies</h3><p>Expand a fairy's card to see which fairies it works with. If a partner app is missing, it tells you what to install.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Climbing the World Tree</h2>
+      <p class="section-lead">Climb a tree drawn in starlight, from the roots to the crown, and meet the fairies on the way.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>A fairy on every branch</h3><p>The earlier a fairy arrived, the lower its branch. Below the roots lie Mimir's spring of wisdom and Pixie's arcade, and Trova the wanderer drifts above the crown.</p></div>
+        <div class="feature"><h3>Fairies you've met glow</h3><p>Installed fairies bob in a golden halo; the ones you have not met yet wait quietly in black and white.</p></div>
+        <div class="feature"><h3>What the fairies say</h3><p>Tap a fairy to see where it lives and a speech bubble that types out one letter at a time. Each tap brings another story.</p></div>
+        <div class="feature"><h3>Links drawn in light</h3><p>Fairies that already work together are joined by leaf-green lines; links still in the works are drawn as golden dashes.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>This is the first version. Next, we are preparing a way to talk with the fairy you pick on the tree, right in Mimir's chat window.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Internet</dt><dd>Used only to ask this website once for the fairy apps' latest versions. No device or personal information is sent.</dd>
+        <dt>Ads</dt><dd>Yddrasil has no ads.</dd>
+        <dt>Language</dt><dd>Korean, English</dd>
+        <dt>Feedback</dt><dd>Leave ideas or bug reports in the <a href="board.html?app=yddrasil&amp;write">Fairy Mailbox</a>.</dd>
+        <dt>Data</dt><dd>There is no account, and which fairy apps are installed is checked only on your device. <a href="privacy.html#yddrasil">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" role="img" aria-label="Yddrasil">
+<!-- Yddrasil 앱 아이콘(Yddrasil 저장소 app/src/main/res/drawable/ic_launcher_foreground.xml, 배경 #0E1A17)에서 런처에 보이는 가운데 72dp만 남김 -->
+<defs><clipPath id="yd-clip"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath></defs>
+<g clip-path="url(#yd-clip)">
+  <rect x="0" y="0" width="108" height="108" fill="#0E1A17"/>
+  <!-- 세계수: 둥근 잎 세 덩이와 줄기, 뿌리 -->
+  <circle cx="54" cy="39" r="13" fill="#7FD6A4"/>
+  <circle cx="40" cy="47" r="11" fill="#5DBF88"/>
+  <circle cx="68" cy="47" r="11" fill="#5DBF88"/>
+  <path fill="#E8D9B0" d="M51,50h6v20h-6z"/>
+  <path fill="#E8D9B0" d="M51,68l-12,10h5l10,-7l10,7h5l-12,-10z"/>
+  <circle cx="74" cy="30" r="2" fill="#FFF4C8"/>
+  <circle cx="33" cy="31.5" r="1.5" fill="#FFF4C8"/>
+</g>
+</svg>
