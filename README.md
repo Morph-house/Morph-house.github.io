@@ -18,7 +18,7 @@ board.html        요정 우체통: 게시판 (js/board.js, 서버는 functions/
 en/               영문판. 위 페이지와 같은 이름의 영어 페이지 (아래 "영문판" 참고)
 
 js/apps.js        요정 목록. 위쪽 "요정들" 메뉴, 홈 요정 격자, 상세 페이지 아래 이전·다음 링크를 여기서 그림
-js/version.js     GitHub 릴리스에서 버전 배지, APK 링크, 홈의 "새 소식"을 받아 와 채움 (10분 캐시)
+js/version.js     /api/versions(안 되면 GitHub)에서 버전 배지, APK 링크, 홈의 "새 소식"을 받아 와 채움 (10분 캐시)
 js/script.js      별·빛가루 배경, 스크롤 등장 효과
 js/toons.js       요정 극장 만화 목록 (제목, 소개, 나오는 요정, 대사). 새 화는 맨 아래에 더함
 js/toons-en.js    요정 극장 영어 대본 (toons.js 와 같은 순서). 영문판에서만 toons.js 앞에 불러옴
@@ -29,6 +29,7 @@ css/app.css       상세 페이지 스타일 (스크린샷 갤러리 .shots 포�
 css/board.css     요정 우체통 스타일
 
 functions/api/board/[[path]].js   요정 우체통 API (Cloudflare Pages Functions)
+functions/api/versions.js         요정 버전 API: GitHub 릴리스를 서버가 대신 읽어 10분 저장. 홈페이지와 Yddrasil 앱이 씀 (새 요정은 REPOS에 더함)
 assets/           로고, 앱 아이콘(<id>.svg), 스크린샷(shots/), 공유 이미지(og/<id>.jpg, 영어 og/en/<id>.jpg)
 assets/theater/   만화 그림: ep<번호>-<이름>.jpg (원본 PNG를 1080px로), ep<번호>-<이름>-thumb.jpg (첫 칸, 640×202)
 tools/og-card.html    요정별 공유 이미지를 찍는 틀

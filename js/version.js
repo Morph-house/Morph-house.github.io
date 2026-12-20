@@ -1,17 +1,59 @@
-// 요정 버전 표시, 내려받기 링크, 홈의 "새 소식": GitHub 릴리스 목록을 저장소마다 한 번만 읽어서 함께 쓴다.
-// 읽은 목록은 10분 동안 sessionStorage에 두어 페이지를 옮겨 다녀도 다시 묻지 않는다 (GitHub API는 시간당 60번 제한).
+// 요정 버전 표시, 내려받기 링크, 홈의 "새 소식": 요정 릴리스 목록을 한 번만 읽어서 함께 쓴다.
+// 먼저 이 사이트의 /api/versions (functions/api/versions.js: 서버가 GitHub을 대신 읽어 10분 저장)에서 모든 요정을 한 번에 받는다.
+// 그게 안 되면(로컬 파일로 열었을 때 등) 예전처럼 GitHub API에 저장소마다 직접 묻는다 (시간당 60번 제한).
+// 읽은 목록은 10분 동안 sessionStorage에 두어 페이지를 옮겨 다녀도 다시 묻지 않는다.
 // 가져오기에 실패하면 HTML에 적힌 기본 값(버전, 링크, 소식 자리의 안내 문구)을 그대로 둔다.
 (function () {
   const TTL = 10 * 60 * 1000;
+  // github.io 에는 서버가 없어서 pages.dev 의 API를 부른다 (board.js 와 같음)
+  const API = (location.hostname.endsWith('pages.dev') || location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+    ? '' : 'https://morph-house-github-io.pages.dev') + '/api/versions';
   const cache = new Map();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  async function load(repo) {
-    const key = 'yd-releases:' + repo;
+  function saved(key) {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(key));
-      if (saved && Date.now() - saved.t < TTL) return saved.list;
+      const v = JSON.parse(sessionStorage.getItem(key));
+      if (v && Date.now() - v.t < TTL) return v.data;
     } catch (e) { /* 저장된 값이 없거나 깨짐 */ }
+    return undefined;
+  }
+  function save(key, data) {
+    try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), data })); } catch (e) { /* 저장 공간 없음 */ }
+  }
+
+  // 모든 요정의 릴리스 목록 { repo: [...] | null }. 실패하면 null
+  let all;
+  function loadAll() {
+    if (!all) {
+      all = (async () => {
+        const hit = saved('yd-versions');
+        if (hit) return hit;
+        try {
+          const res = await fetch(API);
+          if (!res.ok) throw new Error(String(res.status));
+          const data = (await res.json()).releases;
+          save('yd-versions', data);
+          return data;
+        } catch (e) {
+          return null;
+        }
+      })();
+    }
+    return all;
+  }
+
+  async function load(repo) {
+    const data = await loadAll();
+    const list = data && data[repo];
+    return Array.isArray(list) ? list : loadDirect(repo);
+  }
+
+  // API에 없거나 못 읽은 저장소만 GitHub에 직접 묻는다
+  async function loadDirect(repo) {
+    const key = 'yd-releases:' + repo;
+    const hit = saved(key);
+    if (hit) return hit;
     try {
       const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=5`, {
         headers: { Accept: 'application/vnd.github+json' }
@@ -25,7 +67,7 @@
         body: (r.body || '').slice(0, 800),
         apk: ((r.assets || []).find((a) => a.name.endsWith('.apk')) || {}).browser_download_url || null
       }));
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), list })); } catch (e) { /* 저장 공간 없음 */ }
+      save(key, list);
       return list;
     } catch (e) {
       return null;
