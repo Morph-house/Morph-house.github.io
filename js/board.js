@@ -70,7 +70,7 @@
   select.innerHTML = `<option value="">${T("요정을 골라 주세요", "Choose a fairy")}</option>` +
     apps.map((a) => `<option value="${a.id}">${esc(a.name)}${a.ko && !EN ? " · " + esc(a.ko) : ""}</option>`).join("");
   select.value = state.app;
-  if (state.app) $("[data-write]").open = params.has("write");
+  if (params.has("write")) $("[data-write]").open = true;
 
   const filter = $("[data-filter]");
   filter.innerHTML = [`<a href="board.html" data-app="">${T("모두", "All")}</a>`,

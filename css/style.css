@@ -172,6 +172,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 96px 20px; }
 /* 연락 */
 .contact { text-align: center; }
 .contact p { color: var(--muted); margin: 0 0 28px; }
+.contact .cta { justify-content: center; }
 
 .footer {
   display: flex; justify-content: center; align-items: center; gap: 10px;
