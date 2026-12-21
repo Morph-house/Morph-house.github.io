@@ -369,14 +369,16 @@
 
     <section id="prismel" class="app-policy" style="--accent:#9D8CFF">
       <h2><img src="../assets/prismel.svg" alt="" width="36" height="36"> 11. Prismel</h2>
-      <p>A photo editor that adds filters, adjustments, crops, frames and cover-ups to photos on your device, then saves and shares them. It works without servers or accounts, and photos and edits are never sent off the device. The internet is used for ads, and Google ML Kit, which finds faces and license plates, may send device information and usage statistics.</p>
+      <p>A photo editor that adds filters, adjustments, local edits, crops, frames and cover-ups to photos on your device, then saves and shares them. It works without servers or accounts, and photos and edits are never sent off the device. The internet is used to receive ads and to download the model that finds subjects, and Google ML Kit, which analyzes photos on your device, may send device information and usage statistics.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
         <tbody>
           <tr><td>Photos on your device</td><td>Recent photo list, editing preview</td><td>Originals stay in your gallery. The app only reads them and never changes or deletes the originals</td></tr>
           <tr><td>Photo details (date taken, camera model)</td><td>Date stamp; copying date taken and model into saved photos</td><td>Inside the saved photo. Location data such as GPS is not copied</td></tr>
-          <tr><td>Edits (filters, adjustment values, crop, frame, cover-up brush strokes)</td><td>Preview, undo and redo</td><td>Kept only in app memory while editing, and gone when you close the photo</td></tr>
+          <tr><td>Edits (filters, adjustment values, local edit values and painted areas, crop, frame, cover-up brush strokes)</td><td>Preview, undo and redo</td><td>Kept only in app memory while editing, and gone when you close the photo</td></tr>
           <tr><td>Positions of automatically found faces and license plates (including text read from the photo to recognize plates)</td><td>Automatic cover-ups (see "Finding faces and plates automatically" below)</td><td>Positions are kept only in app memory while editing, and gone when you close the photo. The text is not kept after checking whether it is a plate</td></tr>
+          <tr><td>Brightness and colors of the photo, type of scene (portrait, food, sky and so on), face size</td><td>Fairy's first touch (see "Fairy's first touch and local edits" below)</td><td>Used only to choose the adjustments and not kept. The chosen adjustments become part of the edits above</td></tr>
+          <tr><td>Automatically found sky, people and subject areas (including face positions used to tell people apart from other subjects)</td><td>Local edits (see "Fairy's first touch and local edits" below)</td><td>Areas are kept only in app memory while editing, and gone when you close the photo. Face positions are not kept after checking whether a subject is a person</td></tr>
           <tr><td>Edited photos</td><td>Saving, sharing</td><td><code>Pictures/Prismel</code> in your gallery when saved. Temporary files made for sharing are kept in the app cache and deleted at the next save or share</td></tr>
           <tr><td>Editing history (number of saves to the gallery, daily counts for the last 30 days, time of the last save, how often each filter and frame was used, how often cover-ups were used)</td><td>Chatting with Prismel (see "Mimir fairy chat" below)</td><td>The app's private storage on your device. Only counts are recorded when you save to the gallery; photos, file names, adjustment values and covered areas are not</td></tr>
           <tr><td>Photo counts (photos on your device, photos taken today and in the last 7 days, photos saved with Prismel)</td><td>Chatting with Prismel</td><td>Counted when needed and not stored</td></tr>
@@ -385,7 +387,7 @@
       </table>
       <ul>
         <li><strong>Photo permission</strong>: requests photo read access to show your recent photos. On Android 14 and later you can allow only some photos, and if you decline, the app opens only photos you pick with the system photo picker, which needs no permission.</li>
-        <li><strong>Internet</strong>: used to receive ads, and may be used by Google ML Kit (below) to send device information and usage statistics. Photos, photo details and edits are never sent to us, to ad services or to Google ML Kit servers.</li>
+        <li><strong>Internet</strong>: used to receive ads, and by Google Play services to download a model the first time you find people or subjects in local edits. It may also be used by Google ML Kit (below) to send device information and usage statistics. Photos, photo details and edits are never sent to us, to ad services or to Google ML Kit servers.</li>
         <li><strong>Sharing</strong>: when you tap Share, only the edited photo file is passed to the app you choose. What happens after that follows the receiving app's policy.</li>
         <li><strong>Device backup</strong>: settings like the app theme and your editing history may be included in Android device backup if you have it on. The app doesn't keep copies of your photos.</li>
       </ul>
@@ -395,6 +397,15 @@
         <li>Only when you tap the button that finds faces and plates on the cover-up screen, the app looks for the positions of faces and vehicle license plates in the photo you are editing. Google ML Kit, built into the app, does this on your device; the photo and the results are never sent off the device.</li>
         <li>The app only finds where faces are. It does not identify people or compare faces, and it does not store face information.</li>
         <li>Google ML Kit may send device and app information and usage statistics (errors, performance and so on) to Google. For details, see the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</li>
+      </ul>
+
+      <h3>Fairy's first touch and local edits (Google ML Kit)</h3>
+      <ul>
+        <li><strong>Fairy's first touch</strong>: only when you tap "Fairy's first touch", the app looks at the brightness, colors, type of scene and face size in the photo you are editing to choose adjustments and a filter.</li>
+        <li><strong>Local edits</strong>: only when you pick the sky, people or subject, the app finds that area in the photo you are editing. The app finds the sky with its own calculation, and uses Google ML Kit to find people and subjects. A subject with a face is treated as a person.</li>
+        <li>All of this is done on your device; the photo and the results are never sent off the device. The app only looks at the size and position of faces. It does not identify people or compare faces.</li>
+        <li>The model that finds people and subjects is not built into the app, so Google Play services downloads it over the internet the first time you use it. Your photo is not sent.</li>
+        <li>The device and app information and usage statistics Google ML Kit may send are the same as in "Finding faces and plates automatically" above.</li>
       </ul>
 
       <h3>Mimir fairy chat</h3>
