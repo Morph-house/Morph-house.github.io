@@ -30,7 +30,7 @@
   <main class="doc">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy Policy</h1>
-    <p class="doc-meta">Effective December 21, 2026</p>
+    <p class="doc-meta">Effective December 22, 2026</p>
 
     <p>Yddrasil ("we") makes Android apps ("the apps") including Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade and Cadence.
       This policy explains what information each app handles, where it is kept and who it is shared with.
@@ -369,13 +369,14 @@
 
     <section id="prismel" class="app-policy" style="--accent:#9D8CFF">
       <h2><img src="../assets/prismel.svg" alt="" width="36" height="36"> 11. Prismel</h2>
-      <p>A photo editor that adds filters, adjustments, crops, frames and cover-ups to photos on your device, then saves and shares them. It works without servers or accounts, and photos and edits are never sent off the device. The internet is used only for ads.</p>
+      <p>A photo editor that adds filters, adjustments, crops, frames and cover-ups to photos on your device, then saves and shares them. It works without servers or accounts, and photos and edits are never sent off the device. The internet is used for ads, and Google ML Kit, which finds faces and license plates, may send device information and usage statistics.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
         <tbody>
           <tr><td>Photos on your device</td><td>Recent photo list, editing preview</td><td>Originals stay in your gallery. The app only reads them and never changes or deletes the originals</td></tr>
           <tr><td>Photo details (date taken, camera model)</td><td>Date stamp; copying date taken and model into saved photos</td><td>Inside the saved photo. Location data such as GPS is not copied</td></tr>
           <tr><td>Edits (filters, adjustment values, crop, frame, cover-up brush strokes)</td><td>Preview, undo and redo</td><td>Kept only in app memory while editing, and gone when you close the photo</td></tr>
+          <tr><td>Positions of automatically found faces and license plates (including text read from the photo to recognize plates)</td><td>Automatic cover-ups (see "Finding faces and plates automatically" below)</td><td>Positions are kept only in app memory while editing, and gone when you close the photo. The text is not kept after checking whether it is a plate</td></tr>
           <tr><td>Edited photos</td><td>Saving, sharing</td><td><code>Pictures/Prismel</code> in your gallery when saved. Temporary files made for sharing are kept in the app cache and deleted at the next save or share</td></tr>
           <tr><td>Editing history (number of saves to the gallery, daily counts for the last 30 days, time of the last save, how often each filter and frame was used, how often cover-ups were used)</td><td>Chatting with Prismel (see "Mimir fairy chat" below)</td><td>The app's private storage on your device. Only counts are recorded when you save to the gallery; photos, file names, adjustment values and covered areas are not</td></tr>
           <tr><td>Photo counts (photos on your device, photos taken today and in the last 7 days, photos saved with Prismel)</td><td>Chatting with Prismel</td><td>Counted when needed and not stored</td></tr>
@@ -384,9 +385,16 @@
       </table>
       <ul>
         <li><strong>Photo permission</strong>: requests photo read access to show your recent photos. On Android 14 and later you can allow only some photos, and if you decline, the app opens only photos you pick with the system photo picker, which needs no permission.</li>
-        <li><strong>Internet</strong>: used only to receive ads. Photos, photo details and edits are never sent to us or to ad services.</li>
+        <li><strong>Internet</strong>: used to receive ads, and may be used by Google ML Kit (below) to send device information and usage statistics. Photos, photo details and edits are never sent to us, to ad services or to Google ML Kit servers.</li>
         <li><strong>Sharing</strong>: when you tap Share, only the edited photo file is passed to the app you choose. What happens after that follows the receiving app's policy.</li>
         <li><strong>Device backup</strong>: settings like the app theme and your editing history may be included in Android device backup if you have it on. The app doesn't keep copies of your photos.</li>
+      </ul>
+
+      <h3>Finding faces and plates automatically (Google ML Kit)</h3>
+      <ul>
+        <li>Only when you tap the button that finds faces and plates on the cover-up screen, the app looks for the positions of faces and vehicle license plates in the photo you are editing. Google ML Kit, built into the app, does this on your device; the photo and the results are never sent off the device.</li>
+        <li>The app only finds where faces are. It does not identify people or compare faces, and it does not store face information.</li>
+        <li>Google ML Kit may send device and app information and usage statistics (errors, performance and so on) to Google. For details, see the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</li>
       </ul>
 
       <h3>Mimir fairy chat</h3>
