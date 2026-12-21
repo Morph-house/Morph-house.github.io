@@ -377,14 +377,26 @@
           <tr><td>Photo details (date taken, camera model)</td><td>Date stamp; copying date taken and model into saved photos</td><td>Inside the saved photo. Location data such as GPS is not copied</td></tr>
           <tr><td>Edits (filters, adjustment values, crop, frame, cover-up brush strokes)</td><td>Preview, undo and redo</td><td>Kept only in app memory while editing, and gone when you close the photo</td></tr>
           <tr><td>Edited photos</td><td>Saving, sharing</td><td><code>Pictures/Prismel</code> in your gallery when saved. Temporary files made for sharing are kept in the app cache and deleted at the next save or share</td></tr>
-          <tr><td>Settings (app theme, whether ad removal was purchased)</td><td>Display and showing ads</td><td>The app's private storage on your device</td></tr>
+          <tr><td>Editing history (number of saves to the gallery, daily counts for the last 30 days, time of the last save, how often each filter and frame was used, how often cover-ups were used)</td><td>Chatting with Prismel (see "Mimir fairy chat" below)</td><td>The app's private storage on your device. Only counts are recorded when you save to the gallery; photos, file names, adjustment values and covered areas are not</td></tr>
+          <tr><td>Photo counts (photos on your device, photos taken today and in the last 7 days, photos saved with Prismel)</td><td>Chatting with Prismel</td><td>Counted when needed and not stored</td></tr>
+          <tr><td>Settings (app theme, background motion, splash screen, whether ad removal was purchased)</td><td>Display and showing ads</td><td>The app's private storage on your device</td></tr>
         </tbody>
       </table>
       <ul>
         <li><strong>Photo permission</strong>: requests photo read access to show your recent photos. On Android 14 and later you can allow only some photos, and if you decline, the app opens only photos you pick with the system photo picker, which needs no permission.</li>
         <li><strong>Internet</strong>: used only to receive ads. Photos, photo details and edits are never sent to us or to ad services.</li>
         <li><strong>Sharing</strong>: when you tap Share, only the edited photo file is passed to the app you choose. What happens after that follows the receiving app's policy.</li>
-        <li><strong>Device backup</strong>: settings like the app theme may be included in Android device backup if you have it on. The app doesn't keep copies of your photos.</li>
+        <li><strong>Device backup</strong>: settings like the app theme and your editing history may be included in Android device backup if you have it on. The app doesn't keep copies of your photos.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble on the photo-picking screen to chat with Prismel inside Mimir. So that Prismel can answer knowing your photo counts and editing history, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time, the photo permission status, the photo counts in the table above, the number of saves to the gallery (total, today, last 7 days) and the time of the last save, the names and counts of your most used filters and frames (up to 3 each), and how often cover-ups were used. If you declined the photo permission, only photos saved with Prismel are counted.</li>
+        <li><strong>What is not passed</strong>: the photos themselves, photo file names, where photos were taken.</li>
+        <li><strong>When it is passed</strong>: when you tap the speech bubble to open the chat, and once when the bubble first appears after you start the app, so the first reply can be prepared quickly. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+        <li>The editing history stays on your device even without the Mimir app. It is deleted when you clear Prismel's storage in the device's app info or uninstall the app.</li>
       </ul>
 
       <h3>Ads (Google AdMob)</h3>
