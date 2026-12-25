@@ -71,7 +71,7 @@ const YDDRASIL_APPS = [
     kind: "걸음 요정 · 하루 리듬 코치",
     blurb: "걸음·심박·수면으로 하루 리듬을 가꾸고, 걸으며 꽃을 모아요.",
     en: { kind: "Step fairy · Daily rhythm coach", blurb: "Tend your daily rhythm with steps, heart rate and sleep, and collect flowers as you walk." },
-    repo: "Morph-house/Cadence-releases", version: "", prefix: "v" },
+    repo: "Morph-house/Cadence-releases", version: "0.1.0", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",
