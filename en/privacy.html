@@ -552,6 +552,7 @@
           <tr><td>Prayers, reflections and memos, follow-up prayers and answers, linked verse references, prayer groups, favorites, chapters read</td><td>My notes, note markers on verses, note search, reading through</td><td>The app's private database on the device</td></tr>
           <tr><td>Reading place, settings (text size, theme, app lock, reminder time, etc.)</td><td>Continue reading, screens and behavior</td><td>The app's private storage on the device</td></tr>
           <tr><td>Exported notes file (JSON)</td><td>Restoring notes on a new phone</td><td>A location you choose. Not encrypted</td></tr>
+          <tr><td>Bible readings voiced by Mimir</td><td>Replaying Read aloud quickly</td><td>The app's cache on the device (up to 300 MB; least recently used is removed first)</td></tr>
         </tbody>
       </table>
       <ul>
@@ -563,6 +564,21 @@
         <li><strong>Export and restore</strong>: Files are created or read only when you do it yourself. You choose the location with the Android file picker, so no storage permission is needed. The file is not encrypted, so keep it safe.</li>
         <li><strong>Copy and share</strong>: Only the verses you select are sent, to the clipboard or to an app you choose. After that, the receiving app's policy applies.</li>
         <li><strong>Ads and payments</strong>: None.</li>
+      </ul>
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble to chat with Eliora inside Mimir. So that Eliora can answer knowing your reading progress, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: today's date, where you are reading through (book, chapter, verse), the number of chapters read, and the number of books finished.</li>
+        <li><strong>What is not passed</strong>: the content or number of your prayers, reflections and memos, prayer groups, favorites, settings.</li>
+        <li><strong>When</strong>: when you tap the bubble to open the chat, and once when the bubble first appears so the first reply is ready sooner. If the Mimir app is not installed, nothing is passed.</li>
+      </ul>
+      <h3>Read aloud (Mimir voice)</h3>
+      <ul>
+        <li>When you turn on Read aloud, the Bible text to be read is sent to the Mimir app sentence by sentence, and the app plays the voice the Mimir app makes on the device. Only Bible text is sent; prayers, reflections and memos are not.</li>
+        <li>The audio received is kept in the app's cache so it replays quickly (see the table above). The Mimir app does not store the audio.</li>
+        <li>If the Mimir app is missing or out of voices, reading continues with an installed speech engine, using only voices made on the device.</li>
+        <li>While reading, a playback notification is shown so listening continues with the screen off (foreground service).</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to make replies and voices. Eliora Chapel has no internet permission and does not send this information to the internet or to our servers. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
       </ul>
     </section>
 
