@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliora Chapel — Yddrasil</title>
+  <meta name="description" content="Eliora Chapel: a Bible app guided by Eliora the choir fairy. Read the 66 books of the Korean Revised Version, leave prayers and reflections on verses, and meet your past prayers again when you open those verses.">
+  <meta property="og:title" content="Eliora Chapel — the choir fairy">
+  <meta property="og:description" content="Open the Word, and that day's prayer sings again. A Bible app for leaving prayers and reflections on verses.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/eliora.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/eliora.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/eliora.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/eliora.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/eliora.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/eliora.html">
+</head>
+<body class="app-page" style="--accent:#7DB7E8">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../eliora.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/eliora.svg" alt="Eliora Chapel icon: against a blue evening sky, a fairy with a honey-colored braid and white flowers in her hair, wearing a cream choir robe, spreads stained-glass wings and sings from an open Bible with a cross on its cover" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Choir fairy · Bible &amp; prayer journal</p>
+        <h1>Eliora Chapel <span>엘리오라 채플</span> <em class="badge" data-release="Morph-house/ElioraChapel-releases" data-prefix="v">Coming soon</em></h1>
+        <p class="lead">A choir fairy who sings in a little chapel on a branch of the World Tree. As you read, leave a prayer or reflection on a verse
+          that touched you, and when you open that verse again, that day's prayer sings back to you. Eliora quietly guides you through the Word, your notes and your reading plan.</p>
+        <div class="cta">
+          <!-- version.js fills in the APK link and turns the button on once a release is out -->
+          <a class="btn primary" data-apk="Morph-house/ElioraChapel-releases" data-ready-text="Download APK" aria-disabled="true" rel="noopener">Coming soon</a>
+          <a class="btn ghost" data-release-page="Morph-house/ElioraChapel-releases" target="_blank" rel="noopener" hidden>Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Prayers left on the Word</h2>
+      <p class="section-lead">Notes are tied to the <b>book, chapter and verse</b>, not the text itself. Tap a verse to see every prayer and reflection you left there.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>The Word</h3><p>All 66 books and 1,189 chapters of the Korean Revised Version. Tap a verse to see its past notes, or long-press to select several verses.</p></div>
+        <div class="feature"><h3>Prayers, reflections, memos</h3><p>Verses with notes get a music note and a highlight: sky blue while praying, gold when answered, pink for reflections, light green for memos.</p></div>
+        <div class="feature"><h3>My notes</h3><p>Keep praying, record answers, and jump to the linked verse. Search by word, verse or date.</p></div>
+        <div class="feature"><h3>Prayer groups</h3><p>Sort prayer topics into family, church, nation and yourself. Rename, add or delete groups; prayers stay even if a group is deleted.</p></div>
+        <div class="feature"><h3>Related verses</h3><p>Attach more verses to a note. The note shows up on those verses too, and tapping one opens it in a popup.</p></div>
+        <div class="feature"><h3>Favorites and sharing</h3><p>Just color a verse without writing, or copy and send selected verses with the source, like "(Psalm 27:1, KRV)".</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>The chapel and stained-glass reading</h2>
+      <p class="section-lead">When the app opens, Eliora flies to the chapel. The 66 books become 66 panes of stained glass, and each lights up when you finish that book.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>The chapel (home)</h3><p>Continue reading, three prayers for today, and notes from this day last year. You can also write a prayer topic without choosing a verse.</p></div>
+        <div class="feature"><h3>Reading through</h3><p>Remembers where you stopped in each chapter and picks up from there. Reading opens in a popup, so browsing elsewhere in the Bible tab never moves your place.</p></div>
+        <div class="feature"><h3>Lord's Prayer, Creed, Commandments</h3><p>Open them from home, in the traditional Korean wording used in worship. The Ten Commandments show the text of Exodus 20 as is.</p></div>
+        <div class="feature"><h3>Prayer reminder</h3><p>Once a day at a time you choose (off by default). The notification shows only a count and verse references, never your prayers.</p></div>
+        <div class="feature"><h3>App lock</h3><p>Unlock with your fingerprint or screen lock. When on, it blocks screenshots and recent-apps previews and hides verse references in notifications.</p></div>
+        <div class="feature"><h3>Easy reading</h3><p>Verse search, text size, light and dark themes. Export your notes to a file and restore them later.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>In the making. Once the first version is out, you can download it right here.</dd>
+        <dt>Bible text</dt><dd>The Korean Revised Version (1961). Missing verses and typos were fixed by comparing several public sources.</dd>
+        <dt>Ads</dt><dd>None. There are no ads, so nothing gets in the way of the Word and prayer.</dd>
+        <dt>Devices</dt><dd>Android 8.0 (API 26) or later</dd>
+        <dt>Language</dt><dd>Korean only (the Bible text and the app)</dd>
+        <dt>Data</dt><dd>The app has no internet permission. Prayers and reflections stay on your phone and are left out of Google's automatic backup. Exported backup files are not encrypted, so keep them safe. <a href="privacy.html#eliora">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

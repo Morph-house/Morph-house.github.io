@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/privacy.html">
   <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/privacy.html">
@@ -22,7 +22,7 @@
     <nav>
       <a href="#common">General</a>
       <span class="fairy-menu" data-fairy-menu="anchor"><a href="#wisp">By app</a></span>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Contact</a>
       <a class="lang-switch" href="../privacy.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </header>
@@ -30,7 +30,7 @@
   <main class="doc">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy Policy</h1>
-    <p class="doc-meta">Effective December 22, 2026</p>
+    <p class="doc-meta">Effective December 28, 2026</p>
 
     <p>Yddrasil ("we") makes Android apps ("the apps") including Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade and Cadence.
       This policy explains what information each app handles, where it is kept and who it is shared with.
@@ -52,18 +52,19 @@
       <a href="#trova">12. Trova Browser</a>
       <a href="#pixie">13. Pixie Arcade</a>
       <a href="#cadence">14. Cadence</a>
-      <a href="#yddrasil">15. Yddrasil</a>
-      <a href="#board">16. Fairy Mailbox (message board)</a>
-      <a href="#rights">17. Your rights and deletion</a>
-      <a href="#children">18. Children's privacy</a>
-      <a href="#changes">19. Changes to this policy</a>
-      <a href="#contact">20. Contact</a>
+      <a href="#eliora">15. Eliora Chapel</a>
+      <a href="#yddrasil">16. Yddrasil</a>
+      <a href="#board">17. Fairy Mailbox (message board)</a>
+      <a href="#rights">18. Your rights and deletion</a>
+      <a href="#children">19. Children's privacy</a>
+      <a href="#changes">20. Changes to this policy</a>
+      <a href="#contact">21. Contact</a>
     </nav>
 
     <section id="common">
       <h2>1. General principles</h2>
       <ul>
-        <li><strong>We don't run our own servers.</strong> Information the apps handle is stored only on your device or in an account you connect yourself (for example, Google Drive). There are three exceptions: if you sign in with Google in Cadence, your flower collection records are kept in an account store on Google Firebase (section 14); if you report an AI reply in Mimir, the report is sent to the developer's Google Form (section 5); and posts written in this site's Fairy Mailbox are stored on Cloudflare (section 15). We do not view your information or use it for anything outside the apps' features.</li>
+        <li><strong>We don't run our own servers.</strong> Information the apps handle is stored only on your device or in an account you connect yourself (for example, Google Drive). There are three exceptions: if you sign in with Google in Cadence, your flower collection records are kept in an account store on Google Firebase (section 14); if you report an AI reply in Mimir, the report is sent to the developer's Google Form (section 5); and posts written in this site's Fairy Mailbox are stored on Cloudflare (section 17). We do not view your information or use it for anything outside the apps' features.</li>
         <li><strong>We don't sell information.</strong> We do not sell your information or use it for purposes unrelated to the apps' features.</li>
         <li><strong>We ask only for the permissions we need.</strong> A permission is requested the first time you use the feature that needs it, and if you decline, you can still use everything other than that feature.</li>
         <li><strong>External services</strong>: we use only those listed in each app's section below (Google Sign-In and Drive, Google Firebase, Google Forms, Cloudflare, Google Maps, Google ads, Google Play billing, Google location services, Google ML Kit, Health Connect), and each service follows its own company's privacy policy.</li>
@@ -542,8 +543,31 @@
       </ul>
     </section>
 
+    <section id="eliora" class="app-policy" style="--accent:#7DB7E8">
+      <h2><img src="../assets/eliora.svg" alt="" width="36" height="36"> 15. Eliora Chapel</h2>
+      <p>A Bible app for leaving prayers, reflections and memos on verses as you read. It works without servers or accounts, and because the app has no internet permission, it sends no information off the device. It contains no ads or analytics tools.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored in</th></tr></thead>
+        <tbody>
+          <tr><td>Prayers, reflections and memos, follow-up prayers and answers, linked verse references, prayer groups, favorites, chapters read</td><td>My notes, note markers on verses, note search, reading through</td><td>The app's private database on the device</td></tr>
+          <tr><td>Reading place, settings (text size, theme, app lock, reminder time, etc.)</td><td>Continue reading, screens and behavior</td><td>The app's private storage on the device</td></tr>
+          <tr><td>Exported notes file (JSON)</td><td>Restoring notes on a new phone</td><td>A location you choose. Not encrypted</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Internet</strong>: Not used. The app has no internet permission and sends no information, including prayers and reflections, off the device.</li>
+        <li><strong>App lock</strong>: Android checks your fingerprint or screen lock, and the app only learns whether the check succeeded. It does not read or store biometric data. When on, it blocks screenshots and recent-apps previews. The database and exported files themselves are not encrypted.</li>
+        <li><strong>Prayer reminder</strong>: Sent once a day only if you turn it on. The notification shows only a count and verse references, never prayer text, and hides even those when app lock is on. The exact alarm permission is requested only if you turn on "Get it at the exact time".</li>
+        <li><strong>Run after restart</strong>: Used only to reschedule reminders when the phone restarts.</li>
+        <li><strong>Device backup</strong>: The database holding your prayers and reflections is excluded from Google's automatic cloud backup. Other app data such as settings may be included in a device backup you have turned on, and a direct device-to-device transfer to a new phone may carry your notes along.</li>
+        <li><strong>Export and restore</strong>: Files are created or read only when you do it yourself. You choose the location with the Android file picker, so no storage permission is needed. The file is not encrypted, so keep it safe.</li>
+        <li><strong>Copy and share</strong>: Only the verses you select are sent, to the clipboard or to an app you choose. After that, the receiving app's policy applies.</li>
+        <li><strong>Ads and payments</strong>: None.</li>
+      </ul>
+    </section>
+
     <section id="yddrasil" class="app-policy" style="--accent:#7FD6A4">
-      <h2><img src="../assets/yddrasil.svg" alt="" width="36" height="36"> 15. Yddrasil</h2>
+      <h2><img src="../assets/yddrasil.svg" alt="" width="36" height="36"> 16. Yddrasil</h2>
       <p>A hub app that shows which fairy apps are installed and which versions they are. It has no account or storage of its own, and contains no ads or analytics.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
@@ -561,7 +585,7 @@
     </section>
 
     <section id="board">
-      <h2>16. Fairy Mailbox (message board)</h2>
+      <h2>17. Fairy Mailbox (message board)</h2>
       <p>This site's <a href="board.html">Fairy Mailbox</a> is a message board for ideas, bug reports and questions about the apps. It can be used without signing up or logging in.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
@@ -580,7 +604,7 @@
     </section>
 
     <section id="rights">
-      <h2>17. Your rights and deletion</h2>
+      <h2>18. Your rights and deletion</h2>
       <ul>
         <li>Because all information is on your device or in your account, you can view, correct and delete it yourself at any time. Records in the Cadence account store are deleted with Settings → Account → Delete account in the app.</li>
         <li><strong>Uninstalling an app</strong> deletes the data in its app storage. You must delete these yourself: Wisp's <code>/sdcard/Wisp</code> folder, Lumina Archive's trash and secret library folders, backup, sheet and save files you exported, files received with Stariel Ferry, original book files read with Lampad, photos saved with Prismel, files downloaded with Trova Browser, and files uploaded to Drive.</li>
@@ -590,18 +614,18 @@
     </section>
 
     <section id="children">
-      <h2>18. Children's privacy</h2>
+      <h2>19. Children's privacy</h2>
       <p>The apps are not directed at children under 14, and we do not knowingly collect children's information.</p>
     </section>
 
     <section id="changes">
-      <h2>19. Changes to this policy</h2>
+      <h2>20. Changes to this policy</h2>
       <p>When an app's features or external services change, we update this policy and the effective date at the top of this page.
         Important changes are also announced in the apps or on the release pages.</p>
     </section>
 
     <section id="contact">
-      <h2>20. Contact</h2>
+      <h2>21. Contact</h2>
       <p>Please send privacy-related questions to:</p>
       <ul>
         <li>Email: <a href="mailto:highkrs@gmail.com">highkrs@gmail.com</a></li>

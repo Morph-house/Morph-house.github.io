@@ -13,7 +13,7 @@
 const OWNER = "Morph-house";
 const REPOS = [
   "Wisp", "Flit", "IrisaBridge", "Mimir", "LuminaArchive", "LyrielWaltz", "DewCradle",
-  "StarielFerry", "Lampad", "Prismel", "PixieArcade", "Cadence", "TrovaBrowser", "Yddrasil",
+  "StarielFerry", "Lampad", "Prismel", "PixieArcade", "Cadence", "ElioraChapel", "TrovaBrowser", "Yddrasil",
 ].map((name) => `${OWNER}/${name}-releases`);
 
 const FRESH_SEC = 600; // 이만큼은 GitHub에 다시 묻지 않는다

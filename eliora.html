@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliora Chapel — Yddrasil</title>
+  <meta name="description" content="Eliora Chapel: 성가대 요정 엘리오라가 안내하는 성경 앱. 개역한글 66권을 읽다가 구절에 기도와 묵상을 남기고, 그 말씀을 다시 펴면 지난 기도를 만나요.">
+  <meta property="og:title" content="Eliora Chapel — 성가대 요정">
+  <meta property="og:description" content="말씀을 펼치면, 그날의 기도가 다시 들려옵니다. 구절에 기도와 묵상을 남기는 성경 앱이에요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/eliora.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/eliora.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/eliora.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/eliora.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/eliora.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/eliora.html">
+</head>
+<body class="app-page" style="--accent:#7DB7E8">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+      <a class="lang-switch" href="en/eliora.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/eliora.svg" alt="Eliora Chapel 아이콘: 푸른 저녁 하늘 앞에서, 땋은 꿀빛 머리에 흰 꽃을 꽂고 크림색 성가대 가운을 입은 요정이 스테인드글라스 날개를 펴고 십자가가 그려진 성경을 펴 들고 노래한다" width="180" height="180">
+      <div>
+        <p class="fairy-kind">성가대 요정 · 성경과 기도 노트</p>
+        <h1>Eliora Chapel <span>엘리오라 채플</span> <em class="badge" data-release="Morph-house/ElioraChapel-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">세계수 가지 위 작은 예배당에서 노래하는 성가대 요정이에요. 말씀을 읽다가 마음에 닿은 구절에 기도와 묵상을 남겨 두면,
+          나중에 그 말씀을 다시 펼쳤을 때 그날의 기도가 다시 들려와요. 말씀, 내 기록, 통독을 엘리오라가 조용히 안내해요.</p>
+        <div class="cta">
+          <!-- 릴리스가 올라오면 version.js 가 APK 주소를 넣고 버튼을 켠다 -->
+          <a class="btn primary" data-apk="Morph-house/ElioraChapel-releases" data-ready-text="APK 내려받기" aria-disabled="true" rel="noopener">곧 공개해요</a>
+          <a class="btn ghost" data-release-page="Morph-house/ElioraChapel-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>말씀에 남기는 기도</h2>
+      <p class="section-lead">기록은 본문 글자가 아니라 <b>책·장·절 위치</b>에 붙어요. 그 절을 누르면 거기 남긴 기도와 묵상이 모두 나와요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>말씀</h3><p>개역한글 66권 1,189장. 절을 누르면 그 말씀의 지난 기록이 나오고, 길게 누르면 여러 절을 함께 골라요.</p></div>
+        <div class="feature"><h3>기도·묵상·메모</h3><p>기록이 있는 절에는 음표와 형광펜이 붙어요. 기도 중은 하늘색, 응답은 금색, 묵상은 분홍색, 메모는 연두색이에요.</p></div>
+        <div class="feature"><h3>내 기록</h3><p>기도를 이어서 드리고, 응답을 적고, 연결된 말씀으로 바로 가요. 낱말·말씀 위치·날짜로 찾을 수도 있어요.</p></div>
+        <div class="feature"><h3>기도 묶음</h3><p>가족·교회·나라·나 자신으로 기도 제목을 나눠요. 묶음은 이름을 바꾸거나 더하고 지울 수 있고, 지워도 기도는 남아요.</p></div>
+        <div class="feature"><h3>관련 말씀</h3><p>기록에 다른 구절을 더 붙여요. 붙인 구절에서도 그 기록이 보이고, 누르면 말씀이 팝업으로 떠요.</p></div>
+        <div class="feature"><h3>즐겨찾기와 공유</h3><p>글 없이 절에 색만 칠해 두거나, 고른 절을 "(시편 27:1, 개역한글)"처럼 출처와 함께 복사하고 보내요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>예배당과 스테인드글라스 통독</h2>
+      <p class="section-lead">앱을 열면 엘리오라가 예배당으로 날아와요. 66권은 스테인드글라스 유리 66장이 되어, 한 권을 다 읽을 때마다 환해져요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>예배당(홈)</h3><p>이어서 읽기, 오늘의 기도 3개, 지난해 오늘의 기록이 모여 있어요. 말씀을 고르지 않고 기도 제목만 적을 수도 있어요.</p></div>
+        <div class="feature"><h3>통독</h3><p>장마다 읽다 만 절을 기억해 다시 펴면 거기서 이어져요. 통독은 팝업으로 떠서, 말씀 탭에서 다른 곳을 찾아봐도 통독 자리는 그대로예요.</p></div>
+        <div class="feature"><h3>주기도문·사도신경·십계명</h3><p>예배에서 외워 온 옛 번역으로 홈에서 바로 열어요. 십계명은 출애굽기 20장 본문을 그대로 보여 줘요.</p></div>
+        <div class="feature"><h3>기도 알림</h3><p>정한 시간에 하루 한 번 알려요(기본은 꺼짐). 알림에는 기도 내용 없이 개수와 구절 위치만 보여요.</p></div>
+        <div class="feature"><h3>앱 잠금</h3><p>폰의 지문·화면 잠금으로 열어요. 켜 두면 화면 캡처와 최근 앱 미리보기를 막고, 알림의 구절 위치도 숨겨요.</p></div>
+        <div class="feature"><h3>읽기 편하게</h3><p>말씀 찾기, 글자 크기, 밝은·어두운 화면. 기록은 파일로 내보내고 되살릴 수 있어요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>만드는 중이에요. 첫 버전이 나오면 이 페이지에서 바로 받을 수 있어요.</dd>
+        <dt>성경 본문</dt><dd>성경전서 개역한글판(1961). 공개 자료 여러 개를 대조해 빠진 구절과 오타를 고친 본문을 써요.</dd>
+        <dt>광고</dt><dd>없어요. 말씀과 기도를 방해하지 않도록 광고를 넣지 않아요.</dd>
+        <dt>지원 기기</dt><dd>Android 8.0 (API 26) 이상</dd>
+        <dt>언어</dt><dd>한국어</dd>
+        <dt>데이터</dt><dd>앱에 인터넷 권한이 없어요. 기도와 묵상은 폰에만 저장하고, Google 자동 백업에도 올리지 않아요. 내보낸 백업 파일은 암호화되지 않으니 보관에 주의해 주세요. <a href="privacy.html#eliora">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="board.html">요정 우체통</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="js/apps.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/version.js"></script>
+</body>
+</html>
