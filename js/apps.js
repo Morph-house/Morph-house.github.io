@@ -76,7 +76,7 @@ const YDDRASIL_APPS = [
     kind: "성가대 요정 · 성경과 기도 노트",
     blurb: "말씀을 읽다가 구절에 기도와 묵상을 남기고, 다시 펴면 그날의 기도를 만나요.",
     en: { kind: "Choir fairy · Bible & prayer journal", blurb: "Leave prayers and reflections on verses as you read, and meet them again when you return." },
-    repo: "Morph-house/ElioraChapel-releases", version: "0.1.0", prefix: "v" },
+    repo: "Morph-house/ElioraChapel-releases", version: "0.1.2", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",
