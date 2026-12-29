@@ -258,7 +258,7 @@
 
 /* 앱 페이지: 캐릭터 단독 일러스트 */
 .portrait { text-align: center; }
-.portrait figure { margin: 0 auto; width: min(100%, 520px); }
+.portrait figure { margin: 0 auto; width: min(100%, 420px); }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 24px; background: #fff;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .4), 0 0 50px color-mix(in srgb, var(--accent) 16%, transparent); }
