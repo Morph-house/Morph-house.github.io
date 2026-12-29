@@ -36,7 +36,7 @@ const YDDRASIL_APPS = [
     kind: "달의 요정 · 파일 관리자",
     blurb: "달빛 서고에서 파일을 정리하고 바로 펼쳐 읽어요.",
     en: { kind: "Moon fairy · File manager", blurb: "Tidies your files in a moonlit library and opens them right away." },
-    repo: "Morph-house/LuminaArchive-releases", version: "1.0.1", prefix: "v" },
+    repo: "Morph-house/LuminaArchive-releases", version: "1.0.7", prefix: "v" },
   { id: "lyriel", name: "Lyriel Waltz", ko: "리리엘 왈츠", accent: "#FFB3D1",
     kind: "달밤 숲의 요정 · 연습과 작곡 도우미",
     blurb: "음을 맞추고 박자를 짚고, 떠오른 노래를 받아 적어요.",
