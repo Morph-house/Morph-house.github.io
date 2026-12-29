@@ -89,6 +89,20 @@
         <li><strong>Boot completed</strong>: used to prepare the scripts you had turned on when your device restarts.</li>
         <li>If you run a bot in a group chat, we recommend letting the other participants know that their messages are passed to the bot.</li>
       </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble on the project list to chat with Wisp inside Mimir. So that Wisp can answer knowing the lighthouse status, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: whether notification access and Wisp folder access are on; for each project, its name, whether it is on, its API type, its number of scripts (and how many are on) and whether it is a favorite; the project and script names and error messages of scripts with errors; and the number of scripts not yet compiled.</li>
+        <li><strong>What is not passed</strong>: received message contents, sender and room names, logs, and script code.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
+      <h3>Mimir in scripts</h3>
+      <ul>
+        <li>Scripts you write can use the <code>Mimir</code> feature to send text to the Mimir app on the same device and receive a Ripple's reply. What to send (for example, a received message) is decided by you, the script's author.</li>
+        <li>Wisp sends only to the genuine Mimir app, checked by its signature. The Mimir app composes replies on the device, and these conversations do not go to the internet or our servers. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
     </section>
 
     <section id="flit" class="app-policy" style="--accent:#7FA8FF">
@@ -120,6 +134,15 @@
       <h3>Payments (Google Play)</h3>
       <ul>
         <li>Ad-removal purchases are processed by Google Play billing. We only check whether a purchase was made and never receive payment details such as card numbers.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble to chat with Flit inside Mimir. So that Flit can answer knowing your schedule, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time; events for the 8 days starting today (time, title, whether done) and to-dos (title, due time, whether done); and the titles of overdue to-dos and to-dos without a due date.</li>
+        <li><strong>What is not passed</strong>: anything about events and to-dos other than their title, time and completion, and events more than 8 days ahead.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
       </ul>
     </section>
 
@@ -160,6 +183,15 @@
       <ul>
         <li>You can sign out in the app's settings. To fully revoke the app's Drive access, remove Irisa Bridge under <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">third-party connections in your Google Account</a>.</li>
         <li>Deleting a bridge (folder pair) also deletes that bridge's sync history and undo backups. The actual files on your phone and in Drive remain.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble next to the fairy to chat with Irisa inside Mimir. So that Irisa can answer knowing your sync status, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time; the number of bridges; for each bridge (up to 12), its name, direction, schedule, last sync time, and the number of failures and conflicts to resolve; and the first line of the latest error on failed bridges (up to 4).</li>
+        <li><strong>What is not passed</strong>: your Google account, file and folder names, and file contents.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
       </ul>
     </section>
 
@@ -237,6 +269,15 @@
       <ul>
         <li>The trash (<code>.lumina_trash</code>) and secret library (<code>.lumina_vault</code>) folders are in your storage, so they remain after you uninstall the app. Delete them yourself if you no longer need them. Files in the secret library cannot be opened without the recovery code.</li>
       </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble in the archive scene to chat with Lumina inside Mimir. So that Lumina can answer knowing the state of your archive, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: total, used and free storage space, and the number of files by type (photos, videos, music, documents, install files, archives).</li>
+        <li><strong>What is not passed</strong>: file and folder names, file contents, and the contents of the secret archive.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
     </section>
 
     <section id="lyriel" class="app-policy" style="--accent:#FFB3D1">
@@ -272,6 +313,15 @@
       <ul>
         <li>Ad removal can be purchased only in the app installed from the Play Store and is processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
         <li>The build downloaded from GitHub has no payment feature and always shows ads.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble on the tuner screen to chat with Lyriel inside Mimir. So that Lyriel can answer knowing your practice record, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time; today's practice time (metronome and tuner) and top BPM; practice time, days practiced and streak over the last 7 days; the number of saved songs; the title, key, BPM, number of chords and capo of your 10 most recent songs; and setlist names with their song titles.</li>
+        <li><strong>What is not passed</strong>: lyrics and the chord progressions themselves.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
       </ul>
     </section>
 
@@ -332,6 +382,15 @@
         <li>Ad removal can be purchased only in the app installed from the Play Store and is processed by Google Play billing. We only check whether a purchase was made and store that on your device; we never receive payment details such as card numbers.</li>
         <li>The build downloaded from GitHub has no payment feature and always shows ads.</li>
       </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble next to the fairy to chat with Stariel inside Mimir. So that Stariel can answer knowing your transfer status, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time; whether your Star Pier (your server) is open, how many guests are connected and the name of the shared folder; the number of transfers by status (in progress, waiting, failed and so on) and progress; and how many files were uploaded and downloaded in the last day.</li>
+        <li><strong>What is not passed</strong>: passwords, addresses, file names, file contents, and guests' device information.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
     </section>
 
     <section id="lampad" class="app-policy" style="--accent:#E8A33D">
@@ -366,6 +425,23 @@
       <h3>Payments</h3>
       <ul>
         <li>Currently there is only the GitHub build, which has no payment feature and always shows ads. If an ad-removal purchase is added to a Play Store version later, it will be described here.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble in the library to chat with Lampad inside Mimir. So that Lampad can answer knowing what you're reading, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the title and author of the book you're reading, the current chapter and total number of chapters, and your overall progress in the book.</li>
+        <li><strong>What is not passed</strong>: the book's text and information about other books.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
+      <h3>Read aloud (Mimir's voice)</h3>
+      <ul>
+        <li>When you turn on Read aloud, the book's text is sent to the Mimir app sentence by sentence, and the voice the Mimir app makes on the device is played back. The Mimir app does not store the audio.</li>
+        <li>The audio received is kept in the app's storage on the device, up to 300 MB, so replays start quickly; when it is full, the least recently used is removed first.</li>
+        <li>If the Mimir app isn't installed or its voice runs short, reading continues using only voice engines installed on the phone that make speech on the device.</li>
+        <li>While reading, a playback notification is shown so listening can continue with the screen off (foreground service).</li>
+        <li>The book's text travels only between the two apps on the same device and is not sent to the internet or our servers.</li>
       </ul>
     </section>
 
@@ -457,6 +533,15 @@
         <li><strong>Shadow steps (private mode)</strong>: history, tabs and previews from shadow tabs are not saved, and cookies and site data are cleared when you close the last shadow tab. Pages put in the treasure chest and downloaded files remain.</li>
         <li><strong>Permissions</strong>: only the internet. On Android 9 and earlier, storage permission is requested when saving files to the Download folder. If a website asks for the camera, location and so on, you are asked separately.</li>
         <li><strong>Device backup</strong>: app data such as the treasure chest and settings may be included in Android device backup if you have it on.</li>
+      </ul>
+
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap the speech bubble next to Trova on the home page to chat with Trova inside Mimir. So that Trova can answer knowing the state of your browser, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: the current date and time; the number of open tabs (web pages and blank home pages); whether ad blocking is on and how many ad requests were blocked (today and in total); the date of the ad filter list; the number of treasure-chest bookmarks and how many were added in the last 7 days; and the number of downloads (today and in total).</li>
+        <li><strong>What is not passed</strong>: addresses, page titles, search terms, browsing history, and names of downloaded files.</li>
+        <li><strong>When it is passed</strong>: When you tap the speech bubble to open the chat, and once when the bubble first appears after you open the app, so the first reply is ready sooner. If the Mimir app isn't installed, the bubble doesn't appear and nothing is passed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
       </ul>
     </section>
 
