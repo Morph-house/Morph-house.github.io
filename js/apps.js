@@ -81,7 +81,7 @@ const YDDRASIL_APPS = [
     kind: "묘실의 요정 · 비밀번호 관리자",
     blurb: "마스터 비밀번호와 지문으로 잠그는 금고에 계정과 OTP, 카드를 맡기고, 로그인 화면에서 꺼내 써요.",
     en: { kind: "Crypt fairy · Password manager", blurb: "Keep accounts, OTP keys and cards in a vault locked by your master password and fingerprint, and fill them in on login screens." },
-    repo: "Morph-house/MorwenCrypt-releases", version: "", prefix: "v" },
+    repo: "Morph-house/MorwenCrypt-releases", version: "0.1.0", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",
