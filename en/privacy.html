@@ -203,14 +203,19 @@
         <tbody>
           <tr><td>A Ripple's name, character, way of speaking and greeting</td><td>Ripple chats and lists</td><td>The app's settings store on your device</td></tr>
           <tr><td>AI model files used for chat</td><td>Generating Ripple replies</td><td>App storage on your device. Downloaded from Hugging Face (huggingface.co) when you choose to download a model</td></tr>
+          <tr><td>Voice files (the Supertonic 3 speech synthesis model, about 145 MB)</td><td>Reading replies aloud, Read aloud in fairy apps</td><td>App storage on your device. Downloaded from Hugging Face when you choose to download voices</td></tr>
+          <tr><td>Fairy chat history (the latest 200 messages per chat and Ripple), chat settings (read aloud, last chosen Ripple)</td><td>Picking up where you left off when you reopen a chat</td><td>App storage on your device</td></tr>
           <tr><td>Other apps' package names, signing certificate fingerprints, approval times</td><td>Checking whether another app may call a Ripple</td><td>The app's settings store on your device (shown under "Allowed apps" at the Spring)</td></tr>
         </tbody>
       </table>
       <ul>
-        <li><strong>Conversations</strong>: chats with Ripples are not sent to our servers; the model processes them on your device. The internet is used only to download model files, for ads, for purchase checks, and for AI reply reports that you send yourself.</li>
+        <li><strong>Conversations</strong>: chats with Ripples are not sent to our servers; the model processes them on your device. The internet is used only to download model and voice files, for ads, for purchase checks, and for AI reply reports that you send yourself.</li>
         <li><strong>Reporting AI replies</strong>: if you long-press an AI reply and report it, that reply, the message you sent right before it, the reason and details you chose, the model name, the app version and the device language are sent to the developer's Google Form (Google Forms). No name, account or device identifiers are sent, and reports are used only to improve reply quality. Conversations you do not report never leave your device.</li>
         <li><strong>Calls from other apps</strong>: when another app calls a Ripple, Mimir checks whether that app is allowed. The first time an app calls, you are asked in a notification whether to allow it, and if you don't, Mimir doesn't answer. You can change or remove allowed apps at any time under "Allowed apps" at the Spring.</li>
-        <li><strong>Permissions</strong>: internet, network state, notifications, restart after boot, foreground service and keep screen on. It does not request information such as location, contacts or photos.</li>
+        <li><strong>Voices</strong>: Ripples' replies, and text that fairy apps send to be read aloud, are turned into sound by the speech synthesis model on your device. Neither the text nor the sound leaves your device, and Mimir does not store the sound it makes.</li>
+        <li><strong>Microphone (🎤 Ask out loud)</strong>: The microphone is used only while you hold 🎤 in the fairy chat. The sound is turned straight into text by your phone's on-device speech recognition and is never stored or sent off the device. On phones without on-device speech recognition, 🎤 does not appear. Microphone permission is requested the first time you press 🎤.</li>
+        <li><strong>Fairy chat</strong>: When a fairy app opens the chat, Mimir receives that fairy's personality and a summary of the app's information, and uses them only to compose replies on the device. What each app passes is listed under "Mimir fairy chat" in that app's section. If you select text in another app and choose "Ask a fairy", only the text you selected is received.</li>
+        <li><strong>Permissions</strong>: internet, network state, notifications, restart after boot, foreground service, keep screen on and microphone. It does not request information such as location, contacts or photos.</li>
       </ul>
 
       <h3>Ads (Google AdMob)</h3>
@@ -227,7 +232,7 @@
 
       <h3>Disconnecting and deletion</h3>
       <ul>
-        <li>Clearing the allowed-app list in settings, or clearing Mimir's storage from the app info screen, deletes Ripple settings, approval records and downloaded model files together.</li>
+        <li>Clearing the allowed-app list in settings, or clearing Mimir's storage from the app info screen, deletes Ripple settings, approval records, fairy chat history and downloaded model and voice files together.</li>
         <li>Uninstalling the app deletes all of its information on your device.</li>
       </ul>
     </section>

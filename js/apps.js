@@ -31,7 +31,7 @@ const YDDRASIL_APPS = [
     kind: "샘물 곁의 요정 · 온디바이스 AI 대화",
     blurb: "폰 안의 작은 AI로 직접 깨운 리플들과 대화해요.",
     en: { kind: "Fairy of the spring · On-device AI chat", blurb: "Chat with Ripples you awaken, powered by a small AI inside your phone." },
-    repo: "Morph-house/Mimir-releases", version: "0.4.0", prefix: "v" },
+    repo: "Morph-house/Mimir-releases", version: "1.0.5", prefix: "v" },
   { id: "lumina", name: "Lumina Archive", ko: "루미나 아카이브", accent: "#C9D6FF",
     kind: "달의 요정 · 파일 관리자",
     blurb: "달빛 서고에서 파일을 정리하고 바로 펼쳐 읽어요.",
