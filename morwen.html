@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morwen Crypt — Yddrasil</title>
+  <meta name="description" content="Morwen Crypt: 세계수 뿌리 밑 묘실의 요정 모르웬이 지키는 비밀번호 관리자. 마스터 비밀번호와 지문으로 잠그고, 로그인 화면에서 아이디·비밀번호·OTP를 채워요. 인터넷 권한이 없어요.">
+  <meta property="og:title" content="Morwen Crypt — 묘실의 요정">
+  <meta property="og:description" content="…네 비밀, 내가 맡아 줄게. 아무한테도 안 줘. 인터넷 권한 없는 비밀번호 관리자예요.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/morwen.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/morwen.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="assets/morwen.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/morwen.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/morwen.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/morwen.html">
+</head>
+<body class="app-page" style="--accent:#C9A2F2">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">요정들</a></span>
+      <a class="lang-switch" href="en/morwen.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="assets/morwen.svg" alt="Morwen Crypt 아이콘: 어두운 묘실 아치 앞에서, 은보라 긴 머리에 하트가 달린 검은 리본을 맨 요정이 눈물 맺힌 보랏빛 눈으로 바라본다. 가슴에는 하트 모양 열쇠 구멍이 있고, 꼬리 끝은 금빛 열쇠다" width="180" height="180">
+      <div>
+        <p class="fairy-kind">묘실의 요정 · 비밀번호 관리자</p>
+        <h1>Morwen Crypt <span>모르웬 크립트</span> <em class="badge" data-release="Morph-house/MorwenCrypt-releases" data-prefix="v">준비 중</em></h1>
+        <p class="lead">세계수 뿌리 밑, 빛이 닿지 않는 묘실에 사는 요정이에요. 누구보다 예쁘지만 마음이 무겁고 욕심이 많아서,
+          한번 맡은 비밀은 누구에게도 내주지 않아요. 딱 한 사람, 맡긴 주인만 빼고요. 계정과 비밀번호, OTP, 카드를 모르웬의 금고에 맡기고 로그인 화면에서 꺼내 써요.</p>
+        <div class="cta">
+          <!-- 릴리스가 올라오면 version.js 가 APK 주소를 넣고 버튼을 켠다 -->
+          <a class="btn primary" data-apk="Morph-house/MorwenCrypt-releases" data-ready-text="APK 내려받기" aria-disabled="true" rel="noopener">곧 공개해요</a>
+          <a class="btn ghost" data-release-page="Morph-house/MorwenCrypt-releases" target="_blank" rel="noopener" hidden>릴리즈 노트</a>
+        </div>
+        <p class="install-hint">처음 설치하나요? <a href="install.html">APK 설치 방법</a>을 먼저 봐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>비밀을 먹고 사는 금고</h2>
+      <p class="section-lead">"…비어 있네. 첫 비밀을 줘." 금고는 <b>마스터 비밀번호</b>로 잠그고, 평소에는 지문으로 열어요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>단단한 잠금</h3><p>마스터 비밀번호에서 Argon2id로 열쇠를 만들고, 금고 파일 전체를 AES-GCM으로 암호화해요. 화면이 가려지고 정한 시간이 지나면 스스로 잠가요.</p></div>
+        <div class="feature"><h3>지문으로 열기</h3><p>지문이 맞아야만 폰의 보안 칩이 금고 열쇠를 풀어 줘요. 폰에 새 지문을 등록하면 마스터 비밀번호로 다시 켜야 해요.</p></div>
+        <div class="feature"><h3>계정·카드·메모</h3><p>아이디와 비밀번호, 주소, 메모를 맡겨요. 카드 번호와 와이파이 같은 메모도 같은 금고에 두고, 이름·아이디·주소로 찾아요.</p></div>
+        <div class="feature"><h3>간편 로그인 기억</h3><p>구글·네이버·카카오·애플로 들어가는 계정은 비밀번호 대신 방법을 적어 둬요. 로그인 화면에서 어떤 단추를 누를지 알려 줘요.</p></div>
+        <div class="feature"><h3>OTP 번호</h3><p>사이트가 준 키를 붙여 넣거나 "인증 앱에서 열기" 링크로 받으면, 계정 화면에서 OTP 번호를 만들어요.</p></div>
+        <div class="feature"><h3>휴지통과 이전 비밀번호</h3><p>지운 항목은 30일 동안 휴지통에 남고, 바꾸기 전 비밀번호도 5개까지 기억해요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>로그인 화면에서</h2>
+      <p class="section-lead">자동 완성 서비스로 켜 두면 앱과 브라우저의 로그인 칸에 모르웬이 후보를 띄워요.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>자동 입력</h3><p>아이디·비밀번호·OTP 칸을 찾아 맞는 계정을 권해요. 금고가 잠겨 있으면 지문으로 연 뒤 채워요. 브라우저 주소는 서명을 확인한 브라우저의 것만 믿어요.</p></div>
+        <div class="feature"><h3>저장 팝업</h3><p>새로 로그인하거나 비밀번호를 바꾸면 금고에 넣을지 물어봐요. 아이디 칸이 없는 비밀번호 바꾸기 화면에서도 맞는 계정을 찾아 고쳐요.</p></div>
+        <div class="feature"><h3>비밀번호 만들기</h3><p>길이와 대문자·숫자·기호를 골라 새 비밀번호를 만들어요. 계정을 추가할 때 바로 쓸 수 있어요.</p></div>
+        <div class="feature"><h3>비밀번호 점검</h3><p>같은 비밀번호를 여러 곳에 쓰는 계정과 너무 쉬운 비밀번호를 찾아 알려 줘요.</p></div>
+        <div class="feature"><h3>복사는 잠깐만</h3><p>복사한 비밀번호는 1분 뒤 클립보드에서 지워요. 금고 화면은 캡처와 최근 앱 미리보기를 막아요.</p></div>
+        <div class="feature"><h3>옮겨 오기·백업</h3><p>Chrome이나 Bitwarden에서 내보낸 CSV를 가져오고, 다 가져오면 원본 파일을 지우라고 알려 줘요. 백업 파일은 암호화된 채로 내보내요.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>알아 두세요</h2>
+      <dl class="specs">
+        <dt>상태</dt><dd>만드는 중이에요. 첫 버전이 나오면 이 페이지에서 바로 받을 수 있어요.</dd>
+        <dt>마스터 비밀번호</dt><dd>잊으면 아무도 금고를 열 수 없어요. 개발자도 되살려 드릴 수 없으니 꼭 기억해 두세요.</dd>
+        <dt>광고</dt><dd>없어요.</dd>
+        <dt>지원 기기</dt><dd>Android 9.0 (API 28) 이상</dd>
+        <dt>언어</dt><dd>한국어</dd>
+        <dt>데이터</dt><dd>앱에 인터넷 권한이 없어서, 맡긴 비밀을 모르웬이 밖으로 보낼 방법이 없어요. 금고는 폰에만 암호화해 두고 Google 자동 백업에도 올리지 않아요. 앱을 지우면 금고도 지워지니, 백업 파일을 폰 밖에도 하나 두세요. <a href="privacy.html#morwen">개인정보처리방침</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="다른 요정">
+      <a href="./#fairies"><span>← 모든 요정</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">설치 안내</a>
+    <span class="sep">·</span>
+    <a href="board.html">요정 우체통</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+  <script src="js/apps.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/version.js"></script>
+</body>
+</html>

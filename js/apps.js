@@ -77,6 +77,11 @@ const YDDRASIL_APPS = [
     blurb: "말씀을 읽다가 구절에 기도와 묵상을 남기고, 다시 펴면 그날의 기도를 만나요.",
     en: { kind: "Choir fairy · Bible & prayer journal", blurb: "Leave prayers and reflections on verses as you read, and meet them again when you return." },
     repo: "Morph-house/ElioraChapel-releases", version: "0.1.2", prefix: "v" },
+  { id: "morwen", name: "Morwen Crypt", ko: "모르웬 크립트", accent: "#C9A2F2",
+    kind: "묘실의 요정 · 비밀번호 관리자",
+    blurb: "마스터 비밀번호와 지문으로 잠그는 금고에 계정과 OTP, 카드를 맡기고, 로그인 화면에서 꺼내 써요.",
+    en: { kind: "Crypt fairy · Password manager", blurb: "Keep accounts, OTP keys and cards in a vault locked by your master password and fingerprint, and fill them in on login screens." },
+    repo: "Morph-house/MorwenCrypt-releases", version: "", prefix: "v" },
   // wanderer: 세계수에 가지가 없는 떠돌이 요정. 세계수 지도와 요정 수에서 빠지고, 홈에서는 따로 보인다
   { id: "trova", name: "Trova Browser", ko: "트로바 브라우저", accent: "#AAD65C", wanderer: true,
     kind: "떠돌이 요정 · 웹 브라우저",

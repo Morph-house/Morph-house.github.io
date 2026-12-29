@@ -30,7 +30,7 @@
   <main class="doc">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy Policy</h1>
-    <p class="doc-meta">Effective December 28, 2026</p>
+    <p class="doc-meta">Effective December 30, 2026</p>
 
     <p>Yddrasil ("we") makes Android apps ("the apps") including Wisp, Flit, Irisa Bridge, Mimir, Lumina Archive, Lyriel Waltz, Dew Cradle, Stariel Ferry, Lampad, Prismel, Trova Browser, Pixie Arcade and Cadence.
       This policy explains what information each app handles, where it is kept and who it is shared with.
@@ -53,18 +53,19 @@
       <a href="#pixie">13. Pixie Arcade</a>
       <a href="#cadence">14. Cadence</a>
       <a href="#eliora">15. Eliora Chapel</a>
-      <a href="#yddrasil">16. Yddrasil</a>
-      <a href="#board">17. Fairy Mailbox (message board)</a>
-      <a href="#rights">18. Your rights and deletion</a>
-      <a href="#children">19. Children's privacy</a>
-      <a href="#changes">20. Changes to this policy</a>
-      <a href="#contact">21. Contact</a>
+      <a href="#morwen">16. Morwen Crypt</a>
+      <a href="#yddrasil">17. Yddrasil</a>
+      <a href="#board">18. Fairy Mailbox (message board)</a>
+      <a href="#rights">19. Your rights and deletion</a>
+      <a href="#children">20. Children's privacy</a>
+      <a href="#changes">21. Changes to this policy</a>
+      <a href="#contact">22. Contact</a>
     </nav>
 
     <section id="common">
       <h2>1. General principles</h2>
       <ul>
-        <li><strong>We don't run our own servers.</strong> Information the apps handle is stored only on your device or in an account you connect yourself (for example, Google Drive). There are three exceptions: if you sign in with Google in Cadence, your flower collection records are kept in an account store on Google Firebase (section 14); if you report an AI reply in Mimir, the report is sent to the developer's Google Form (section 5); and posts written in this site's Fairy Mailbox are stored on Cloudflare (section 17). We do not view your information or use it for anything outside the apps' features.</li>
+        <li><strong>We don't run our own servers.</strong> Information the apps handle is stored only on your device or in an account you connect yourself (for example, Google Drive). There are three exceptions: if you sign in with Google in Cadence, your flower collection records are kept in an account store on Google Firebase (section 14); if you report an AI reply in Mimir, the report is sent to the developer's Google Form (section 5); and posts written in this site's Fairy Mailbox are stored on Cloudflare (section 18). We do not view your information or use it for anything outside the apps' features.</li>
         <li><strong>We don't sell information.</strong> We do not sell your information or use it for purposes unrelated to the apps' features.</li>
         <li><strong>We ask only for the permissions we need.</strong> A permission is requested the first time you use the feature that needs it, and if you decline, you can still use everything other than that feature.</li>
         <li><strong>External services</strong>: we use only those listed in each app's section below (Google Sign-In and Drive, Google Firebase, Google Forms, Cloudflare, Google Maps, Google ads, Google Play billing, Google location services, Google ML Kit, Health Connect), and each service follows its own company's privacy policy.</li>
@@ -582,8 +583,37 @@
       </ul>
     </section>
 
+    <section id="morwen" class="app-policy" style="--accent:#C9A2F2">
+      <h2><img src="../assets/morwen.svg" alt="" width="36" height="36"> 16. Morwen Crypt</h2>
+      <p>A password manager that keeps your accounts, passwords, OTP keys and cards and fills them in on login screens. It works without servers or accounts, and because the app has no internet permission, it sends no information off the device, including what you keep in it. It contains no ads or analytics tools.</p>
+      <table>
+        <thead><tr><th>Information</th><th>Used for</th><th>Stored in</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts (name, address and linked apps, username, password, sign-in method, OTP key, notes), cards (number, expiry date, name, CVC, notes), notes, trash (30 days), previous passwords (5 per account)</td><td>The vault, autofill, password check</td><td>The vault file on the device. Entirely encrypted (AES-GCM) with a key derived from your master password (Argon2id)</td></tr>
+          <tr><td>The vault key used for fingerprint unlock</td><td>Opening the vault with your fingerprint</td><td>On the device, encrypted with an Android Keystore key that unlocks only when your fingerprint matches</td></tr>
+          <tr><td>Settings (auto-lock time, time of last backup, etc.)</td><td>Screens and behavior</td><td>The app's private storage on the device</td></tr>
+          <tr><td>Test log: names and addresses of apps and sites where autofill appeared, the kinds of fields found, and whether suggesting, filling and saving worked</td><td>Checking that autofill works in each place</td><td>The app's private storage on the device. Usernames and passwords are not recorded</td></tr>
+          <tr><td>Backup file</td><td>Restoring the vault</td><td>A location you choose. Kept encrypted with the master password used at backup time</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Internet</strong>: Not used. The app has no internet permission and sends no information off the device, including the vault's contents and the test log. There is also no online check for leaked passwords.</li>
+        <li><strong>Master password</strong>: Never stored. It is used only to derive the key that opens the vault, so if you forget it, no one, including the developer, can open or recover the vault.</li>
+        <li><strong>Fingerprint</strong>: Android does the check, and the app receives only the key released when the check succeeds. Biometric data is never read or stored. If you add a new fingerprint to the phone, this key can no longer be used.</li>
+        <li><strong>Autofill</strong>: Works only if you choose the app as your autofill service in Android settings. When another app shows a login screen, it finds the input fields in the screen structure Android provides, and picks the right account using that app's name and signature, or the site address reported by a browser whose signature was checked. Screen contents are not stored, apart from the test log in the table above.</li>
+        <li><strong>Save prompt</strong>: The username and password Android passes along when you sign in or change a password are added to the vault only if you tap Save.</li>
+        <li><strong>Installed apps</strong>: Used only to identify the name and signature of the app showing a login screen. The list is not stored or sent anywhere.</li>
+        <li><strong>OTP links</strong>: When the app receives a site's "Open in authenticator app" link (otpauth), it first asks which account, if any, to add the key to.</li>
+        <li><strong>Clipboard</strong>: Passwords you copy are marked as sensitive and wiped after 1 minute.</li>
+        <li><strong>Screen protection</strong>: Vault screens block screenshots and recent-apps previews, and the vault locks once the screen has been hidden for the time you set.</li>
+        <li><strong>Device backup</strong>: App data is not uploaded to Google cloud auto backup. If you move to a new phone with a direct device-to-device transfer, the vault file may be carried over, still encrypted.</li>
+        <li><strong>Backup and CSV import</strong>: Files are created or read only when you do it yourself, and you choose the location with the Android file picker. A backup file is an exact, still-encrypted copy of the vault file. CSV files exported from other apps are not encrypted, so the app reminds you to delete the original after importing.</li>
+        <li><strong>Ads and payments</strong>: None.</li>
+      </ul>
+    </section>
+
     <section id="yddrasil" class="app-policy" style="--accent:#7FD6A4">
-      <h2><img src="../assets/yddrasil.svg" alt="" width="36" height="36"> 16. Yddrasil</h2>
+      <h2><img src="../assets/yddrasil.svg" alt="" width="36" height="36"> 17. Yddrasil</h2>
       <p>A hub app that shows which fairy apps are installed and which versions they are. It has no account or storage of its own, and contains no ads or analytics.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
@@ -601,7 +631,7 @@
     </section>
 
     <section id="board">
-      <h2>17. Fairy Mailbox (message board)</h2>
+      <h2>18. Fairy Mailbox (message board)</h2>
       <p>This site's <a href="board.html">Fairy Mailbox</a> is a message board for ideas, bug reports and questions about the apps. It can be used without signing up or logging in.</p>
       <table>
         <thead><tr><th>Information</th><th>Used for</th><th>Stored</th></tr></thead>
@@ -620,7 +650,7 @@
     </section>
 
     <section id="rights">
-      <h2>18. Your rights and deletion</h2>
+      <h2>19. Your rights and deletion</h2>
       <ul>
         <li>Because all information is on your device or in your account, you can view, correct and delete it yourself at any time. Records in the Cadence account store are deleted with Settings → Account → Delete account in the app.</li>
         <li><strong>Uninstalling an app</strong> deletes the data in its app storage. You must delete these yourself: Wisp's <code>/sdcard/Wisp</code> folder, Lumina Archive's trash and secret library folders, backup, sheet and save files you exported, files received with Stariel Ferry, original book files read with Lampad, photos saved with Prismel, files downloaded with Trova Browser, and files uploaded to Drive.</li>
@@ -630,18 +660,18 @@
     </section>
 
     <section id="children">
-      <h2>19. Children's privacy</h2>
+      <h2>20. Children's privacy</h2>
       <p>The apps are not directed at children under 14, and we do not knowingly collect children's information.</p>
     </section>
 
     <section id="changes">
-      <h2>20. Changes to this policy</h2>
+      <h2>21. Changes to this policy</h2>
       <p>When an app's features or external services change, we update this policy and the effective date at the top of this page.
         Important changes are also announced in the apps or on the release pages.</p>
     </section>
 
     <section id="contact">
-      <h2>21. Contact</h2>
+      <h2>22. Contact</h2>
       <p>Please send privacy-related questions to:</p>
       <ul>
         <li>Email: <a href="mailto:highkrs@gmail.com">highkrs@gmail.com</a></li>

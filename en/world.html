@@ -159,6 +159,13 @@
               When she spreads her stained-glass wings and opens her Bible, music notes rise around her. She doesn't hear prayers herself; she is a guide who leads you to the Word.</p>
             <a href="eliora.html">Meet Eliora Chapel →</a></div>
         </article>
+        <article class="lore" id="lore-morwen" style="--accent:#C9A2F2">
+          <img src="../assets/morwen.svg" alt="" width="64" height="64">
+          <div><p class="lore-place">The crypt beneath the roots</p><h3>Morwen <span>Morwen Crypt</span></h3>
+            <p>A fairy who lives in a crypt beneath the roots of the World Tree, where no light reaches. She feeds on secrets instead of dreams. Her long silver-lilac hair is tied with a black ribbon and a heart, a heart-shaped keyhole sits on the chest of her black gothic dress, and her tail ends in a golden key.
+              She is dazzlingly pretty, but her heart is dark and heavy: a gloomy, clingy "menhera" fairy with tears always welling in her eyes, fiercely attached to every secret she keeps. Once she holds a secret, she gives it to no one but the one who left it with her. "…Don't worry. Your secrets are mine now, so I won't give them to anyone."</p>
+            <a href="morwen.html">Meet Morwen Crypt →</a></div>
+        </article>
       </div>
     </section>
 
@@ -237,12 +244,13 @@
     // World Tree map: fairies living at the roots (ROOTS) go below; the rest go from the lowest branch upward in order of arrival.
     // New fairies missing from PLACE use the first part of their kind from apps.js.
     (function () {
-      const ROOTS = ["mimir", "dew", "pixie"];
+      const ROOTS = ["mimir", "dew", "pixie", "morwen"];
       const PLACE = {
         wisp: "Wisp-fire on the night road", flit: "Wing-beats across the sky", irisa: "A bridge over the water", mimir: "The spring beneath the roots",
         lumina: "The library on the moon", lyriel: "A moonlit forest clearing", dew: "Mimir's pond", stariel: "The starways of the night sky",
         lampad: "The lantern that lights the library", prismel: "The branch tip the sun reaches first", pixie: "The secret arcade in the roots",
-        cadence: "The morning walk around the tree", eliora: "The little chapel on a branch"
+        cadence: "The morning walk around the tree", eliora: "The little chapel on a branch",
+        morwen: "The crypt beneath the roots"
       };
       const box = document.querySelector("[data-world-tree]");
       if (!box) return;

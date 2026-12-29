@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morwen Crypt — Yddrasil</title>
+  <meta name="description" content="Morwen Crypt: a password manager guarded by Morwen, the fairy of the crypt beneath the World Tree's roots. Lock it with a master password and your fingerprint, and fill in usernames, passwords and OTP codes on login screens. It has no internet permission.">
+  <meta property="og:title" content="Morwen Crypt — Fairy of the crypt">
+  <meta property="og:description" content="…I'll keep your secrets. I won't give them to anyone. A password manager with no internet permission.">
+  <meta property="og:image" content="https://morph-house-github-io.pages.dev/assets/og/en/morwen.jpg">
+  <meta property="og:url" content="https://morph-house-github-io.pages.dev/en/morwen.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="../assets/morwen.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="alternate" hreflang="ko" href="https://morph-house-github-io.pages.dev/morwen.html">
+  <link rel="alternate" hreflang="en" href="https://morph-house-github-io.pages.dev/en/morwen.html">
+  <link rel="alternate" hreflang="x-default" href="https://morph-house-github-io.pages.dev/morwen.html">
+</head>
+<body class="app-page" style="--accent:#C9A2F2">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Yddrasil</span></a>
+    <nav>
+      <span class="fairy-menu" data-fairy-menu><a href="./#fairies">Fairies</a></span>
+      <a class="lang-switch" href="../morwen.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <img class="app-hero-icon" src="../assets/morwen.svg" alt="Morwen Crypt icon: before a dark crypt arch, a fairy with long silver-lilac hair and a black ribbon with a heart looks out with tear-filled violet eyes. A heart-shaped keyhole sits on her chest, and her tail ends in a golden key" width="180" height="180">
+      <div>
+        <p class="fairy-kind">Crypt fairy · Password manager</p>
+        <h1>Morwen Crypt <span>모르웬 크립트</span> <em class="badge" data-release="Morph-house/MorwenCrypt-releases" data-prefix="v">Coming soon</em></h1>
+        <p class="lead">A fairy who lives in a crypt beneath the roots of the World Tree, where no light reaches. She is lovelier than anyone, but her heart is heavy and greedy:
+          once she is given a secret, she never hands it over to anyone. Anyone except the one who gave it to her. Leave your accounts, passwords, OTP keys and cards in Morwen's vault, and take them out on login screens.</p>
+        <div class="cta">
+          <!-- version.js fills in the APK link and turns the button on once a release is out -->
+          <a class="btn primary" data-apk="Morph-house/MorwenCrypt-releases" data-ready-text="Download APK" aria-disabled="true" rel="noopener">Coming soon</a>
+          <a class="btn ghost" data-release-page="Morph-house/MorwenCrypt-releases" target="_blank" rel="noopener" hidden>Release notes</a>
+        </div>
+        <p class="install-hint">Installing for the first time? Read <a href="install.html">how to install an APK</a> first.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>A vault that feeds on secrets</h2>
+      <p class="section-lead">"…It's empty. Give me your first secret." The vault is locked with a <b>master password</b>, and you usually open it with your fingerprint.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>A strong lock</h3><p>A key is derived from your master password with Argon2id, and the whole vault file is encrypted with AES-GCM. It locks itself once the screen is hidden for the time you choose.</p></div>
+        <div class="feature"><h3>Open with your fingerprint</h3><p>Your phone's secure hardware releases the vault key only when your fingerprint matches. If you add a new fingerprint to the phone, turn it back on with your master password.</p></div>
+        <div class="feature"><h3>Accounts, cards and notes</h3><p>Keep usernames, passwords, addresses and notes. Card numbers and notes like your Wi-Fi password go in the same vault, and you can search by name, username or address.</p></div>
+        <div class="feature"><h3>Remember how you sign in</h3><p>For accounts you open with Google, Naver, Kakao or Apple, note the method instead of a password. On the login screen, Morwen tells you which button to press.</p></div>
+        <div class="feature"><h3>OTP codes</h3><p>Paste the key a site gives you, or receive it through an "Open in authenticator app" link, and the account screen shows your OTP code.</p></div>
+        <div class="feature"><h3>Trash and old passwords</h3><p>Deleted items stay in the trash for 30 days, and up to 5 previous passwords are remembered.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>On the login screen</h2>
+      <p class="section-lead">Turn Morwen on as your autofill service and she offers suggestions in login fields of apps and browsers.</p>
+      <div class="feature-grid">
+        <div class="feature"><h3>Autofill</h3><p>She finds username, password and OTP fields and suggests the right account. If the vault is locked, open it with your fingerprint first. Web addresses are trusted only from browsers whose signatures were checked.</p></div>
+        <div class="feature"><h3>Save prompt</h3><p>When you sign in somewhere new or change a password, she asks whether to keep it. Even on a password-change screen without a username field, she finds the right account to update.</p></div>
+        <div class="feature"><h3>Make a password</h3><p>Pick the length and whether to use capitals, numbers and symbols to make a new password. Use it right away when adding an account.</p></div>
+        <div class="feature"><h3>Password check</h3><p>Finds accounts that share the same password and passwords that are too easy.</p></div>
+        <div class="feature"><h3>Copies don't linger</h3><p>A copied password is wiped from the clipboard after 1 minute. Vault screens block screenshots and recent-apps previews.</p></div>
+        <div class="feature"><h3>Import and back up</h3><p>Import a CSV exported from Chrome or Bitwarden, and she reminds you to delete the original file afterwards. Backups are exported still encrypted.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Good to know</h2>
+      <dl class="specs">
+        <dt>Status</dt><dd>In the making. Once the first version is out, you can download it right here.</dd>
+        <dt>Master password</dt><dd>If you forget it, no one can open the vault. Not even the developer can recover it, so be sure to remember it.</dd>
+        <dt>Ads</dt><dd>None.</dd>
+        <dt>Devices</dt><dd>Android 9.0 (API 28) or later</dd>
+        <dt>Language</dt><dd>Korean</dd>
+        <dt>Data</dt><dd>The app has no internet permission, so Morwen has no way to send your secrets out. The vault is kept encrypted only on your phone and is not uploaded to Google auto backup. Uninstalling the app deletes the vault too, so keep a backup file somewhere off the phone. <a href="privacy.html#morwen">Privacy Policy</a></dd>
+      </dl>
+    </section>
+
+    <nav class="app-switch reveal" data-app-switch aria-label="Other fairies">
+      <a href="./#fairies"><span>← All fairies</span></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo.svg" alt="" width="24" height="24">
+    <span>© 2026 Yddrasil Corporation</span>
+    <span class="sep">·</span>
+    <a href="install.html">How to install</a>
+    <span class="sep">·</span>
+    <a href="board.html">Fairy Mailbox</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script src="../js/apps.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>
