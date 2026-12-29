@@ -610,6 +610,14 @@
         <li><strong>Backup and CSV import</strong>: Files are created or read only when you do it yourself, and you choose the location with the Android file picker. A backup file is an exact, still-encrypted copy of the vault file. CSV files exported from other apps are not encrypted, so the app reminds you to delete the original after importing.</li>
         <li><strong>Ads and payments</strong>: None.</li>
       </ul>
+      <h3>Mimir fairy chat</h3>
+      <ul>
+        <li>If Yddrasil's Mimir app (section 5) is installed on the same device, you can tap Morwen on the vault list to chat with her inside Mimir. So that Morwen can answer knowing the state of your vault, the summary below is passed to the Mimir app.</li>
+        <li><strong>What is passed</strong>: today's date, the number of accounts, cards and notes you keep, the number of passwords worth changing, how many days ago you last backed up and whether anything has changed since, the number of items in the trash, and whether autofill is on.</li>
+        <li><strong>What is not passed</strong>: passwords, usernames, names and addresses of accounts and sites, OTP keys, card numbers or any other card details, note contents, and your master password.</li>
+        <li><strong>When it is passed</strong>: Only when you tap Morwen to open the chat. Nothing is passed in advance, and nothing is passed if the Mimir app isn't installed.</li>
+        <li>The information travels only between the two apps on the same device, and the Mimir app uses it on the device to compose replies. Morwen Crypt has no internet permission and does not send this information to the internet or our servers. Only when you report an AI reply in Mimir yourself are that reply and the message just before it sent (section 5).</li>
+      </ul>
     </section>
 
     <section id="yddrasil" class="app-policy" style="--accent:#7FD6A4">
