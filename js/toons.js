@@ -371,3 +371,7 @@ YDDRASIL_TOONS.forEach((t, i) => {
   const en = typeof YD_EN !== "undefined" && YD_EN && typeof YDDRASIL_TOONS_EN !== "undefined" && YDDRASIL_TOONS_EN[i];
   if (en) Object.assign(t, en);
 });
+// 여기까지만 공개한다. 뒤 화(20~26화)는 그림을 다시 그리는 중이라 목록, 홈, 주소(#ep20)에서 모두 빠진다.
+// 새 그림이 다 되면 이 두 줄을 지우면 전부 열린다.
+const YDDRASIL_TOONS_OPEN = 19;
+if (YDDRASIL_TOONS.length > YDDRASIL_TOONS_OPEN) YDDRASIL_TOONS.length = YDDRASIL_TOONS_OPEN;
