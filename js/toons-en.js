@@ -310,4 +310,87 @@ const YDDRASIL_TOONS_EN = [
         "Wisp: AAAH! A real ghost!! (runs for it-!)"
       ]
     ] },
+  { title: "Too Loud. Keep Going.",
+    hook: "A song drifts down through the root. Morwen calls it noise, and changes her mind in three minutes.",
+    lines: [
+      "Morwen: ……Treetop. Too loud. (la la la~♪)",
+      "Eliora: I'm sorry, Morwen. I'll be quiet today.",
+      "Morwen: ……Three minutes of quiet. Treetop, did you forget me? (silence…)",
+      "Morwen: ……Too loud. Keep going. (Eliora: la la la~♪)"
+    ] },
+  { title: "Just One Round",
+    hook: "Lumina came to inspect the arcade. She was very clear that she would not be playing.",
+    lines: [
+      "Pixie: Welcome, dear customer Lumina~ Play a round before you go!",
+      "Lumina: I am here for an inspection. I do not play games.",
+      "Lumina: ……There is an empty space over there. (flash-!)",
+      "Pixie: Fill just one line and it all gets tidied up~",
+      "Lumina: All… tidied up…?",
+      "Lumina: I will leave after I tidy up this one line.",
+      "Pixie: We've got a new regular~!"
+    ] },
+  { title: "The 4,200-Step Cup Noodle",
+    hook: "A peaceful midnight snack, until a new neighbor turned up with numbers.",
+    lines: [
+      "Lampad: This one cup is the salvation of the night…",
+      "Cadence: Hello! I'm Cadence, your new neighbor!",
+      "Cadence: One cup of that means…… you have to walk 4,200 steps! (Lampad: shock!)",
+      "Lampad: Th-then I shall eat only half!",
+      "Cadence: Half a cup is 2,100 steps!",
+      "Lampad: The noodles… have gone all soggy…",
+      "Cadence: Only 4,100 steps to go! (tweet-! tweet-!)"
+    ] },
+  { title: "I Was Running Away",
+    hook: "The arcade boss has met a natural enemy. There is not a drop of malice in her.",
+    lines: [
+      "Cadence: Pixie! You've only walked 184 steps today!",
+      "Pixie: Sitting down is a boss's job!",
+      "Pixie: We're closed for today!! (dash!)",
+      "Cadence: Great form! That's 5,000 steps already!",
+      "Pixie: Why are you following me?!",
+      "Cadence: Goal reached! Let's run together again tomorrow!",
+      "Pixie: I was running away…"
+    ] },
+  { title: "Seven Betrayals",
+    hook: "Flit likes things fast, so one password does for everything.",
+    lines: [
+      "Flit: Passwords? I made them all 1234! It's faster!",
+      "Morwen: ……How many places.",
+      "Flit: Seven!",
+      "Morwen: ……So you were seeing that one in seven places.",
+      "Flit: Seeing what?!",
+      "Morwen: ……They're all different now. I'll keep every one of them.",
+      "Flit: My to-do list won't open!!"
+    ] },
+  { title: "The Whole Tree Heard",
+    hook: "When Eliora talks to herself, it echoes across the whole World Tree. She is the only one who doesn't know.",
+    lines: [
+      "Eliora: One of my buttons… where could it have gone… (hummm~)",
+      "Wisp: Emergency!! A button has gone missing!! (wee-woo!)",
+      "Lumina: We will search the entire World Tree. Begin with sector one.",
+      "Flit: There's no time! Hurry!!",
+      "Eliora: Oh, it was right here all along. (search party: thud…)"
+    ] },
+  { title: "A Profitable Deal",
+    hook: "Pixie drives a hard bargain, as long as nothing sparkles.",
+    lines: [
+      "Trova: A legendary game! Ten coins!",
+      "Pixie: What a rip-off! No deal!",
+      "Trova: Buy now and this shiny coin comes free! (sparkle-!)",
+      "Pixie: I'll take it! That coin is mine!!",
+      "Pixie: I made a coin~!",
+      "Lumina: You paid ten coins and received one."
+    ] },
+  { title: "Welcome, New Neighbors",
+    hook: "Lumina planned the welcome party in careful order. There are four guests of honor.",
+    lines: [
+      "Lumina: The welcome party will now begin. Please refer to the schedule.",
+      "Pixie: Games first!",
+      "Cadence: Warm-ups first!",
+      "Eliora: Shall we start with a song?",
+      "Morwen: ……I'm going home.",
+      "(tweet-! pew pew! la la la~♪)",
+      "Lumina: Not one thing went in order…",
+      "Morwen: ……Glasses. When's the next one?"
+    ] },
 ];
